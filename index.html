@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptVeil Studio v5.0 — 100% Local AI Privacy, HIPAA, GDPR &amp; DevOps Shield</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0d1424;
+      --card: rgba(17, 25, 44, 0.84);
+      --card-strong: #121c33;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(99, 102, 241, 0.48);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(99, 102, 241, 0.22), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.16), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid var(--border-accent);
+      color: #c7d2fe;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--text-2); }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #ffffff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-strong);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--border-accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #0ea5e9 100%);
+      border-color: rgba(129, 140, 248, 0.6);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(79, 70, 229, 0.35);
+    }
+    .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 9px; }
+
+    .hero { padding: 54px 0 36px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    h1 {
+      font-size: clamp(30px, 4.6vw, 52px);
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      margin: 18px auto 16px;
+      max-width: 920px;
+    }
+    .grad-txt {
+      background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 55%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      max-width: 780px;
+      margin: 0 auto 26px;
+      color: var(--text-2);
+      font-size: clamp(15px, 1.8vw, 18px);
+    }
+    .hero-ctas { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+
+    .platform-strip {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .plat-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .playground-shell {
+      margin-top: 34px;
+      background: var(--card);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .pg-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--accent); color: #ffffff; }
+
+    .pg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 920px) {
+      .pg-grid { grid-template-columns: 1fr; }
+    }
+    .pg-col {
+      background: rgba(7, 11, 20, 0.76);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      min-height: 215px;
+    }
+    .pg-col.masked-col { border-color: rgba(56, 189, 248, 0.45); }
+    .pg-col.restored-col { border-color: rgba(16, 185, 129, 0.45); }
+    .pg-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 9px;
+    }
+    .pg-textarea {
+      width: 100%;
+      flex: 1;
+      min-height: 150px;
+      resize: vertical;
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .pg-out {
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      padding: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 10px;
+    }
+    .tok-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .res-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    section { padding: 52px 0; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 32px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 36px); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--text-2); font-size: 13.8px; }
+    .tag-mini {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      margin-bottom: 10px;
+    }
+
+    .profiles-filter-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 980px) {
+      .profiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .profiles-grid { grid-template-columns: 1fr; }
+    }
+    .prof-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .prof-reg { font-size: 10.5px; font-weight: 800; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.04em; }
+    .prof-title { font-size: 14px; font-weight: 700; margin: 4px 0 6px; }
+    .prof-desc { font-size: 12px; color: var(--muted); margin: 0; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    th { background: rgba(15, 23, 42, 0.9); font-weight: 700; color: #e2e8f0; }
+    td.hi { background: rgba(99, 102, 241, 0.09); font-weight: 600; color: #ffffff; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 1020px) {
+      .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 16px 44px rgba(99, 102, 241, 0.24);
+    }
+    .price-val { font-size: 32px; font-weight: 800; margin: 10px 0 4px; }
+    .price-once { font-size: 12px; color: var(--emerald); font-weight: 700; margin-bottom: 14px; }
+    .price-list { list-style: none; padding: 0; margin: 0 0 18px; font-size: 13px; color: var(--text-2); }
+    .price-list li { margin-bottom: 8px; padding-left: 18px; position: relative; }
+    .price-list li::before { content: "✓"; position: absolute; left: 0; color: var(--emerald); font-weight: 800; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--border-accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+    .toast-msg.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pvShieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#818cf8" />
+              <stop offset="52%" stop-color="#4f46e5" />
+              <stop offset="100%" stop-color="#0ea5e9" />
+            </linearGradient>
+          </defs>
+          <path d="M32 5L54 14V31C54 45.5 44.6 55.8 32 60C19.4 55.8 10 45.5 10 31V14L32 5Z" fill="url(#pvShieldGrad)" />
+          <path d="M22 23L32 43L42 23" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>PromptVeil Studio</span>
+        <span class="brand-badge">v5.0 Global</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#playground" data-i18n="navDemo">Live Simulator</a>
+        <a href="#features" data-i18n="navFeatures">Capabilities</a>
+        <a href="#profiles" data-i18n="navProfiles">24 Industry Profiles</a>
+        <a href="#compare" data-i18n="navCompare">Comparison</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="btnLangEn">EN</button>
+          <button type="button" class="lang-btn" id="btnLangTr">TR</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="navBuy">Get Pro · $9.99</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">100% ON-DEVICE · ZERO SERVERS · 0 BYTES NETWORK EGRESS</span>
+        </div>
+        <h1>
+          <span data-i18n="heroTitle1">Never Leak Real Client, Patient, or Code Secrets.</span><br />
+          <span class="grad-txt" data-i18n="heroTitle2">Send Reversible Natural Aliases Instead.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Pseudonymize HIPAA clinical records, legal contracts, financial tables, and .env database URIs locally in browser RAM before prompting ChatGPT, Claude, Gemini, or Cursor—and restore AI replies in 1 click or automatically on screen.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" data-i18n="ctaChrome">Install for Chrome &amp; Edge (Free)</a>
+          <a class="btn" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="ctaPro">Buy Lifetime Pro License ($9.99)</a>
+          <a class="btn" href="#playground" data-i18n="ctaTry">Try Live in Browser ↓</a>
+        </div>
+
+        <div class="platform-strip">
+          <span class="plat-chip">Chrome &amp; Edge MV3</span>
+          <span class="plat-chip">Firefox Add-ons</span>
+          <span class="plat-chip">VS Code · Cursor · Windsurf</span>
+          <span class="plat-chip">Claude Desktop Local MCP</span>
+          <span class="plat-chip">ChatGPT · Gemini · Claude · DeepSeek · Perplexity · Copilot · Grok · Mistral</span>
+        </div>
+
+        <!-- LIVE 3-COLUMN ZERO-SERVER PLAYGROUND (GLOBAL-FIRST: US HIPAA DEFAULT) -->
+        <div class="playground-shell" id="playground">
+          <div class="pg-toolbar">
+            <div class="pill-group" id="scenGroup">
+              <button type="button" class="pill-btn active" data-scen="us_hipaa" data-i18n="scenUs">US Clinical (HIPAA 18 PHI)</button>
+              <button type="button" class="pill-btn" data-scen="eu_gdpr" data-i18n="scenEu">EU &amp; UK Finance (GDPR)</button>
+              <button type="button" class="pill-btn" data-scen="devops" data-i18n="scenDev">DevOps (.env &amp; DB URI)</button>
+              <button type="button" class="pill-btn" data-scen="tr_legal" data-i18n="scenTr">TR Legal (KVKK)</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="pill-group" id="modeGroup">
+                <button type="button" class="pill-btn active" data-mode="synthetic" data-i18n="modeSynth">Natural Alias (Pro)</button>
+                <button type="button" class="pill-btn" data-mode="token" data-i18n="modeToken">Bracket Token [NAME_1]</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnCopyDemo" data-i18n="btnCopyMasked">Copy Masked</button>
+            </div>
+          </div>
+
+          <div class="pg-grid">
+            <div class="pg-col">
+              <div class="pg-col-head">
+                <span data-i18n="col1Title">1. What You Type (Stays on Your Device)</span>
+                <span style="color:var(--amber);" id="detectedCountBadge">11 Sensitive Items Masked</span>
+              </div>
+              <textarea id="demoInput" class="pg-textarea" spellcheck="false"></textarea>
+            </div>
+
+            <div class="pg-col masked-col">
+              <div class="pg-col-head">
+                <span data-i18n="col2Title">2. What AI Servers See (0 Real PII)</span>
+                <span style="color:var(--accent-2);" data-i18n="col2Badge">0 Bytes Leaked</span>
+              </div>
+              <div id="demoMasked" class="pg-out"></div>
+            </div>
+
+            <div class="pg-col restored-col">
+              <div class="pg-col-head">
+                <span data-i18n="col3Title">3. Restored Back on Your Screen (1-Click / Auto)</span>
+                <span style="color:var(--emerald);" data-i18n="col3Badge">100% Exact</span>
+              </div>
+              <div id="demoRestored" class="pg-out"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="featHead">Why PromptVeil Stands Apart Globally</h2>
+          <p data-i18n="featSub">Zero-server privacy architecture with format-preserving Office rebuilding, 20 mathematical checksum detectors, and multi-locale natural aliases.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card">
+            <span class="tag-mini" data-i18n="f1Tag">US · EU · UK · TR</span>
+            <h3 data-i18n="f1Title">20 Checksum-Verified Detectors</h3>
+            <p data-i18n="f1Body">Validates US HIPAA 18 PHI (NPI Luhn-80840, DEA, Medicare MBI, MRN, Ages 90+, Restricted ZIPs), IRS EIN, ABA Routing, EU VIES VAT, UK NHS/UTR Mod-11, German Steuer-ID, French SIRET, TR TCKN/VKN, DB URIs, and PEM private keys.</p>
+          </div>
+          <div class="card">
+            <span class="tag-mini" data-i18n="f2Tag">GRAMMAR-PRESERVING</span>
+            <h3 data-i18n="f2Title">Natural Aliases &amp; Auto In-Chat Restore</h3>
+            <p data-i18n="f2Body">Replaces real names, addresses, and IDs with realistic multi-locale surrogates (EN, DE, TR suffix-aware) so AI reasoning stays sharp—then restores real values in 1 click or automatically on screen.</p>
+          </div>
+          <div class="card">
+            <span class="tag-mini" data-i18n="f3Tag">WORD · EXCEL · PPTX · CSV</span>
+            <h3 data-i18n="f3Title">Format-Preserving Office &amp; CSV Anonymizer</h3>
+            <p data-i18n="f3Body">Downloads sanitized .docx, .xlsx, and .pptx files locally without breaking tables, bold styles, or Excel formulas, plus per-column redaction and SHA-256 hashing for CSV/TSV datasets.</p>
+          </div>
+          <div class="card">
+            <span class="tag-mini" data-i18n="f4Tag">VISUAL &amp; EXIF SHIELD</span>
+            <h3 data-i18n="f4Title">Offline Screenshot Redactor</h3>
+            <p data-i18n="f4Body">Black out or mosaic-blur sensitive areas on invoices, lab reports, or ID screenshots 100% inside HTML5 Canvas while automatically stripping hidden GPS and EXIF metadata.</p>
+          </div>
+          <div class="card">
+            <span class="tag-mini" data-i18n="f5Tag">COMPLIANCE PROOF</span>
+            <h3 data-i18n="f5Title">Zero-PII SHA-256 Audit Certificates</h3>
+            <p data-i18n="f5Body">Generate printable A4 technical safeguard receipts for HIPAA, GDPR, and KVKK audits documenting cryptographic SHA-256 payload digests and category counts without storing raw PII.</p>
+          </div>
+          <div class="card">
+            <span class="tag-mini" data-i18n="f6Tag">IDE &amp; MCP ECOSYSTEM</span>
+            <h3 data-i18n="f6Title">VS Code, Cursor, Windsurf &amp; Claude MCP</h3>
+            <p data-i18n="f6Body">Extend the exact same zero-server engine beyond the browser to sanitize .env configs, SQL dumps, and production logs via IDE shortcuts or our zero-dependency local stdio MCP server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profiles">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="profHead">24 Global Country &amp; Industry Compliance Profiles</h2>
+          <p data-i18n="profSub">Activate regulatory rule presets tailored to your jurisdiction and profession in a single click.</p>
+        </div>
+
+        <div class="profiles-filter-bar">
+          <div class="pill-group" id="profFilterGroup">
+            <button type="button" class="pill-btn active" data-reg="all" data-i18n="regBtnAll">All (24)</button>
+            <button type="button" class="pill-btn" data-reg="us" data-i18n="regBtnUs">United States (6)</button>
+            <button type="button" class="pill-btn" data-reg="eu" data-i18n="regBtnEu">Europe &amp; UK (5)</button>
+            <button type="button" class="pill-btn" data-reg="dev" data-i18n="regBtnDev">DevOps &amp; Enterprise (5)</button>
+            <button type="button" class="pill-btn" data-reg="tr" data-i18n="regBtnTr">Türkiye (8)</button>
+          </div>
+        </div>
+
+        <div class="profiles-grid" id="profilesGrid"></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="cmpHead">Head-to-Head Global Comparison</h2>
+          <p data-i18n="cmpSub">PromptVeil Studio v5.0 vs. basic browser redactors and expensive cloud enterprise DLP.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="cmpColFeature">Capability</th>
+                <th>PromptVeil Studio v5.0</th>
+                <th data-i18n="cmpColBasic">Basic Browser Extensions</th>
+                <th data-i18n="cmpColCloud">Cloud Enterprise DLP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmpR1">Processing Architecture</td>
+                <td class="hi" data-i18n="cmpR1Pv">100% On-Device RAM (0 Bytes Server)</td>
+                <td data-i18n="cmpR1Basic">Local or External Cloud API</td>
+                <td data-i18n="cmpR1Cloud">Third-Party Cloud Inspection</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmpR2">Format-Preserving .docx / .xlsx / .pptx Export</td>
+                <td class="hi" data-i18n="cmpR2Pv">✓ Built-In (Keeps Tables, Styles &amp; Formulas)</td>
+                <td data-i18n="cmpR2Basic">✗ None</td>
+                <td data-i18n="cmpR2Cloud">Partial (Server Upload Required)</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmpR3">US HIPAA 18 PHI + EU GDPR + Global Checksums</td>
+                <td class="hi" data-i18n="cmpR3Pv">✓ 20 Checksum Detectors &amp; 24 Global Profiles</td>
+                <td data-i18n="cmpR3Basic">Basic Unvalidated Regex Only</td>
+                <td data-i18n="cmpR3Cloud">✓ Available ($150+/user/yr)</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmpR4">Grammar-Safe Natural Aliases + Auto Screen Restore</td>
+                <td class="hi" data-i18n="cmpR4Pv">✓ Multi-Locale Aliases (EN / DE / TR) + Auto Restore</td>
+                <td data-i18n="cmpR4Basic">✗ Bracket Tokens Break AI Grammar</td>
+                <td data-i18n="cmpR4Cloud">✗ One-Way Permanent Redaction</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmpR5">Browsers + VS Code / Cursor + Local Claude MCP</td>
+                <td class="hi" data-i18n="cmpR5Pv">✓ 5 Platforms Under One License</td>
+                <td data-i18n="cmpR5Basic">Single Browser Only</td>
+                <td data-i18n="cmpR5Cloud">50–200 Seat Annual Contract</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmpR6">Pricing Model</td>
+                <td class="hi" data-i18n="cmpR6Pv">$9.99 One-Time (Lifetime)</td>
+                <td data-i18n="cmpR6Basic">$5–$15 / Month Subscription</td>
+                <td data-i18n="cmpR6Cloud">$140–$275 / User / Year</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="priceHead">No Subscriptions. Transparent One-Time License.</h2>
+          <p data-i18n="priceSub">Zero cloud servers means zero monthly rent—instant license key activation powered globally by Polar.sh.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3>Starter Free</h3>
+              <div class="price-val">$0</div>
+              <div class="price-once" data-i18n="pFreeSub">No Account Required · 3 Masks / Day</div>
+              <ul class="price-list">
+                <li data-i18n="pf1">Personal Data Masking ([NAME_1])</li>
+                <li data-i18n="pf2">Live Typing Guard Across 8 AI Platforms</li>
+                <li data-i18n="pf3">1-Click AI Reply Restoration</li>
+                <li data-i18n="pf4">8 Designer Themes &amp; 5 Offline Fonts</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" data-i18n="btnInstallFree">Install Free</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <h3>Individual Pro</h3>
+              <div class="price-val">$9.99</div>
+              <div class="price-once" data-i18n="pProSub">One-Time Payment · 2 Devices</div>
+              <ul class="price-list">
+                <li data-i18n="pp1">Unlimited Masking &amp; Natural Aliases (EN/DE/TR)</li>
+                <li data-i18n="pp2">All 24 Global Profiles (HIPAA, GDPR, IRS, KVKK)</li>
+                <li data-i18n="pp3">Format-Preserving .docx/.xlsx/.pptx &amp; CSV Masking</li>
+                <li data-i18n="pp4">Screenshot Redactor + SHA-256 Audit Receipt</li>
+                <li data-i18n="pp5">Chrome, Edge, Firefox, VS Code &amp; MCP Included</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="btnBuyPro">Get Pro License · $9.99</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <h3>Office Pack (5)</h3>
+              <div class="price-val">$39</div>
+              <div class="price-once" data-i18n="pOffSub">One-Time Payment · 5 Devices</div>
+              <ul class="price-list">
+                <li data-i18n="po1">Built for Law Firms, Clinics &amp; CPA Practices</li>
+                <li data-i18n="po2">Full Pro Suite Unlocked Across 5 Workstations</li>
+                <li data-i18n="po3">Shared JSON Custom Dictionary Import / Export</li>
+                <li data-i18n="po4">Self-Service Seat Transfer via Polar Portal</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="btnBuyOffice">Get Office Pack · $39</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <h3>Business Pack (25)</h3>
+              <div class="price-val">$149</div>
+              <div class="price-once" data-i18n="pBizSub">One-Time Payment · 25 Devices</div>
+              <ul class="price-list">
+                <li data-i18n="pb1">For Engineering, Healthcare, HR &amp; Finance Teams</li>
+                <li data-i18n="pb2">25 Seats Across Browser Extensions + VS Code / MCP</li>
+                <li data-i18n="pb3">HIPAA / GDPR / KVKK Zero-PII SHA-256 Receipts</li>
+                <li data-i18n="pb4">Zero Recurring Fees or Cloud Vendor Lock-In</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="btnBuyBiz">Get Business Pack · $149</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0 0 8px;">
+        <strong>PromptVeil Studio v5.0.0</strong> — <span data-i18n="footerTag">100% Client-Side Zero-Server AI Privacy Suite</span>
+      </p>
+      <p style="margin:0;">
+        <a href="https://hawkhawk9090.github.io/promptveil-privacy/" target="_blank" rel="noopener" style="text-decoration:underline;" data-i18n="footerPrivacy">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" style="text-decoration:underline;">Chrome Web Store</a>
+        &nbsp;·&nbsp;
+        <a href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" style="text-decoration:underline;">Polar.sh License Portal</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SCENARIOS = {
+        us_hipaa: {
+          raw: "Patient Sarah Jenkins (DOB: 04/19/1932, 93 years old, MRN: MRN-482910, ZIP 03601) evaluated by Dr. Michael Carter (NPI: 1245319599, DEA: BC1234563, Medicare MBI: 1EG4TE5MK72). Billing EIN: 12-3456789, ABA Routing: 021000021.",
+          pairs: [
+            { orig: "Sarah Jenkins", synth: "Jordan Miller", tok: "[NAME_1]" },
+            { orig: "04/19/1932", synth: "1990-01-01", tok: "[DATE_1]" },
+            { orig: "93 years old", synth: "90+ years old", tok: "[AGE_1]" },
+            { orig: "MRN-482910", synth: "MRN-900101", tok: "[MRN_1]" },
+            { orig: "03601", synth: "00000", tok: "[ZIP_1]" },
+            { orig: "Michael Carter", synth: "Claire Bennett", tok: "[NAME_2]" },
+            { orig: "1245319599", synth: "9999900101", tok: "[NPI_1]" },
+            { orig: "BC1234563", synth: "XX9000101", tok: "[DEA_1]" },
+            { orig: "1EG4TE5MK72", synth: "9AA0-AA0-AA01", tok: "[MBI_1]" },
+            { orig: "12-3456789", synth: "98-7654101", tok: "[EIN_1]" },
+            { orig: "021000021", synth: "111000101", tok: "[ABA_1]" }
+          ],
+          aiEn: "AI Clinical Summary: Discharge plan prepared for Sarah Jenkins (93 years old, MRN-482910, MBI 1EG4TE5MK72) signed by Dr. Michael Carter (NPI 1245319599).",
+          aiTr: "AI Klinik Özeti: Sarah Jenkins (93 years old, MRN-482910, MBI 1EG4TE5MK72) için taburcu planı Dr. Michael Carter (NPI 1245319599) onayıyla hazırlandı."
+        },
+        eu_gdpr: {
+          raw: "Client Lukas Weber (Maximilianstraße 18, 80539 München), VAT: DE123456789, Handelsregister: HRB 145820, SIREN: 732 829 320, UK NHS: 943 476 5919, IBAN: DE89 3704 0044 0532 0130 00.",
+          pairs: [
+            { orig: "Lukas Weber", synth: "Hannah Fischer", tok: "[NAME_1]" },
+            { orig: "Maximilianstraße 18, 80539 München", synth: "Friedrichstraße 112, 10117 Berlin", tok: "[ADDRESS_1]" },
+            { orig: "DE123456789", synth: "EU90000101", tok: "[VAT_1]" },
+            { orig: "HRB 145820", synth: "HRB 900101", tok: "[HRB_1]" },
+            { orig: "732 829 320", synth: "900 000 101", tok: "[SIRET_1]" },
+            { orig: "943 476 5919", synth: "999 000 0101", tok: "[NHS_1]" },
+            { orig: "DE89 3704 0044 0532 0130 00", synth: "DE00 0000 0000 0000 0001 01", tok: "[IBAN_1]" }
+          ],
+          aiEn: "AI GDPR Audit: Cross-border SEPA settlement verified for Lukas Weber (HRB 145820, VAT DE123456789) via IBAN DE89 3704 0044 0532 0130 00.",
+          aiTr: "AI GDPR Denetimi: Lukas Weber (HRB 145820, VAT DE123456789) için DE89 3704 0044 0532 0130 00 IBAN'ı üzerinden sınır ötesi ödeme doğrulandı."
+        },
+        devops: {
+          raw: "DATABASE_URL=postgres://prod_admin:S3cr3tP@ssw0rd99!@db.internal.acme.io:5432/customers\nOPENAI_API_KEY=sk-proj-9f8e7d6c5b4a3210abcdef123456\nJWT_SECRET=MyUltraHighEntropyJwtSigningKey2026!\nSERVER_IP=185.199.108.153",
+          pairs: [
+            { orig: "postgres://prod_admin:S3cr3tP@ssw0rd99!@db.internal.acme.io:5432/customers", synth: "postgres://redacted_user:redacted_pw@db-host.local:5432/app_1", tok: "[DB_URI_1]" },
+            { orig: "sk-proj-9f8e7d6c5b4a3210abcdef123456", synth: "pv_redacted_key_101x9", tok: "[SECRET_1]" },
+            { orig: "MyUltraHighEntropyJwtSigningKey2026!", synth: "pv_redacted_key_102x9", tok: "[SECRET_2]" },
+            { orig: "185.199.108.153", synth: "192.0.2.11", tok: "[IP_1]" }
+          ],
+          aiEn: "AI DevOps Review: Connection pooling optimized for postgres://prod_admin:S3cr3tP@ssw0rd99!@db.internal.acme.io:5432/customers on host 185.199.108.153.",
+          aiTr: "AI DevOps İncelemesi: 185.199.108.153 sunucusundaki postgres://prod_admin:S3cr3tP@ssw0rd99!@db.internal.acme.io:5432/customers bağlantı havuzu optimize edildi."
+        },
+        tr_legal: {
+          raw: "Sayın Av. Ahmet Yılmaz,\nMüvekkil Zeynep Kaya'nın (TCKN: 10000000146, VKN: 3829104756) 2026/1458 E. sayılı dosyası kapsamında TR33 0006 1005 1978 6457 8413 26 hesabına ₺185.000 tazminat ödenmesi ve 34 ABC 123 plakalı aracın şerhi için dilekçe taslağı hazırlar mısın?",
+          pairs: [
+            { orig: "Ahmet Yılmaz", synth: "Burak Korkmaz", tok: "[NAME_1]" },
+            { orig: "Zeynep Kaya", synth: "Selin Karaca", tok: "[NAME_2]" },
+            { orig: "10000000146", synth: "10000000101", tok: "[TCKN_1]" },
+            { orig: "3829104756", synth: "9000000101", tok: "[VKN_1]" },
+            { orig: "2026/1458 E.", synth: "2026/101 E.", tok: "[CASE_1]" },
+            { orig: "TR33 0006 1005 1978 6457 8413 26", synth: "TR00 0000 0000 0000 0000 0001 01", tok: "[IBAN_1]" },
+            { orig: "₺185.000", synth: "₺11.250", tok: "[AMOUNT_1]" },
+            { orig: "34 ABC 123", synth: "34 PV 1001", tok: "[PLATE_1]" }
+          ],
+          aiEn: "AI Legal Draft: Petition prepared for client Zeynep Kaya represented by Atty. Ahmet Yılmaz under case 2026/1458 E. for IBAN TR33 0006 1005 1978 6457 8413 26 and vehicle 34 ABC 123.",
+          aiTr: "AI Yanıtı: Müvekkil Zeynep Kaya vekili Av. Ahmet Yılmaz adına 2026/1458 E. dosyasına sunulacak TR33 0006 1005 1978 6457 8413 26 IBAN ve 34 ABC 123 plakalı araç şerhi dilekçesi hazırlandı."
+        }
+      };
+
+      // Global-First Order: United States (6) -> Europe & UK (5) -> DevOps & Enterprise (5) -> Türkiye (8)
+      const PROFILES_DATA = [
+        { reg: "us", badgeEn: "USA · 45 CFR 164.514", badgeTr: "ABD · 45 CFR 164.514", titleEn: "US Healthcare (HIPAA 18 PHI)", titleTr: "ABD Sağlık (HIPAA 18 PHI)", descEn: "NPI Luhn-80840, DEA, Medicare MBI, MRN, Ages 90+, 17 Restricted ZIPs", descTr: "NPI Luhn-80840, DEA, Medicare MBI, MRN, 90+ Yaş, 17 Kısıtlı ZIP" },
+        { reg: "us", badgeEn: "USA · Federal Courts", badgeTr: "ABD · Federal Mahkeme", titleEn: "US Legal & PACER Litigation", titleTr: "ABD Hukuk & PACER Dava", descEn: "PACER Dockets (1:26-cv-...), SSN, EIN, Client Name, Street Address", descTr: "PACER Dosya No (1:26-cv-...), SSN, EIN, Müvekkil Adı, Adres" },
+        { reg: "us", badgeEn: "USA · IRS & GLBA", badgeTr: "ABD · IRS & Bankacılık", titleEn: "US CPA, Tax & Banking", titleTr: "ABD Vergi, Muhasebe & ABA", descEn: "IRS EIN, ITIN, SSN, ABA Routing Mod-10, Payment Cards, Amounts", descTr: "IRS EIN, ITIN, SSN, ABA Routing Mod-10, Kart, Tutar" },
+        { reg: "us", badgeEn: "USA · HR & Payroll", badgeTr: "ABD · İK & Bordro", titleEn: "US HR, I-9 & Recruiting", titleTr: "ABD İK, İşe Alım & Bordro", descEn: "Employee SSN, ABA Direct Deposit, Salary, DOB, Home Address", descTr: "Çalışan SSN, ABA Maaş Hesabı, Ücret, Doğum Tarihi, Ev Adresi" },
+        { reg: "us", badgeEn: "USA · Insurance", badgeTr: "ABD · Sigorta", titleEn: "US Auto & Claims (VIN)", titleTr: "ABD Sigorta & Şasi (VIN)", descEn: "17-Character Vehicle VIN, Policyholder Name, SSN, Settlement Amount", descTr: "17 Haneli Şasi VIN, Poliçe Sahibi, SSN, Hasar Tutarı" },
+        { reg: "us", badgeEn: "USA · Education", badgeTr: "ABD · Eğitim", titleEn: "US FERPA Student Privacy", titleTr: "ABD FERPA Öğrenci Gizliliği", descEn: "Student Name, SSN, Date of Birth, Mailing Address, Email, IPv4", descTr: "Öğrenci Adı, SSN, Doğum Tarihi, Adres, E-posta, IPv4" },
+
+        { reg: "eu", badgeEn: "EU · GDPR Art. 4(5)", badgeTr: "AB · GDPR Madde 4(5)", titleEn: "EU GDPR Strict Pseudonymization", titleTr: "AB GDPR Sıkı Maskeleme", descEn: "EU National IDs, VIES VAT, IBAN Mod-97, IPv4, Street Address, DOB", descTr: "AB Kimlik No, VIES VAT, IBAN Mod-97, IPv4, Açık Adres, Doğum Tarihi" },
+        { reg: "eu", badgeEn: "United Kingdom · DPA", badgeTr: "İngiltere · UK GDPR", titleEn: "UK NHS Mod-11 & HMRC UTR", titleTr: "İngiltere NHS & HMRC Vergi", descEn: "UK NHS Patient No, HMRC UTR Mod-11, Sort Code, NIN, UK Postcodes", descTr: "UK NHS Hasta No, HMRC UTR Mod-11, Sort Code, NIN, UK Adres" },
+        { reg: "eu", badgeEn: "Germany · BDSG", badgeTr: "Almanya · BDSG", titleEn: "DE Steuer-ID & Handelsregister", titleTr: "Almanya Steuer-ID & HRB", descEn: "11-Digit ISO-7064 Steuer-ID, HRB/HRA Registry, DE IBAN, German Streets", descTr: "11 Hane ISO-7064 Steuer-ID, Handelsregister HRB, DE IBAN, Adres" },
+        { reg: "eu", badgeEn: "France · CNIL", badgeTr: "Fransa · CNIL", titleEn: "FR SIREN / SIRET & NIR", titleTr: "Fransa SIREN / SIRET & NIR", descEn: "Luhn SIREN/SIRET, French INSEE NIR Mod-97, FR IBAN, French Addresses", descTr: "Luhn SIREN/SIRET, Fransız NIR Mod-97, FR IBAN, Fransız Adres" },
+        { reg: "eu", badgeEn: "SEPA & Switzerland", badgeTr: "SEPA & İsviçre", titleEn: "EU Finance, SEPA & SWIFT/BIC", titleTr: "AB Finans, SEPA & SWIFT/BIC", descEn: "IBAN Mod-97, SWIFT/BIC Codes, Swiss UID/MWST, Wire Amounts", descTr: "IBAN Mod-97, SWIFT/BIC Kodları, İsviçre MWST, Havale Tutarları" },
+
+        { reg: "dev", badgeEn: "DevOps & Cloud", badgeTr: "DevOps & Bulut", titleEn: "Database URIs & .env Shield", titleTr: "Veritabanı URI & .env Kalkanı", descEn: "postgres://, mongodb+srv://, mysql://, redis://, High-Entropy Secrets", descTr: "postgres://, mongodb+srv://, mysql://, redis://, Yüksek Entropi Secret" },
+        { reg: "dev", badgeEn: "SecOps & SSH", badgeTr: "SecOps & SSH", titleEn: "PEM / OpenSSH & API Keys", titleTr: "PEM / OpenSSH & API Anahtarları", descEn: "RSA/OpenSSH Private Key Blocks, AWS AKIA, Stripe, OpenAI, Anthropic, JWT", descTr: "RSA/OpenSSH Private Key Blokları, AWS AKIA, Stripe, OpenAI, JWT" },
+        { reg: "dev", badgeEn: "SaaS & CRM", badgeTr: "SaaS & Destek", titleEn: "Customer Support & Log Scrub", titleTr: "Müşteri Destek & Log Temizleme", descEn: "Customer Email, Phone, Card Luhn, IPv4, Bearer Tokens, Internal URLs", descTr: "Müşteri E-posta, Telefon, Kart, IPv4, Bearer Token, Dahili URL" },
+        { reg: "dev", badgeEn: "M&A & Strategy", badgeTr: "M&A & Yönetim", titleEn: "M&A Deal Room & Board Docs", titleTr: "Şirket Birleşme (M&A) & Yönetim", descEn: "Counterparty Names, Corporate Tax IDs, Deal Valuation Amounts, IBANs", descTr: "Şirket/Taraf Adları, Vergi Kimlik No, Sözleşme Bedelleri, IBAN" },
+        { reg: "dev", badgeEn: "All 20 Detectors", badgeTr: "20/20 Tam Kalkan", titleEn: "Maximum Shield (All 20 Rules)", titleTr: "Tam Kalkan (20 Kural Açık)", descEn: "Activates Every Global PII, Clinical, Financial, and Developer Detector", descTr: "Tüm Küresel Kişisel Veri, Sağlık, Finans ve Yazılım Kurallarını Açar" },
+
+        { reg: "tr", badgeEn: "Türkiye · Standard", badgeTr: "Türkiye · Standart", titleEn: "Global & TR Standard Profile", titleTr: "Genel Standart Profil", descEn: "Balanced Everyday PII, Financial, ID, and Developer Secret Protection", descTr: "Günlük Kişisel Veri, Finans, Kimlik ve Yazılım Sırları Koruması" },
+        { reg: "tr", badgeEn: "Türkiye · KVKK Legal", badgeTr: "Türkiye · KVKK Hukuk", titleEn: "TR Legal & Court Dossiers", titleTr: "TR Hukuk & Dava Dosyaları", descEn: "Court Esas/Karar No, TCKN, VKN, Client Name, Address, IBAN, License Plate", descTr: "Esas/Karar No, TCKN, VKN, Müvekkil Adı, Adres, IBAN, Plaka" },
+        { reg: "tr", badgeEn: "Türkiye · Tax & CPA", badgeTr: "Türkiye · Maliye", titleEn: "TR CPA, Tax & MERSIS (VKN)", titleTr: "TR Mali Müşavir (VKN/MERSİS)", descEn: "10-Digit VKN Checksum, 16-Digit MERSIS, TCKN, IBAN, Cards, Amounts", descTr: "10 Hane VKN Sağlaması, 16 Hane MERSİS, TCKN, IBAN, Kart, Tutar" },
+        { reg: "tr", badgeEn: "Türkiye · Healthcare", badgeTr: "Türkiye · Sağlık", titleEn: "TR Clinical & Patient Records", titleTr: "TR Sağlık & Epikriz", descEn: "Patient Name, TCKN, Protocol/MRN No, Birth & Admission Dates, Phone", descTr: "Hasta Adı, TCKN, Protokol No, Doğum/Yatış Tarihi, Telefon" },
+        { reg: "tr", badgeEn: "Türkiye · HR", badgeTr: "Türkiye · İK", titleEn: "TR HR, SGK & Payroll", titleTr: "TR İK, SGK & Bordro", descEn: "Employee TCKN, SGK Registry, Salary Amount, IBAN, Home Address", descTr: "Personel TCKN, SGK Sicil, Maaş Tutarı, IBAN, Ev Adresi" },
+        { reg: "tr", badgeEn: "Türkiye · Insurance", badgeTr: "Türkiye · Sigorta", titleEn: "TR Auto Claims & Plates", titleTr: "TR Sigorta, Plaka & Hasar", descEn: "TR Vehicle Plates (01–81), 17-Char VIN, TCKN, Claim Amounts", descTr: "Araç Plakası (01–81), 17 Hane Şasi VIN, TCKN, Hasar Tutarı" },
+        { reg: "tr", badgeEn: "Türkiye · Real Estate", badgeTr: "Türkiye · Emlak", titleEn: "TR Real Estate & Lease", titleTr: "TR Gayrimenkul & Kira", descEn: "Turkish Mah./Cad./Sok. Addresses, Lease Amounts, TCKN, IBAN, Phone", descTr: "Mah./Cad./Sok. Açık Adres, Kira/Tapu Bedeli, TCKN, IBAN, Telefon" },
+        { reg: "tr", badgeEn: "Türkiye · E-Commerce", badgeTr: "Türkiye · E-Ticaret", titleEn: "TR E-Commerce & Shipping", titleTr: "TR E-Ticaret & Kargo", descEn: "Delivery Address, Buyer Name, Phone, Payment Card, VKN/TCKN", descTr: "Teslimat Adresi, Alıcı Adı, Telefon, Kart, VKN/TCKN" }
+      ];
+
+      const I18N = {
+        en: {
+          pageTitle: "PromptVeil Studio v5.0 — 100% Local AI Privacy, HIPAA, GDPR & DevOps Shield",
+          navDemo: "Live Simulator", navFeatures: "Capabilities", navProfiles: "24 Industry Profiles", navCompare: "Comparison", navPricing: "Pricing",
+          navBuy: "Get Pro · $9.99",
+          heroBadge: "100% ON-DEVICE · ZERO SERVERS · 0 BYTES NETWORK EGRESS",
+          heroTitle1: "Never Leak Real Client, Patient, or Code Secrets.",
+          heroTitle2: "Send Reversible Natural Aliases Instead.",
+          heroSub: "Pseudonymize HIPAA clinical records, legal contracts, financial tables, and .env database URIs locally in browser RAM before prompting ChatGPT, Claude, Gemini, or Cursor—and restore AI replies in 1 click or automatically on screen.",
+          ctaChrome: "Install for Chrome & Edge (Free)",
+          ctaPro: "Buy Lifetime Pro License ($9.99)",
+          ctaTry: "Try Live in Browser ↓",
+          scenUs: "US Clinical (HIPAA 18 PHI)", scenEu: "EU & UK Finance (GDPR)", scenDev: "DevOps (.env & DB URI)", scenTr: "TR Legal (KVKK)",
+          modeSynth: "Natural Alias (Pro)", modeToken: "Bracket Token [NAME_1]",
+          btnCopyMasked: "Copy Masked",
+          col1Title: "1. What You Type (Stays on Your Device)",
+          col2Title: "2. What AI Servers See (0 Real PII)",
+          col2Badge: "0 Bytes Leaked",
+          col3Title: "3. Restored Back on Your Screen (1-Click / Auto)",
+          col3Badge: "100% Exact",
+          featHead: "Why PromptVeil Stands Apart Globally",
+          featSub: "Zero-server privacy architecture with format-preserving Office rebuilding, 20 mathematical checksum detectors, and multi-locale natural aliases.",
+          f1Tag: "US · EU · UK · TR",
+          f1Title: "20 Checksum-Verified Detectors",
+          f1Body: "Validates US HIPAA 18 PHI (NPI Luhn-80840, DEA, Medicare MBI, MRN, Ages 90+, Restricted ZIPs), IRS EIN, ABA Routing, EU VIES VAT, UK NHS/UTR Mod-11, German Steuer-ID, French SIRET, TR TCKN/VKN, DB URIs, and PEM private keys.",
+          f2Tag: "GRAMMAR-PRESERVING",
+          f2Title: "Natural Aliases & Auto In-Chat Restore",
+          f2Body: "Replaces real names, addresses, and IDs with realistic multi-locale surrogates (EN, DE, TR suffix-aware) so AI reasoning stays sharp—then restores real values in 1 click or automatically on screen.",
+          f3Tag: "WORD · EXCEL · PPTX · CSV",
+          f3Title: "Format-Preserving Office & CSV Anonymizer",
+          f3Body: "Downloads sanitized .docx, .xlsx, and .pptx files locally without breaking tables, bold styles, or Excel formulas, plus per-column redaction and SHA-256 hashing for CSV/TSV datasets.",
+          f4Tag: "VISUAL & EXIF SHIELD",
+          f4Title: "Offline Screenshot Redactor",
+          f4Body: "Black out or mosaic-blur sensitive areas on invoices, lab reports, or ID screenshots 100% inside HTML5 Canvas while automatically stripping hidden GPS and EXIF metadata.",
+          f5Tag: "COMPLIANCE PROOF",
+          f5Title: "Zero-PII SHA-256 Audit Certificates",
+          f5Body: "Generate printable A4 technical safeguard receipts for HIPAA, GDPR, and KVKK audits documenting cryptographic SHA-256 payload digests and category counts without storing raw PII.",
+          f6Tag: "IDE & MCP ECOSYSTEM",
+          f6Title: "VS Code, Cursor, Windsurf & Claude MCP",
+          f6Body: "Extend the exact same zero-server engine beyond the browser to sanitize .env configs, SQL dumps, and production logs via IDE shortcuts or our zero-dependency local stdio MCP server.",
+          profHead: "24 Global Country & Industry Compliance Profiles",
+          profSub: "Activate regulatory rule presets tailored to your jurisdiction and profession in a single click.",
+          regBtnAll: "All (24)", regBtnUs: "United States (6)", regBtnEu: "Europe & UK (5)", regBtnDev: "DevOps & Enterprise (5)", regBtnTr: "Türkiye (8)",
+          cmpHead: "Head-to-Head Global Comparison",
+          cmpSub: "PromptVeil Studio v5.0 vs. basic browser redactors and expensive cloud enterprise DLP.",
+          cmpColFeature: "Capability", cmpColBasic: "Basic Browser Extensions", cmpColCloud: "Cloud Enterprise DLP",
+          cmpR1: "Processing Architecture", cmpR1Pv: "100% On-Device RAM (0 Bytes Server)", cmpR1Basic: "Local or External Cloud API", cmpR1Cloud: "Third-Party Cloud Inspection",
+          cmpR2: "Format-Preserving .docx / .xlsx / .pptx Export", cmpR2Pv: "✓ Built-In (Keeps Tables, Styles & Formulas)", cmpR2Basic: "✗ None", cmpR2Cloud: "Partial (Server Upload Required)",
+          cmpR3: "US HIPAA 18 PHI + EU GDPR + Global Checksums", cmpR3Pv: "✓ 20 Checksum Detectors & 24 Global Profiles", cmpR3Basic: "Basic Unvalidated Regex Only", cmpR3Cloud: "✓ Available ($150+/user/yr)",
+          cmpR4: "Grammar-Safe Natural Aliases + Auto Screen Restore", cmpR4Pv: "✓ Multi-Locale Aliases (EN / DE / TR) + Auto Restore", cmpR4Basic: "✗ Bracket Tokens Break AI Grammar", cmpR4Cloud: "✗ One-Way Permanent Redaction",
+          cmpR5: "Browsers + VS Code / Cursor + Local Claude MCP", cmpR5Pv: "✓ 5 Platforms Under One License", cmpR5Basic: "Single Browser Only", cmpR5Cloud: "50–200 Seat Annual Contract",
+          cmpR6: "Pricing Model", cmpR6Pv: "$9.99 One-Time (Lifetime)", cmpR6Basic: "$5–$15 / Month Subscription", cmpR6Cloud: "$140–$275 / User / Year",
+          priceHead: "No Subscriptions. Transparent One-Time License.",
+          priceSub: "Zero cloud servers means zero monthly rent—instant license key activation powered globally by Polar.sh.",
+          pFreeSub: "No Account Required · 3 Masks / Day",
+          pf1: "Personal Data Masking ([NAME_1])", pf2: "Live Typing Guard Across 8 AI Platforms", pf3: "1-Click AI Reply Restoration", pf4: "8 Designer Themes & 5 Offline Fonts",
+          btnInstallFree: "Install Free",
+          pProSub: "One-Time Payment · 2 Devices",
+          pp1: "Unlimited Masking & Natural Aliases (EN/DE/TR)", pp2: "All 24 Global Profiles (HIPAA, GDPR, IRS, KVKK)", pp3: "Format-Preserving .docx/.xlsx/.pptx & CSV Masking", pp4: "Screenshot Redactor + SHA-256 Audit Receipt", pp5: "Chrome, Edge, Firefox, VS Code & MCP Included",
+          btnBuyPro: "Get Pro License · $9.99",
+          pOffSub: "One-Time Payment · 5 Devices",
+          po1: "Built for Law Firms, Clinics & CPA Practices", po2: "Full Pro Suite Unlocked Across 5 Workstations", po3: "Shared JSON Custom Dictionary Import / Export", po4: "Self-Service Seat Transfer via Polar Portal",
+          btnBuyOffice: "Get Office Pack · $39",
+          pBizSub: "One-Time Payment · 25 Devices",
+          pb1: "For Engineering, Healthcare, HR & Finance Teams", pb2: "25 Seats Across Browser Extensions + VS Code / MCP", pb3: "HIPAA / GDPR / KVKK Zero-PII SHA-256 Receipts", pb4: "Zero Recurring Fees or Cloud Vendor Lock-In",
+          btnBuyBiz: "Get Business Pack · $149",
+          footerTag: "100% Client-Side Zero-Server AI Privacy Suite",
+          footerPrivacy: "Privacy Policy",
+          copiedToast: "Masked text copied to clipboard (0 real PII)!"
+        },
+        tr: {
+          pageTitle: "PromptVeil Studio v5.0 — %100 Cihaz İçi Yapay Zeka Gizlilik, HIPAA, GDPR ve KVKK Kalkanı",
+          navDemo: "Canlı Simülatör", navFeatures: "Özellikler", navProfiles: "24 Sektör Profili", navCompare: "Karşılaştırma", navPricing: "Fiyatlandırma",
+          navBuy: "Pro Lisans · $9.99",
+          heroBadge: "%100 CİHAZ İÇİ · SIFIR SUNUCU · 0 BYTE DIŞ AĞ İSTEĞİ",
+          heroTitle1: "Yapay Zekaya Gerçek Müşteri, Hasta veya Kod Sırrı Değil,",
+          heroTitle2: "Geri Dönüştürülebilir Doğal Takma İsim Gönderin.",
+          heroSub: "HIPAA sağlık kayıtlarını, hukuki sözleşmeleri, mali tabloları ve .env veritabanı şifrelerini ChatGPT, Claude, Gemini veya Cursor'a göndermeden önce tarayıcı belleğinizde doğal takma isimlerle maskeleyin; yanıt geldiğinde tek tıkla veya ekranda otomatik olarak gerçek verilere geri döndürün.",
+          ctaChrome: "Chrome & Edge İçin Yükle (Ücretsiz)",
+          ctaPro: "Ömür Boyu Pro Lisans Al ($9.99)",
+          ctaTry: "Tarayıcıda Canlı Dene ↓",
+          scenUs: "ABD Sağlık (HIPAA 18 PHI)", scenEu: "AB & UK Finans (GDPR)", scenDev: "Yazılım (.env & DB URI)", scenTr: "TR Hukuk (KVKK)",
+          modeSynth: "Doğal Takma İsim (Pro)", modeToken: "Köşeli Etiket [NAME_1]",
+          btnCopyMasked: "Maskeliyi Kopyala",
+          col1Title: "1. Sizin Yazdığınız (Cihazınızda Kalır)",
+          col2Title: "2. Yapay Zekaya Giden (0 Gerçek Veri)",
+          col2Badge: "0 Byte Sızıntı",
+          col3Title: "3. Yanıtta Ekranınıza Dönen (1-Tık / Otomatik)",
+          col3Badge: "%100 Birebir",
+          featHead: "Neden Küresel Rakiplerden Tamamen Ayrışır?",
+          featSub: "Aylık abonelikli bulut DLP araçlarının aksine sıfır sunucu maliyeti, biçim koruyan Office maskeleme, 20 matematiksel sağlamalı algılayıcı ve çok dilli doğal takma isim motoru.",
+          f1Tag: "ABD · AB · UK · TR",
+          f1Title: "20 Matematiksel Sağlamalı Algılayıcı",
+          f1Body: "ABD HIPAA 18 PHI (NPI Luhn-80840, DEA, Medicare MBI, MRN, 90+ Yaş, Kısıtlı ZIP), IRS EIN, ABA Routing, AB VIES VAT, İngiltere NHS/UTR, Alman Steuer-ID, Fransız SIRET, TCKN, VKN/MERSİS, DB URI ve PEM özel anahtarlarını doğrular.",
+          f2Tag: "DİLBİLGİSİ VE EK UYUMLU",
+          f2Title: "Doğal Takma İsim & Sohbet İçi Otomatik Dönüşüm",
+          f2Body: "Gerçek isim, adres ve kimlikleri İngilizce, Almanca ve Türkçe ek uyumunu koruyan doğal karşılıklarla değiştirir; yapay zeka yanıtı geldiğinde tek tıkla veya ekranda otomatik olarak orijinale çevirir.",
+          f3Tag: "WORD · EXCEL · PPTX · CSV",
+          f3Title: "Biçim Koruyan Office & CSV Maskeleyici",
+          f3Body: "Tabloları, kalın yazı tiplerini ve Excel formüllerini bozmadan maskeli .docx, .xlsx ve .pptx indirir; CSV/TSV veri setlerinde sütun bazlı Tam Karartma veya SHA-256 özetleme uygular.",
+          f4Tag: "GÖRSEL & EXIF KALKANI",
+          f4Title: "Çevrimdışı Ekran Görüntüsü Karartıcı",
+          f4Body: "Fatura, tahlil veya kimlik ekran görüntülerindeki hassas alanları tarayıcı dışına çıkmadan siyah bant ya da mozaikle kapatır ve gizli GPS/EXIF konum verilerini otomatik temizler.",
+          f5Tag: "DENETİM KANITI",
+          f5Title: "Sıfır-Veri SHA-256 Uyumluluk Sertifikası",
+          f5Body: "HIPAA, GDPR ve KVKK denetimleri için gerçek kişisel verinin tek harfini bile kaydetmeden kriptografik SHA-256 özetleri ve kategori sayılarını içeren yazdırılabilir A4 teknik tedbir belgesi üretir.",
+          f6Tag: "IDE & MCP EKOSİSTEMİ",
+          f6Title: "VS Code, Cursor, Windsurf & Claude MCP",
+          f6Body: "Aynı sıfır sunuculu motoru tarayıcı dışına taşıyarak .env dosyalarını, SQL sorgularını ve sunucu kayıtlarını IDE kısayollarıyla veya yerel stdio MCP sunucusu üzerinden temizler.",
+          profHead: "24 Küresel Ülke ve Sektör Uyum Profili",
+          profSub: "Tek tıkla ülke mevzuatınıza ve uzmanlık alanınıza uygun algılama kurallarını devreye alın.",
+          regBtnAll: "Tümü (24)", regBtnUs: "ABD / US (6)", regBtnEu: "Avrupa & UK (5)", regBtnDev: "Yazılım & Kurum (5)", regBtnTr: "Türkiye (8)",
+          cmpHead: "Küresel Rakip Çözümlerle Doğrudan Karşılaştırma",
+          cmpSub: "Temel tarayıcı eklentileri ve yüksek maliyetli bulut DLP sistemlerine karşı PromptVeil Studio v5.0.",
+          cmpColFeature: "Özellik", cmpColBasic: "Standart Tarayıcı Eklentileri", cmpColCloud: "Bulut Kurumsal DLP",
+          cmpR1: "İşleme Mimarisi", cmpR1Pv: "%100 Cihaz İçi RAM (0 Byte Sunucu)", cmpR1Basic: "Yerel veya Harici API", cmpR1Cloud: "Üçüncü Taraf Bulut İncelemesi",
+          cmpR2: "Biçim Koruyan .docx / .xlsx / .pptx İndirme", cmpR2Pv: "✓ Yerleşik (Tablo, Stil ve Formül Korur)", cmpR2Basic: "✗ Yok", cmpR2Cloud: "Kısmi (Sunucuya Yükleme Şart)",
+          cmpR3: "ABD HIPAA 18 PHI + AB GDPR + Küresel Sağlamalar", cmpR3Pv: "✓ 20 Sağlamalı Dedektör & 24 Küresel Profil", cmpR3Basic: "Doğrulamasız Basit Regex", cmpR3Cloud: "✓ Var ($150+/kullanıcı/yıl)",
+          cmpR4: "Dilbilgisi Korumalı Doğal Takma İsim + Otomatik Dönüşüm", cmpR4Pv: "✓ Çok Dilli (EN / DE / TR) + Otomatik Ekran Dönüşümü", cmpR4Basic: "✗ Köşeli Etiket Cümleyi Bozar", cmpR4Cloud: "✗ Tek Yönlü Kalıcı Karartma",
+          cmpR5: "Tarayıcılar + VS Code / Cursor + Yerel Claude MCP", cmpR5Pv: "✓ Tek Lisansla 5 Platform", cmpR5Basic: "Yalnızca Tek Tarayıcı", cmpR5Cloud: "En Az 50–200 Koltuk Sözleşme",
+          cmpR6: "Fiyatlandırma Modeli", cmpR6Pv: "$9.99 Tek Seferlik (Ömür Boyu)", cmpR6Basic: "$5–$15 / Ay Abonelik", cmpR6Cloud: "$140–$275 / Kullanıcı / Yıl",
+          priceHead: "Abonelik Yok. Tek Seferlik Şeffaf Lisans.",
+          priceSub: "Sunucu barındırmadığımız için aylık kira kesmiyoruz; Polar.sh güvencesiyle tüm dünyada anında etkinleşir.",
+          pFreeSub: "Kayıt Gerektirmez · Günde 3 Hak",
+          pf1: "Sadece Kişisel Veri Maskeleme ([NAME_1])", pf2: "8 Yapay Zeka Sohbet Sitesinde Canlı Uyarı", pf3: "1-Tıkla Yanıt Geri Dönüştürme", pf4: "8 Tasarım Teması & 5 Çevrimdışı Yazı Tipi",
+          btnInstallFree: "Ücretsiz Yükle",
+          pProSub: "Tek Seferlik Ödeme · 2 Cihaz",
+          pp1: "Sınırsız Maskeleme & Doğal Takma İsim (EN/DE/TR)", pp2: "24 Küresel Sektör Profili (HIPAA, GDPR, IRS, KVKK)", pp3: "Biçim Koruyan .docx/.xlsx/.pptx & CSV Maskeleme", pp4: "Görsel Karartıcı + SHA-256 Denetim Sertifikası", pp5: "Chrome, Edge, Firefox, VS Code & MCP Dahil",
+          btnBuyPro: "Pro Lisans Al · $9.99",
+          pOffSub: "Tek Seferlik Ödeme · 5 Bilgisayar",
+          po1: "Hukuk Büroları, Klinikler & Mali Müşavirler İçin", po2: "5 İş İstasyonunda Tüm Pro Özellikler", po3: "Ortak JSON Özel Sözlük İçe / Dışa Aktarma", po4: "Polar Portal Üzerinden Self-Servis Cihaz Taşıma",
+          btnBuyOffice: "Ofis Paketi Al · $39",
+          pBizSub: "Tek Seferlik Ödeme · 25 Bilgisayar",
+          pb1: "Yazılım, Sağlık, İK ve Finans Ekipleri İçin", pb2: "Tarayıcılar + VS Code / MCP Dahil 25 Cihaz", pb3: "HIPAA / GDPR / KVKK SHA-256 Kanıt Belgeleri", pb4: "Yıllık Yenileme veya Bulut Veri Riski Yok",
+          btnBuyBiz: "Kurumsal Paket Al · $149",
+          footerTag: "%100 Cihaz İçi Sıfır Sunuculu Yapay Zeka Gizlilik Paketi",
+          footerPrivacy: "Gizlilik Politikası",
+          copiedToast: "Maskelenmiş metin panoya kopyalandı (0 gerçek veri)!"
+        }
+      };
+
+      // GLOBAL DEFAULT: English ("en") & US HIPAA ("us_hipaa")
+      let curLang = "en";
+      let curScen = "us_hipaa";
+      let curMode = "synthetic";
+      let curReg = "all";
+
+      const demoInput = document.getElementById("demoInput");
+      const demoMasked = document.getElementById("demoMasked");
+      const demoRestored = document.getElementById("demoRestored");
+      const detectedBadge = document.getElementById("detectedCountBadge");
+      const profilesGrid = document.getElementById("profilesGrid");
+      const toastMsg = document.getElementById("toastMsg");
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastMsg.classList.add("show");
+        setTimeout(() => { toastMsg.classList.remove("show"); }, 2200);
+      }
+
+      function renderStyledNodes(container, text, highlights, cls) {
+        while (container.firstChild) container.removeChild(container.firstChild);
+        if (!highlights.length) {
+          container.textContent = text;
+          return;
+        }
+        const sorted = highlights.slice().sort((a, b) => b.length - a.length);
+        let remaining = text;
+        while (remaining.length > 0) {
+          let bestIdx = -1;
+          let bestMatch = "";
+          for (const h of sorted) {
+            if (!h) continue;
+            const idx = remaining.indexOf(h);
+            if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) {
+              bestIdx = idx;
+              bestMatch = h;
+            }
+          }
+          if (bestIdx === -1) {
+            container.appendChild(document.createTextNode(remaining));
+            break;
+          }
+          if (bestIdx > 0) {
+            container.appendChild(document.createTextNode(remaining.slice(0, bestIdx)));
+          }
+          const span = document.createElement("span");
+          span.className = cls;
+          span.textContent = bestMatch;
+          container.appendChild(span);
+          remaining = remaining.slice(bestIdx + bestMatch.length);
+        }
+      }
+
+      let latestMaskedPlain = "";
+
+      function updateSimulator() {
+        const sc = SCENARIOS[curScen];
+        const raw = demoInput.value;
+        let masked = raw;
+        const activeSubs = [];
+        const activeOrigs = [];
+        let hits = 0;
+
+        for (const p of sc.pairs) {
+          const rep = curMode === "synthetic" ? p.synth : p.tok;
+          if (masked.includes(p.orig)) {
+            masked = masked.split(p.orig).join(rep);
+            activeSubs.push(rep);
+            activeOrigs.push(p.orig);
+            hits++;
+          }
+        }
+        const extraEmail = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+        let em;
+        while ((em = extraEmail.exec(masked)) !== null) {
+          const val = em[0];
+          if (!activeSubs.includes(val)) {
+            const rep = curMode === "synthetic"
+              ? (curLang === "tr" ? "kisi@ornek-kurum.test" : "contact@sample-domain.test")
+              : "[EMAIL_1]";
+            masked = masked.replace(val, rep);
+            activeSubs.push(rep);
+            activeOrigs.push(val);
+            hits++;
+          }
+        }
+
+        latestMaskedPlain = masked;
+        detectedBadge.textContent = curLang === "tr"
+          ? `${hits} Hassas Veri Yakalandı`
+          : `${hits} Sensitive Items Masked`;
+        renderStyledNodes(demoMasked, masked, activeSubs, "tok-pill");
+
+        const restoredPreview = curLang === "tr" ? sc.aiTr : sc.aiEn;
+        renderStyledNodes(demoRestored, raw === sc.raw ? restoredPreview : raw, activeOrigs, "res-pill");
+      }
+
+      function loadScenario(key) {
+        curScen = key;
+        demoInput.value = SCENARIOS[key].raw;
+        updateSimulator();
+      }
+
+      function renderProfiles() {
+        while (profilesGrid.firstChild) profilesGrid.removeChild(profilesGrid.firstChild);
+        const list = PROFILES_DATA.filter((p) => curReg === "all" || p.reg === curReg);
+        const isTr = curLang === "tr";
+        for (const item of list) {
+          const card = document.createElement("div");
+          card.className = "prof-card";
+          const b = document.createElement("div");
+          b.className = "prof-reg";
+          b.textContent = isTr ? item.badgeTr : item.badgeEn;
+          const t = document.createElement("div");
+          t.className = "prof-title";
+          t.textContent = isTr ? item.titleTr : item.titleEn;
+          const d = document.createElement("p");
+          d.className = "prof-desc";
+          d.textContent = isTr ? item.descTr : item.descEn;
+          card.appendChild(b);
+          card.appendChild(t);
+          card.appendChild(d);
+          profilesGrid.appendChild(card);
+        }
+      }
+
+      function applyLanguage(lang) {
+        curLang = lang;
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+        document.title = dict.pageTitle;
+        document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+        document.getElementById("btnLangTr").classList.toggle("active", lang === "tr");
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          const k = node.getAttribute("data-i18n");
+          if (k && dict[k]) node.textContent = dict[k];
+        });
+        renderProfiles();
+        updateSimulator();
+      }
+
+      document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
+      document.getElementById("btnLangTr").addEventListener("click", () => applyLanguage("tr"));
+
+      document.getElementById("scenGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-scen]");
+        if (!btn) return;
+        document.querySelectorAll("#scenGroup .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadScenario(btn.getAttribute("data-scen"));
+      });
+
+      document.getElementById("modeGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mode]");
+        if (!btn) return;
+        document.querySelectorAll("#modeGroup .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        curMode = btn.getAttribute("data-mode");
+        updateSimulator();
+      });
+
+      document.getElementById("profFilterGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-reg]");
+        if (!btn) return;
+        document.querySelectorAll("#profFilterGroup .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        curReg = btn.getAttribute("data-reg");
+        renderProfiles();
+      });
+
+      demoInput.addEventListener("input", updateSimulator);
+
+      document.getElementById("btnCopyDemo").addEventListener("click", () => {
+        const copyFallback = (txt) => {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.style.cssText = "position:fixed;top:-9999px;opacity:0;";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestMaskedPlain).catch(() => copyFallback(latestMaskedPlain));
+        } else {
+          copyFallback(latestMaskedPlain);
+        }
+        showToast(I18N[curLang].copiedToast);
+      });
+
+      loadScenario("us_hipaa");
+      applyLanguage("en");
+    })();
+  </script>
+</body>
+</html>

@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PromptVeil Studio v5.0 — 100% Local AI Privacy, HIPAA, GDPR &amp; DevOps Shield</title>
+  <title>PromptVeil — Privacy &amp; Redaction Studio for Documents, Photos &amp; AI</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-soft: #0d1424;
-      --card: rgba(17, 25, 44, 0.84);
-      --card-strong: #121c33;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-accent: rgba(99, 102, 241, 0.48);
-      --text: #f8fafc;
-      --text-2: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-2: #38bdf8;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --radius: 16px;
+      --bg: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --card: #ffffff;
+      --card-strong: #ffffff;
+      --border: #e2e8f0;
+      --border-accent: rgba(79, 70, 229, 0.35);
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --accent-2: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --radius: 18px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -27,8 +27,8 @@
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background:
-        radial-gradient(circle at 14% 8%, rgba(99, 102, 241, 0.22), transparent 36%),
-        radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.16), transparent 34%),
+        radial-gradient(circle at 12% 6%, rgba(79, 70, 229, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 10%, rgba(16, 185, 129, 0.07), transparent 36%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -42,7 +42,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.84);
+      background: rgba(255, 255, 255, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -59,12 +59,12 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.18);
-      border: 1px solid var(--border-accent);
-      color: #c7d2fe;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #4338ca;
     }
     .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--text-2); }
-    .nav-links a:hover { color: #ffffff; }
+    .nav-links a:hover { color: var(--accent); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .lang-toggle {
@@ -117,9 +117,9 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      color: #6ee7b7;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -133,7 +133,7 @@
       max-width: 920px;
     }
     .grad-txt {
-      background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 55%, #34d399 100%);
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 58%, #059669 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -156,7 +156,7 @@
     .plat-chip {
       padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
+      background: #ffffff;
       border: 1px solid var(--border);
       font-size: 12px;
       font-weight: 600;
@@ -170,7 +170,7 @@
       border-radius: 20px;
       padding: 20px;
       text-align: left;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
     }
     .pg-toolbar {
       display: flex;
@@ -210,7 +210,7 @@
       .pg-grid { grid-template-columns: 1fr; }
     }
     .pg-col {
-      background: rgba(7, 11, 20, 0.76);
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
@@ -251,27 +251,28 @@
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
       line-height: 1.55;
-      color: #e2e8f0;
+      color: #0f172a;
       padding: 10px;
-      background: rgba(15, 23, 42, 0.55);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
     }
     .tok-pill {
       display: inline-block;
       padding: 1px 6px;
       border-radius: 5px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
       font-weight: 700;
     }
     .res-pill {
       display: inline-block;
       padding: 1px 6px;
       border-radius: 5px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
       font-weight: 700;
     }
 
@@ -302,8 +303,8 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.16);
-      color: #a5b4fc;
+      background: #eef2ff;
+      color: #4338ca;
       margin-bottom: 10px;
     }
 
@@ -324,7 +325,8 @@
       .profiles-grid { grid-template-columns: 1fr; }
     }
     .prof-card {
-      background: rgba(15, 23, 42, 0.8);
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 14px;
@@ -336,8 +338,8 @@
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
     table { width: 100%; border-collapse: collapse; min-width: 640px; }
     th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13.5px; }
-    th { background: rgba(15, 23, 42, 0.9); font-weight: 700; color: #e2e8f0; }
-    td.hi { background: rgba(99, 102, 241, 0.09); font-weight: 600; color: #ffffff; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    td.hi { background: #eef2ff; font-weight: 700; color: #312e81; }
 
     .pricing-grid {
       display: grid;
@@ -361,7 +363,7 @@
     }
     .price-card.featured {
       border-color: var(--accent);
-      box-shadow: 0 16px 44px rgba(99, 102, 241, 0.24);
+      box-shadow: 0 16px 40px rgba(79, 70, 229, 0.14);
     }
     .price-val { font-size: 32px; font-weight: 800; margin: 10px 0 4px; }
     .price-once { font-size: 12px; color: var(--emerald); font-weight: 700; margin-bottom: 14px; }
@@ -437,14 +439,14 @@
       <div class="container">
         <div class="eyebrow">
           <span class="pulse-dot"></span>
-          <span data-i18n="heroBadge">100% ON-DEVICE · ZERO SERVERS · 0 BYTES NETWORK EGRESS</span>
+          <span data-i18n="heroBadge">PRIVACY &amp; REDACTION STUDIO · 100% ON YOUR COMPUTER · ZERO CLOUD RISK</span>
         </div>
         <h1>
-          <span data-i18n="heroTitle1">Never Leak Real Client, Patient, or Code Secrets.</span><br />
-          <span class="grad-txt" data-i18n="heroTitle2">Send Reversible Natural Aliases Instead.</span>
+          <span data-i18n="heroTitle1">Hide Personal Data in Documents, Photos &amp; Text.</span><br />
+          <span class="grad-txt" data-i18n="heroTitle2">Use Safely Anywhere. Restore Real Details Anytime.</span>
         </h1>
         <p class="hero-sub" data-i18n="heroSub">
-          Pseudonymize HIPAA clinical records, legal contracts, financial tables, and .env database URIs locally in browser RAM before prompting ChatGPT, Claude, Gemini, or Cursor—and restore AI replies in 1 click or automatically on screen.
+          Upload documents, spreadsheets, screenshots, or text to hide personal data and make them safe for AI or external work. Restore the original anytime or update processed results with the real details kept only on your computer—plus get live warnings before typing personal info into AI.
         </p>
 
         <div class="hero-ctas">
@@ -458,7 +460,7 @@
           <span class="plat-chip">Firefox Add-ons</span>
           <span class="plat-chip">VS Code · Cursor · Windsurf</span>
           <span class="plat-chip">Claude Desktop Local MCP</span>
-          <span class="plat-chip">ChatGPT · Gemini · Claude · DeepSeek · Perplexity · Copilot · Grok · Mistral</span>
+          <span class="plat-chip">Works With All Major Web AI Assistants</span>
         </div>
 
         <!-- LIVE 3-COLUMN ZERO-SERVER PLAYGROUND (GLOBAL-FIRST: US HIPAA DEFAULT) -->
@@ -817,44 +819,44 @@
 
       const I18N = {
         en: {
-          pageTitle: "PromptVeil Studio v5.0 — 100% Local AI Privacy, HIPAA, GDPR & DevOps Shield",
-          navDemo: "Live Simulator", navFeatures: "Capabilities", navProfiles: "24 Industry Profiles", navCompare: "Comparison", navPricing: "Pricing",
+          pageTitle: "PromptVeil — Privacy & Redaction Studio for Documents, Photos & AI",
+          navDemo: "Live Simulator", navFeatures: "How It Works", navProfiles: "24 Industry Presets", navCompare: "Comparison", navPricing: "Pricing",
           navBuy: "Get Pro · $9.99",
-          heroBadge: "100% ON-DEVICE · ZERO SERVERS · 0 BYTES NETWORK EGRESS",
-          heroTitle1: "Never Leak Real Client, Patient, or Code Secrets.",
-          heroTitle2: "Send Reversible Natural Aliases Instead.",
-          heroSub: "Pseudonymize HIPAA clinical records, legal contracts, financial tables, and .env database URIs locally in browser RAM before prompting ChatGPT, Claude, Gemini, or Cursor—and restore AI replies in 1 click or automatically on screen.",
+          heroBadge: "PRIVACY & REDACTION STUDIO · 100% ON YOUR COMPUTER · ZERO CLOUD RISK",
+          heroTitle1: "Hide Personal Data in Documents, Photos & Text.",
+          heroTitle2: "Use Safely Anywhere. Restore Real Details Anytime.",
+          heroSub: "Upload documents, spreadsheets, screenshots, or text to hide personal data and make them safe for AI or external work. Restore the original anytime or update processed results with the real details kept only on your computer—plus get live warnings before typing personal info into AI.",
           ctaChrome: "Install for Chrome & Edge (Free)",
           ctaPro: "Buy Lifetime Pro License ($9.99)",
-          ctaTry: "Try Live in Browser ↓",
-          scenUs: "US Clinical (HIPAA 18 PHI)", scenEu: "EU & UK Finance (GDPR)", scenDev: "DevOps (.env & DB URI)", scenTr: "TR Legal (KVKK)",
-          modeSynth: "Natural Alias (Pro)", modeToken: "Bracket Token [NAME_1]",
-          btnCopyMasked: "Copy Masked",
-          col1Title: "1. What You Type (Stays on Your Device)",
-          col2Title: "2. What AI Servers See (0 Real PII)",
-          col2Badge: "0 Bytes Leaked",
-          col3Title: "3. Restored Back on Your Screen (1-Click / Auto)",
-          col3Badge: "100% Exact",
-          featHead: "Why PromptVeil Stands Apart Globally",
-          featSub: "Zero-server privacy architecture with format-preserving Office rebuilding, 20 mathematical checksum detectors, and multi-locale natural aliases.",
-          f1Tag: "US · EU · UK · TR",
-          f1Title: "20 Checksum-Verified Detectors",
-          f1Body: "Validates US HIPAA 18 PHI (NPI Luhn-80840, DEA, Medicare MBI, MRN, Ages 90+, Restricted ZIPs), IRS EIN, ABA Routing, EU VIES VAT, UK NHS/UTR Mod-11, German Steuer-ID, French SIRET, TR TCKN/VKN, DB URIs, and PEM private keys.",
-          f2Tag: "GRAMMAR-PRESERVING",
-          f2Title: "Natural Aliases & Auto In-Chat Restore",
-          f2Body: "Replaces real names, addresses, and IDs with realistic multi-locale surrogates (EN, DE, TR suffix-aware) so AI reasoning stays sharp—then restores real values in 1 click or automatically on screen.",
-          f3Tag: "WORD · EXCEL · PPTX · CSV",
-          f3Title: "Format-Preserving Office & CSV Anonymizer",
-          f3Body: "Downloads sanitized .docx, .xlsx, and .pptx files locally without breaking tables, bold styles, or Excel formulas, plus per-column redaction and SHA-256 hashing for CSV/TSV datasets.",
-          f4Tag: "VISUAL & EXIF SHIELD",
-          f4Title: "Offline Screenshot Redactor",
-          f4Body: "Black out or mosaic-blur sensitive areas on invoices, lab reports, or ID screenshots 100% inside HTML5 Canvas while automatically stripping hidden GPS and EXIF metadata.",
-          f5Tag: "COMPLIANCE PROOF",
-          f5Title: "Zero-PII SHA-256 Audit Certificates",
-          f5Body: "Generate printable A4 technical safeguard receipts for HIPAA, GDPR, and KVKK audits documenting cryptographic SHA-256 payload digests and category counts without storing raw PII.",
-          f6Tag: "IDE & MCP ECOSYSTEM",
-          f6Title: "VS Code, Cursor, Windsurf & Claude MCP",
-          f6Body: "Extend the exact same zero-server engine beyond the browser to sanitize .env configs, SQL dumps, and production logs via IDE shortcuts or our zero-dependency local stdio MCP server.",
+          ctaTry: "Try Live Redaction ↓",
+          scenUs: "US Clinical Record", scenEu: "EU & UK Finance", scenDev: "Software Secrets (.env)", scenTr: "TR Legal File",
+          modeSynth: "Natural Alias (Pro)", modeToken: "Clean Tag [NAME_1]",
+          btnCopyMasked: "Copy Redacted",
+          col1Title: "1. Original File or Text (Stays on Your Computer)",
+          col2Title: "2. Redacted & Safe to Share With AI",
+          col2Badge: "0 Personal Data Sent",
+          col3Title: "3. Updated Back With Real Details (Only on Your Device)",
+          col3Badge: "100% Accurate",
+          featHead: "Simple, Complete Privacy for Documents, Photos & AI",
+          featSub: "Everything runs locally on your own computer—hide sensitive data in one click, work freely anywhere, and put your real details back whenever you are done.",
+          f1Tag: "DOCUMENTS & TABLES",
+          f1Title: "Redact Office Files Without Breaking Layout",
+          f1Body: "Cleanly hide personal details inside Word (.docx), Excel (.xlsx), PowerPoint (.pptx), and CSV files while keeping your original tables, text styles, and spreadsheet formulas intact.",
+          f2Tag: "REVERSIBLE UPDATING",
+          f2Title: "Restore or Update With Real Details Anytime",
+          f2Body: "Use your redacted document or text safely with AI to summarize, translate, or draft—then restore it or update the finished version with the true data stored strictly on your computer.",
+          f3Tag: "LIVE AI SAFETY GUARD",
+          f3Title: "Warns You Before You Type Personal Info Into AI",
+          f3Body: "Automatically alerts you the moment you type or paste names, ID numbers, phones, or accounts into web AI engines, and lets you swap them out on the spot for complete workplace security.",
+          f4Tag: "PHOTOS & SCREENSHOTS",
+          f4Title: "Hide Sensitive Areas & Strip Photo Location",
+          f4Body: "Black out or blur private faces, account numbers, and addresses on uploaded photos, invoices, or screenshots while removing hidden GPS location metadata.",
+          f5Tag: "SMART DETECTION",
+          f5Title: "20 Verified Detectors & 24 Profession Presets",
+          f5Body: "Accurately recognizes names, national IDs, tax numbers, bank accounts, clinical identifiers, and software keys across US, European, UK, and Turkish workflows.",
+          f6Tag: "PROOF & MULTI-PLATFORM",
+          f6Title: "Works Offline Across Browsers & Code Editors",
+          f6Body: "Runs 100% offline with zero accounts or cloud uploads across major browsers, VS Code, Cursor, Windsurf, and local MCP workflows—complete with printable protection receipts.",
           profHead: "24 Global Country & Industry Compliance Profiles",
           profSub: "Activate regulatory rule presets tailored to your jurisdiction and profession in a single click.",
           regBtnAll: "All (24)", regBtnUs: "United States (6)", regBtnEu: "Europe & UK (5)", regBtnDev: "DevOps & Enterprise (5)", regBtnTr: "Türkiye (8)",
@@ -886,44 +888,44 @@
           copiedToast: "Masked text copied to clipboard (0 real PII)!"
         },
         tr: {
-          pageTitle: "PromptVeil Studio v5.0 — %100 Cihaz İçi Yapay Zeka Gizlilik, HIPAA, GDPR ve KVKK Kalkanı",
-          navDemo: "Canlı Simülatör", navFeatures: "Özellikler", navProfiles: "24 Sektör Profili", navCompare: "Karşılaştırma", navPricing: "Fiyatlandırma",
+          pageTitle: "PromptVeil — Belge, Fotoğraf ve Yapay Zeka İçin Gizlilik ve Redaksiyon Stüdyosu",
+          navDemo: "Canlı Deneme", navFeatures: "Nasıl Çalışır?", navProfiles: "24 Sektör Profili", navCompare: "Karşılaştırma", navPricing: "Fiyatlandırma",
           navBuy: "Pro Lisans · $9.99",
-          heroBadge: "%100 CİHAZ İÇİ · SIFIR SUNUCU · 0 BYTE DIŞ AĞ İSTEĞİ",
-          heroTitle1: "Yapay Zekaya Gerçek Müşteri, Hasta veya Kod Sırrı Değil,",
-          heroTitle2: "Geri Dönüştürülebilir Doğal Takma İsim Gönderin.",
-          heroSub: "HIPAA sağlık kayıtlarını, hukuki sözleşmeleri, mali tabloları ve .env veritabanı şifrelerini ChatGPT, Claude, Gemini veya Cursor'a göndermeden önce tarayıcı belleğinizde doğal takma isimlerle maskeleyin; yanıt geldiğinde tek tıkla veya ekranda otomatik olarak gerçek verilere geri döndürün.",
+          heroBadge: "GİZLİLİK VE REDAKSİYON STÜDYOSU · %100 BİLGİSAYARINIZDA · SIFIR BULUT RİSKİ",
+          heroTitle1: "Belge, Fotoğraf ve Metinlerdeki Kişisel Verileri Gizleyin.",
+          heroTitle2: "Her Yerde Güvenle Kullanın. Doğru Bilgilerle Güncelleyin.",
+          heroSub: "Yüklediğiniz belge, tablo ve fotoğraflardaki kişisel verileri gizleyerek yapay zeka dahil her yerde güvenle kullanılabilir hale getirin. İşlem bittiğinde belgenizi eski haline getirebilir veya sadece sizde kalan doğru bilgilerle güncelleyebilirsiniz; üstelik yapay zeka motorlarına kişisel veri girerken sizi uyarır ve anlık olarak değiştirir.",
           ctaChrome: "Chrome & Edge İçin Yükle (Ücretsiz)",
           ctaPro: "Ömür Boyu Pro Lisans Al ($9.99)",
-          ctaTry: "Tarayıcıda Canlı Dene ↓",
-          scenUs: "ABD Sağlık (HIPAA 18 PHI)", scenEu: "AB & UK Finans (GDPR)", scenDev: "Yazılım (.env & DB URI)", scenTr: "TR Hukuk (KVKK)",
-          modeSynth: "Doğal Takma İsim (Pro)", modeToken: "Köşeli Etiket [NAME_1]",
-          btnCopyMasked: "Maskeliyi Kopyala",
-          col1Title: "1. Sizin Yazdığınız (Cihazınızda Kalır)",
-          col2Title: "2. Yapay Zekaya Giden (0 Gerçek Veri)",
-          col2Badge: "0 Byte Sızıntı",
-          col3Title: "3. Yanıtta Ekranınıza Dönen (1-Tık / Otomatik)",
+          ctaTry: "Canlı Redaksiyonu Dene ↓",
+          scenUs: "ABD Sağlık Kaydı", scenEu: "AB & UK Finans", scenDev: "Yazılım Sırları (.env)", scenTr: "TR Hukuk Dosyası",
+          modeSynth: "Doğal Takma İsim (Pro)", modeToken: "Temiz Etiket [NAME_1]",
+          btnCopyMasked: "Redakte Metni Kopyala",
+          col1Title: "1. Orijinal Belge veya Metin (Bilgisayarınızda Kalır)",
+          col2Title: "2. Redakte Edilmiş ve Kullanıma Hazır Metin",
+          col2Badge: "0 Kişisel Veri Çıkar",
+          col3Title: "3. Sadece Sizdeki Doğru Bilgilerle Güncellenmiş Hali",
           col3Badge: "%100 Birebir",
-          featHead: "Neden Küresel Rakiplerden Tamamen Ayrışır?",
-          featSub: "Aylık abonelikli bulut DLP araçlarının aksine sıfır sunucu maliyeti, biçim koruyan Office maskeleme, 20 matematiksel sağlamalı algılayıcı ve çok dilli doğal takma isim motoru.",
-          f1Tag: "ABD · AB · UK · TR",
-          f1Title: "20 Matematiksel Sağlamalı Algılayıcı",
-          f1Body: "ABD HIPAA 18 PHI (NPI Luhn-80840, DEA, Medicare MBI, MRN, 90+ Yaş, Kısıtlı ZIP), IRS EIN, ABA Routing, AB VIES VAT, İngiltere NHS/UTR, Alman Steuer-ID, Fransız SIRET, TCKN, VKN/MERSİS, DB URI ve PEM özel anahtarlarını doğrular.",
-          f2Tag: "DİLBİLGİSİ VE EK UYUMLU",
-          f2Title: "Doğal Takma İsim & Sohbet İçi Otomatik Dönüşüm",
-          f2Body: "Gerçek isim, adres ve kimlikleri İngilizce, Almanca ve Türkçe ek uyumunu koruyan doğal karşılıklarla değiştirir; yapay zeka yanıtı geldiğinde tek tıkla veya ekranda otomatik olarak orijinale çevirir.",
-          f3Tag: "WORD · EXCEL · PPTX · CSV",
-          f3Title: "Biçim Koruyan Office & CSV Maskeleyici",
-          f3Body: "Tabloları, kalın yazı tiplerini ve Excel formüllerini bozmadan maskeli .docx, .xlsx ve .pptx indirir; CSV/TSV veri setlerinde sütun bazlı Tam Karartma veya SHA-256 özetleme uygular.",
-          f4Tag: "GÖRSEL & EXIF KALKANI",
-          f4Title: "Çevrimdışı Ekran Görüntüsü Karartıcı",
-          f4Body: "Fatura, tahlil veya kimlik ekran görüntülerindeki hassas alanları tarayıcı dışına çıkmadan siyah bant ya da mozaikle kapatır ve gizli GPS/EXIF konum verilerini otomatik temizler.",
-          f5Tag: "DENETİM KANITI",
-          f5Title: "Sıfır-Veri SHA-256 Uyumluluk Sertifikası",
-          f5Body: "HIPAA, GDPR ve KVKK denetimleri için gerçek kişisel verinin tek harfini bile kaydetmeden kriptografik SHA-256 özetleri ve kategori sayılarını içeren yazdırılabilir A4 teknik tedbir belgesi üretir.",
-          f6Tag: "IDE & MCP EKOSİSTEMİ",
-          f6Title: "VS Code, Cursor, Windsurf & Claude MCP",
-          f6Body: "Aynı sıfır sunuculu motoru tarayıcı dışına taşıyarak .env dosyalarını, SQL sorgularını ve sunucu kayıtlarını IDE kısayollarıyla veya yerel stdio MCP sunucusu üzerinden temizler.",
+          featHead: "Belge, Fotoğraf ve Yapay Zeka İçin Tam Gizlilik",
+          featSub: "Tüm işlemler hiçbir sunucuya yüklenmeden kendi bilgisayarınızda gerçekleşir; kişisel verileri tek tıkla gizleyin, istediğiniz yerde kullanın ve işiniz bittiğinde gerçek verilerle tamamlayın.",
+          f1Tag: "BELGELER VE TABLOLAR",
+          f1Title: "Sayfa Düzenini Bozmadan Belge Redaksiyonu",
+          f1Body: "Word (.docx), Excel (.xlsx), PowerPoint (.pptx) ve CSV dosyalarınızdaki kişisel verileri; tabloları, yazı stillerini ve formülleri hiç bozmadan gizleyip temiz kopya olarak indirin.",
+          f2Tag: "GERİ DÖNÜŞTÜRÜLEBİLİR GÜNCELLEME",
+          f2Title: "Eski Haline Getirin veya Doğru Bilgilerle Güncelleyin",
+          f2Body: "Redakte ettiğiniz belgeyi veya metni yapay zeka dahil istediğiniz yerde özetletin, çevirtin veya düzenletin; sonrasında sadece sizin cihazınızda duran gerçek bilgilerle anında güncelleyin.",
+          f3Tag: "CANLI GİZLİLİK UYARISI",
+          f3Title: "Yapay Zekaya Kişisel Bilgi Girerken Sizi Uyarır",
+          f3Body: "Yapay zeka motorlarına isim, kimlik numarası, telefon veya hesap bilgisi girmeye çalıştığınızda sizi göndermeden önce uyarır; isterseniz girdilerinizi anlık olarak değiştirerek tam iş güvenliği sağlar.",
+          f4Tag: "FOTOĞRAF VE EKRAN GÖRÜNTÜSÜ",
+          f4Title: "Fotoğraflardaki Özel Alanları ve Konumu Gizleyin",
+          f4Body: "Yüklediğiniz fotoğraf, fatura veya ekran görüntülerindeki hassas alanları siyah bant ya da mozaikle kapatır; fotoğrafın içindeki gizli GPS konum verilerini otomatik siler.",
+          f5Tag: "AKILLI ALGILAMA",
+          f5Title: "20 Doğrulamalı Algılayıcı ve 24 Meslek Profili",
+          f5Body: "İsim, T.C. kimlik, vergi numarası, IBAN, kredi kartı, açık adres, hasta/dosya numaraları ve yazılım şifrelerini Türkiye, ABD ve Avrupa formatlarında otomatik tanır.",
+          f6Tag: "ÇEVRİMDIŞI VE ÇOKLU PLATFORM",
+          f6Title: "Tarayıcılarda ve Kod Editörlerinde Çevrimdışı Çalışır",
+          f6Body: "Üyelik veya bulut yüklemesi olmadan internet kapalıyken bile çalışır; gerektiğinde kişisel veri kaydetmeyen yazdırılabilir redaksiyon kanıt belgesi üretir.",
           profHead: "24 Küresel Ülke ve Sektör Uyum Profili",
           profSub: "Tek tıkla ülke mevzuatınıza ve uzmanlık alanınıza uygun algılama kurallarını devreye alın.",
           regBtnAll: "Tümü (24)", regBtnUs: "ABD / US (6)", regBtnEu: "Avrupa & UK (5)", regBtnDev: "Yazılım & Kurum (5)", regBtnTr: "Türkiye (8)",

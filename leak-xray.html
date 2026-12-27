@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/pv_official_favicon_32.png" />
   <title>PromptVeil Studio v5.2 — Pre-AI Document Leak X-Ray (100% On-Device RAM)</title>
+  <meta name="description" content="Inspect hidden Word Track Changes, comments, Excel veryHidden sheets, orphaned PivotCache rows, and selectable text beneath PDF black boxes 100% locally in browser RAM." />
+  <link rel="canonical" href="https://promptveil.org/leak-xray.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PromptVeil Studio" />
+  <meta property="og:url" content="https://promptveil.org/leak-xray.html" />
+  <meta property="og:title" content="Pre-AI Document Leak X-Ray — Inspect Hidden Word, Excel &amp; PDF Layers Offline" />
+  <meta property="og:description" content="See every hidden XML revision, margin comment, Excel PivotCache record, and PDF text stream that ChatGPT and Claude read behind clean views — 0 bytes uploaded." />
+  <meta property="og:image" content="https://promptveil.org/assets/pv_cinema_2k_xray_loupe.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pre-AI Document Leak X-Ray (100% Local RAM)" />
+  <meta name="twitter:description" content="Inspect hidden Word Track Changes, Excel PivotCaches &amp; PDF streams before uploading to AI." />
+  <meta name="twitter:image" content="https://promptveil.org/assets/pv_cinema_2k_xray_loupe.jpg" />
   <style>
     :root {
       --art-logo: url("assets/pv_official_logo_256.png");
@@ -1926,7 +1938,67 @@
         const ssnRe = /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g;
         while ((m = ssnRe.exec(text)) !== null) {
           add("pii", "US Social Security Number (SSN)", "ABD Sosyal Güvenlik No (SSN)", sourceLabel, m[0],
-            "Structured taxpayer identity number.", "Yapılandırılmış kimlik / vergi numarası.", "crit");
+            "Structured taxpayer & HIPAA Safe Harbor identifier (#7).", "Yapılandırılmış kimlik / vergi numarası.", "crit");
+        }
+        const npiRe = /(?:\bNPI\s*[:#\-–]?\s*)?\b([12]\d{9})\b/gi;
+        while ((m = npiRe.exec(text)) !== null) {
+          const d = m[1];
+          const full = "80840" + d;
+          let sum = 0, alt = false;
+          for (let i = full.length - 1; i >= 0; i--) {
+            let n = full.charCodeAt(i) - 48;
+            if (alt) { n *= 2; if (n > 9) n -= 9; }
+            sum += n; alt = !alt;
+          }
+          if (sum % 10 === 0) {
+            add("pii", "Luhn-80840 Verified US Provider NPI", "Doğrulanmış ABD Hekim NPI Kodu", sourceLabel, d,
+              "CMS National Provider Identifier verified via Luhn-80840.", "Luhn-80840 kontrol toplamı doğrulanmış ABD hekim kodu.", "crit");
+          }
+        }
+        const deaRe = /\b([A-HJ-MP-UX][A-Z])(\d{7})\b/g;
+        while ((m = deaRe.exec(text)) !== null) {
+          const dg = m[2];
+          const chk = ((Number(dg[0]) + Number(dg[2]) + Number(dg[4])) + 2 * (Number(dg[1]) + Number(dg[3]) + Number(dg[5]))) % 10;
+          if (chk === Number(dg[6])) {
+            add("pii", "Checksum-Verified US DEA Number", "Doğrulanmış ABD DEA Reçete Kodu", sourceLabel, m[0],
+              "Controlled-substance prescriber DEA registration exposed.", "Kontrollü ilaç reçeteleme DEA numarası açıkta.", "crit");
+          }
+        }
+        const mbiRe = /\b[1-9][AC-HJKMNP-RT-Y][0-9AC-HJKMNP-RT-Y]\d-?[AC-HJKMNP-RT-Y][0-9AC-HJKMNP-RT-Y]\d-?[AC-HJKMNP-RT-Y]{2}\d{2}\b/gi;
+        while ((m = mbiRe.exec(text)) !== null) {
+          add("pii", "US Medicare Beneficiary Identifier (MBI)", "ABD Medicare Hasta No (MBI)", sourceLabel, m[0],
+            "HIPAA Safe Harbor health plan beneficiary identifier (#9).", "HIPAA kapsamında sağlık planı hak sahibi numarası.", "crit");
+        }
+        const mrnRe = /(?:MRN|Medical\s*Record(?:\s*No|\s*#|\s*Number)?|Patient\s*ID|Chart\s*No)\s*[:#\-–]?\s*([A-Z0-9-]{4,18})\b/gi;
+        while ((m = mrnRe.exec(text)) !== null) {
+          if (/\d/.test(m[1])) {
+            add("pii", "HIPAA Medical Record Number (MRN)", "Tıbbi Hasta Dosya No (MRN)", sourceLabel, m[0].trim(),
+              "HIPAA Safe Harbor direct clinical chart identifier (#8).", "Doğrudan klinik hasta kayıt tanımlayıcısı.", "crit");
+          }
+        }
+        const age90Re = /\b(?:(?:9\d|1[01]\d)(?:[\s-]+(?:years?[\s-]+old|yrs?[\s-]+old|year[\s-]+old|yr[\s-]+old)|\s*(?:y\/o|yo))|(?:Patient\s*Age|Age)\s*[:#\-–]\s*(?:9\d|1[01]\d))\b/gi;
+        while ((m = age90Re.exec(text)) !== null) {
+          add("pii", "HIPAA Safe Harbor Age Over 89", "HIPAA 89 Üstü Yaş Verisi", sourceLabel, m[0].trim(),
+            "Ages > 89 are direct PHI under 45 CFR 164.514(b) and must be aggregated to 90+.", "45 CFR 164.514(b) uyarınca 89 üstü yaş doğrudan kimlik verisidir.", "crit");
+        }
+        const einRe = /(?:EIN|FEIN|Federal\s*Tax\s*ID|Tax\s*ID)\s*[:#\-–]?\s*(\d{2}-\d{7})\b/gi;
+        while ((m = einRe.exec(text)) !== null) {
+          add("pii", "US IRS Employer Tax ID (EIN/FEIN)", "ABD Kurumsal Vergi No (EIN)", sourceLabel, m[1],
+            "Corporate federal tax identifier exposed to AI.", "ABD federal şirket vergi numarası açıkta.", "crit");
+        }
+        const abaRe = /(?:ABA|Routing(?:\s*Number|\s*#)?|ACH\s*Routing)\s*[:#\-–]?\s*(\d{9})\b/gi;
+        while ((m = abaRe.exec(text)) !== null) {
+          const d = m[1];
+          const s = 3*(+d[0]+ +d[3]+ +d[6]) + 7*(+d[1]+ +d[4]+ +d[7]) + (+d[2]+ +d[5]+ +d[8]);
+          if (s > 0 && s % 10 === 0) {
+            add("pii", "Mod-10 Verified US ABA Routing Number", "Doğrulanmış ABD ABA Banka Kodu", sourceLabel, d,
+              "Wire/ACH bank routing transit number passes checksum.", "Mod-10 doğrulanmış ABD banka transfer kodu.", "crit");
+          }
+        }
+        const uscisRe = /\b(?:A-?\d{3}-\d{3}-\d{3}|(?:EAC|WAC|LIN|SRC|IOE|MSC|NBC)(?:-?\d{2}-?\d{3}-?\d{5}|\d{10})|\d:[0-9]{2}-(?:cv|cr|mc|bk|ap)-\d{4,6}(?:-[A-Z]{2,4})?)\b/g;
+        while ((m = uscisRe.exec(text)) !== null) {
+          add("pii", "US Federal Docket / USCIS Immigration ID", "ABD Mahkeme / USCIS Göçmenlik Dosya No", sourceLabel, m[0],
+            "Privileged court docket, Alien A-Number, or USCIS petition receipt.", "Gizli mahkeme esas veya USCIS göçmenlik başvuru numarası.", "crit");
         }
         const cardRe = /\b(?:\d[ -]*?){13,19}\b/g;
         while ((m = cardRe.exec(text)) !== null) {
@@ -2017,6 +2089,12 @@
           if (ext === ".docx" || ext === ".xlsx" || ext === ".pptx") {
             const zip = await xrReadZip(buf);
             streamCount = 0;
+            const thumbEntry = zip.names.find((n) => /^docProps\/thumbnail\.[a-z0-9]+$/i.test(n));
+            if (thumbEntry) {
+              streamCount++;
+              findings.push({ cat: "meta", layerEn: "Cached Pre-Redaction Document Thumbnail", layerTr: "Önbelleğe Alınmış Belge Önizleme Görseli", loc: thumbEntry, val: thumbEntry + " (Embedded page snapshot)", whyEn: "Retains a visual snapshot of page 1 even after text edits unless scrubbed.", whyTr: "Metin düzenlense bile ilk sayfanın eski görsel kopyasını ZIP içinde saklar.", sev: "warn" });
+              rawLines.push("!! [EMBEDDED THUMBNAIL] " + thumbEntry);
+            }
             if (zip.names.includes("docProps/core.xml")) {
               const cXml = await zip.getText("docProps/core.xml");
               streamCount++;
@@ -2103,6 +2181,18 @@
                 rawLines.push("[XLSX SHARED STRINGS] " + shared.slice(0, 750));
                 xrScanPii(shared, "xl/sharedStrings.xml", findings, seen);
               }
+              const pivotFiles = zip.names.filter((n) => /^xl\/pivotCache\/pivotCache(?:Definition|Records)\d*\.xml$/i.test(n));
+              for (const pf of pivotFiles) {
+                const pXml = await zip.getText(pf);
+                streamCount++;
+                const pVals = (pXml.match(/\bv="([^"]+)"/gi) || []).map((m) => xrDecXml(m.slice(3, -1)).trim()).filter(Boolean);
+                if (pVals.length) {
+                  const preview = pVals.slice(0, 12).join(" | ");
+                  findings.push({ cat: "hidden", layerEn: "Orphaned Excel PivotCache Records", layerTr: "Silinmiş Satırları Saklayan Excel PivotCache Önbelleği", loc: pf, val: preview.slice(0, 220), whyEn: "Deleting source rows in Excel leaves historical records intact inside xl/pivotCache/*.xml where LLMs & parsers read them!", whyTr: "Excel'de kaynak satırları silseniz bile eski veriler xl/pivotCache/*.xml içinde kalır ve yapay zekâ tarafından okunur!", sev: "crit" });
+                  rawLines.push("!! [ORPHANED PIVOTCACHE " + pf + "] " + preview.slice(0, 600));
+                  xrScanPii(pVals.join(" "), pf, findings, seen);
+                }
+              }
               if (zip.names.includes("xl/workbook.xml")) {
                 const wb = await zip.getText("xl/workbook.xml");
                 streamCount++;
@@ -2136,6 +2226,15 @@
               if (m && m[1].trim()) {
                 findings.push({ cat: "meta", layerEn: "PDF Info /" + k, layerTr: "PDF Üstveri /" + k, loc: "PDF Trailer → /" + k, val: m[1].trim(), whyEn: "Embedded PDF dictionary metadata reveals author/tool origin.", whyTr: "PDF sözlük katmanı yazar ve yazılım kimliğini saklar.", sev: "warn" });
                 rawLines.push("[PDF INFO /" + k + "] " + m[1].trim());
+              }
+            }
+            const xmpMatch = raw.match(/<x:xmpmeta[\s\S]{1,12000}?<\/x:xmpmeta>/i);
+            if (xmpMatch) {
+              const xmpCreators = (xmpMatch[0].match(/<(?:dc:creator|dc:title|pdf:Keywords|xmp:CreatorTool)[^>]*>[\s\S]*?<\/(?:dc:creator|dc:title|pdf:Keywords|xmp:CreatorTool)>/gi) || [])
+                .map((t) => t.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
+              if (xmpCreators.length) {
+                findings.push({ cat: "meta", layerEn: "PDF XMP Metadata Packet (<x:xmpmeta>)", layerTr: "PDF XMP Üstveri Paketi (<x:xmpmeta>)", loc: "PDF Catalog → /Metadata XMP Stream", val: xmpCreators.join(" · ").slice(0, 200), whyEn: "Survives basic /Info trailer scrubbing unless the entire PDF binary is rebuilt.", whyTr: "Yalnızca /Info temizlense bile XMP akışı içinde yazar ve kurum izlerini korur.", sev: "warn" });
+                rawLines.push("[PDF XMP METADATA] " + xmpCreators.join(" | "));
               }
             }
             const hasBoxes = /\b(?:re\s+f|0\s+0\s+0\s+rg)\b/.test(raw);
@@ -2180,6 +2279,7 @@
           xrScanPii(fb, name, findings, seen);
         }
 
+        xrActivePresetKind = null;
         xrSetAudit({
           fileName: name,
           fileSize: (buf.byteLength / 1024).toFixed(1) + " KB",
@@ -2190,9 +2290,12 @@
         }, false);
       }
 
+      var xrActivePresetKind = null;
       function xrLoadPreset(kind, skipScroll) {
+        xrActivePresetKind = kind;
         if (kind === "docx") {
-          xrSetAudit({
+          const isTrSample = curLang === "tr";
+          xrSetAudit(isTrSample ? {
             fileName: "Sample-NDA-Hidden-Leak-Test.docx",
             fileSize: "38.8 KB",
             fileHash: "SHA-256: 9f4c2e81b703d1a4…",
@@ -2209,6 +2312,24 @@
               "!! [HIDDEN <w:del w:author=\"Av. Selim Kaya\">] Atlas Biyoteknoloji A.S. (CEO: Kerem Soylu, TCKN: 10000000146, Escrow IBAN: DE89 3704 0044 0532 0130 00, Acquisition Cap: $1,480,000 USD)",
               "!! [word/comments.xml w:author=\"M. Demir\"] INTERNAL LEGAL NOTE: Do not reveal our pending $320,000 tax reserve or wire contact kerem.soylu@atlasbio.com.tr (+90 532 418 90 22) prior to closing.",
               "[docProps/core.xml + app.xml] <dc:creator>Av. Selim Kaya</dc:creator> <Company>Kaya & Partners Corporate Law</Company>"
+            ].join("\n\n")
+          } : {
+            fileName: "Sample-NDA-Hidden-Leak-Test.docx",
+            fileSize: "38.8 KB",
+            fileHash: "SHA-256: 9f4c2e81b703d1a4…",
+            streamCount: 6,
+            findings: [
+              { cat: "hidden", layerEn: "Deleted Track Changes (<w:del>)", layerTr: "Silinmiş Track Changes Geçmişi (<w:del>)", loc: "word/document.xml (author: Sarah Jenkins, Esq.)", val: "Apex BioTherapeutics Inc. (Patient Trial MRN: 8849201-A, Physician NPI: 1245319599, FEIN: 54-2819402, Escrow ABA Routing: 021000021, Settlement Cap: $1,480,000 USD)", whyEn: "Invisible in Word Clean View, yet parsed verbatim by ChatGPT, Claude & XML extractors (ABA Formal Opinion 512 / HIPAA risk)!", whyTr: "Temiz görünümde gizlidir ama ChatGPT ve Claude bu silinmiş paragrafı kelime kelime okur!", sev: "crit" },
+              { cat: "hidden", layerEn: "Internal Margin Comment", layerTr: "Unutulmuş İç Yorum Balonu", loc: "word/comments.xml (author: R. Vance, Managing Partner)", val: "PRIVILEGED COUNSEL NOTE: Do not disclose our $320,000 malpractice reserve or client SSN 412-58-9034 / contact s.jenkins@apexbiomed.com ((212) 555-0194) before closing.", whyEn: "Privileged partner comment balloon in word/comments.xml goes straight into the LLM prompt context.", whyTr: "Avukatın kenarda unuttuğu strateji notu doğrudan yapay zekâya gider.", sev: "crit" },
+              { cat: "meta", layerEn: "Hidden XML Creator & Law Firm Metadata", layerTr: "Gizli XML Yazar ve Hukuk Bürosu Kaydı", loc: "docProps/core.xml + app.xml", val: "Sarah Jenkins, Esq. · Vance & Jenkins LLP, New York (Revision #19)", whyEn: "Exposes originating law firm and partner identity inside OpenXML properties.", whyTr: "Dosyayı hazırlayan hukuk bürosunu ve ortak avukat adını ifşa eder.", sev: "warn" },
+              { cat: "pii", layerEn: "Luhn-80840 Verified US Provider NPI & MRN", layerTr: "Doğrulanmış ABD Hekim NPI & MRN", loc: "word/document.xml (<w:del>)", val: "NPI: 1245319599 · MRN: 8849201-A", whyEn: "HIPAA Safe Harbor clinical identifiers recovered from deleted Track Changes XML.", whyTr: "Silinmiş revizyon katmanından çıkarılan sağlık tanımlayıcıları.", sev: "crit" },
+              { cat: "pii", layerEn: "Mod-10 Verified US ABA Routing & FEIN", layerTr: "Doğrulanmış ABD ABA Kodu & FEIN", loc: "word/document.xml (<w:del>)", val: "ABA: 021000021 · FEIN: 54-2819402 · SSN: 412-58-9034", whyEn: "Checksum-verified US banking, tax, and SSN identifiers exposed in deleted run.", whyTr: "Silinmiş XML katmanından okunan ABD banka ve vergi numaraları.", sev: "crit" }
+            ],
+            rawText: [
+              "[VISIBLE WORD PAGE] Mutual Non-Disclosure & Clinical Trial Settlement between [PARTY_A_REDACTED] and [PARTY_B_REDACTED]...",
+              "!! [HIDDEN <w:del w:author=\"Sarah Jenkins, Esq.\">] Apex BioTherapeutics Inc. (Patient Trial MRN: 8849201-A, Physician NPI: 1245319599, FEIN: 54-2819402, Escrow ABA Routing: 021000021, Settlement Cap: $1,480,000 USD)",
+              "!! [word/comments.xml w:author=\"R. Vance, Managing Partner\"] PRIVILEGED COUNSEL NOTE: Do not disclose our $320,000 malpractice reserve or client SSN 412-58-9034 / contact s.jenkins@apexbiomed.com ((212) 555-0194) before closing.",
+              "[docProps/core.xml + app.xml] <dc:creator>Sarah Jenkins, Esq.</dc:creator> <Company>Vance & Jenkins LLP (New York, NY)</Company>"
             ].join("\n\n")
           }, skipScroll);
         } else if (kind === "xlsx") {
@@ -2410,7 +2531,7 @@
           const k = n.getAttribute("data-i18n");
           if (k && d[k]) n.textContent = d[k];
         });
-        xrRender();
+        if (xrActivePresetKind === "docx") { xrLoadPreset("docx", true); } else { xrRender(); }
       }
       document.getElementById("btnLangEn").addEventListener("click", () => setStandaloneLang("en"));
       document.getElementById("btnLangTr").addEventListener("click", () => setStandaloneLang("tr"));

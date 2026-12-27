@@ -79,7 +79,7 @@
       align-items: center;
       justify-content: space-between;
       height: 66px;
-      gap: 16px;
+      gap: 10px;
     }
     .brand-lockup {
       display: inline-flex;
@@ -1404,6 +1404,215 @@
       box-shadow: var(--shadow-md);
     }
     .toast-msg.show { opacity: 1; }
+  
+    /* ======================== 60-30-10 CINEMATOGRAPHIC X-RAY & B2B TRANSLATION SUITE ======================== */
+    .xray-section {
+      padding: 76px 0;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .xray-cinema-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--bg-obsidian);
+      color: #ffffff;
+      padding: 36px 34px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line-dark);
+      box-shadow: var(--shadow-md);
+    }
+    .xray-cinema-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(9, 16, 23, 0.94) 0%, rgba(9, 16, 23, 0.80) 56%, rgba(18, 69, 84, 0.42) 100%);
+      z-index: 1;
+    }
+    .xray-cinema-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .xray-cinema-grid { grid-template-columns: 1fr; }
+      .xray-cinema-hero { padding: 26px 20px; }
+    }
+    .xr-drop-glass {
+      background: rgba(15, 26, 36, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1.5px dashed rgba(226, 168, 75, 0.52);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.16s ease;
+    }
+    .xr-drop-glass:hover, .xr-drop-glass.xr-drag {
+      border-color: var(--amber-bright);
+      background: rgba(18, 69, 84, 0.58);
+      transform: translateY(-1px);
+    }
+    .xr-results-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .xr-top-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 860px) {
+      .xr-top-bar { grid-template-columns: 1fr; }
+    }
+    .xr-score-dial {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--bg-obsidian);
+      color: var(--amber-bright);
+      border: 3px solid var(--amber-key);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(9, 16, 23, 0.14);
+    }
+    .xr-score-dial strong { font-size: 25px; line-height: 1; font-weight: 900; }
+    .xr-score-dial span { font-size: 9.5px; letter-spacing: 0.06em; color: var(--teal-ice); margin-top: 2px; font-weight: 700; }
+    .xr-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .xr-badge-amber { background: var(--amber-soft); color: var(--amber-bronze); border: 1px solid rgba(226, 168, 75, 0.45); }
+    .xr-badge-teal { background: var(--teal-soft); color: var(--teal-deep); border: 1px solid rgba(26, 102, 122, 0.3); }
+    .xr-badge-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(21, 127, 104, 0.3); }
+    .xr-meta-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-stone);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+    .xr-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    @media (max-width: 780px) {
+      .xr-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .xr-kpi-cell {
+      background: var(--bg-stone);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .xr-kpi-cell strong { font-size: 24px; font-weight: 800; display: block; line-height: 1.1; color: var(--ink); }
+    .xr-kpi-cell span { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .xr-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 940px) {
+      .xr-split { grid-template-columns: 1fr; }
+    }
+    .xr-list-wrap {
+      display: grid;
+      gap: 10px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .xr-finding {
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--amber-key);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .xr-finding.xr-warn { border-left-color: var(--teal-mid); }
+    .xr-f-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+    .xr-f-title { font-size: 12.5px; color: var(--ink); }
+    .xr-f-loc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--ink-muted); }
+    .xr-f-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--bg-stone);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 6px 8px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    .xr-f-why { font-size: 12px; color: var(--ink-muted); margin-top: 5px; }
+    .xr-terminal {
+      background: var(--bg-obsidian);
+      color: #dbe7f0;
+      border: 1px solid var(--bg-obsidian-2);
+      border-radius: 12px;
+      padding: 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.62;
+      max-height: 410px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .xr-term-hi {
+      background: rgba(226, 168, 75, 0.20);
+      color: var(--amber-bright);
+      border: 1px solid rgba(226, 168, 75, 0.42);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .b2b-bridge-card {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 900px) {
+      .b2b-bridge-card { grid-template-columns: 1fr; }
+    }
+    .b2b-bridge-art {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+    }
+    .b2b-bridge-body {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -1415,26 +1624,27 @@
         <span class="brand-mark" role="img" aria-label="PromptVeil Official Logo"></span>
         <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden;"><defs><linearGradient id="pvShieldGrad"><stop offset="0%" stop-color="#ffffff"/></linearGradient></defs></svg>
         <span>PromptVeil</span>
-        <span class="brand-release-tag">STUDIO 5.1</span>
+        <span class="brand-release-tag">STUDIO 5.2</span>
       </a>
 
       <nav class="primary-nav" aria-label="Main Navigation">
         <button type="button" class="mega-trigger" data-mega="products" aria-expanded="false">
-          <span data-i18n="navProducts">Products &amp; Engines</span>
+          <span data-i18n="navProducts">Products</span>
           <svg class="chev-svg" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" class="mega-trigger" data-mega="solutions" aria-expanded="false">
-          <span data-i18n="navSolutions">Industries &amp; Compliance</span>
+          <span data-i18n="navSolutions">Solutions</span>
           <svg class="chev-svg" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" class="mega-trigger" data-mega="security" aria-expanded="false">
-          <span data-i18n="navSecurity">Security Architecture</span>
+          <span data-i18n="navSecurity">Security</span>
           <svg class="chev-svg" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" class="mega-trigger" data-mega="resources" aria-expanded="false">
-          <span data-i18n="navResources">Downloads &amp; Resources</span>
+          <span data-i18n="navResources">Downloads</span>
           <svg class="chev-svg" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <a href="#xray" class="nav-direct-link" style="color:var(--teal-deep);font-weight:800;" data-i18n="navXray">Leak X-Ray</a>
         <a href="#pricing" class="nav-direct-link" data-i18n="navPricing">Pricing</a>
       </nav>
 
@@ -1508,7 +1718,7 @@
         </div>
 
         <div class="mega-spotlight">
-          <img class="mega-spot-img" data-clone-img="masterImgOffice" alt="PromptVeil Optical Document Architecture" />
+          <img class="mega-spot-img" src="assets/pv_cinema_2k_office_layers.jpg" data-clone-img="masterImgOffice" alt="PromptVeil Optical Document Architecture" />
           <div class="mega-spot-body">
             <div class="mega-spot-eyebrow" data-i18n="mm1SpotEye">RELEASE 5.1 · TORTURE-VERIFIED</div>
             <h4 class="mega-spot-title" data-i18n="mm1SpotTitle">Interactive 5-Mode Redaction Workbench</h4>
@@ -1577,7 +1787,7 @@
         </div>
 
         <div class="mega-spotlight">
-          <img class="mega-spot-img" data-clone-img="masterImgScan" alt="Global Regulatory Compliance" />
+          <img class="mega-spot-img" src="assets/pv_cinema_2k_optical_scan.jpg" data-clone-img="masterImgScan" alt="Global Regulatory Compliance" />
           <div class="mega-spot-body">
             <div class="mega-spot-eyebrow" data-i18n="mm2SpotEye">AUDIT ATTESTATION</div>
             <h4 class="mega-spot-title" data-i18n="mm2SpotTitle">24 One-Click Industry Presets + SHA-256 Receipts</h4>
@@ -1635,7 +1845,7 @@
                 <span class="mega-item-desc" data-i18n="mm3I5D">Sub-55ms bound on 90 KB pathological inputs, nested quantifier rejection, and NTFS path-traversal stripping.</span>
               </span>
             </button>
-            <a class="mega-item" href="https://hawkhawk9090.github.io/promptveil-privacy/" target="_blank" rel="noopener">
+            <a class="mega-item" href="privacy.html" target="_blank" rel="noopener">
               <span class="mega-ico">DOC</span>
               <span>
                 <span class="mega-item-title" data-i18n="mm3I6T">Published Zero-Data Privacy Policy ↗</span>
@@ -1646,7 +1856,7 @@
         </div>
 
         <div class="mega-spotlight">
-          <img class="mega-spot-img" data-clone-img="masterImgVault" alt="Titanium Quartz Cryptographic Core" />
+          <img class="mega-spot-img" src="assets/pv_cinema_2k_titanium_vault.jpg" data-clone-img="masterImgVault" alt="Titanium Quartz Cryptographic Core" />
           <div class="mega-spot-body">
             <div class="mega-spot-eyebrow" data-i18n="mm3SpotEye">AIR-GAPPED READY</div>
             <h4 class="mega-spot-title" data-i18n="mm3SpotTitle">Auditable Client-Side Source</h4>
@@ -1670,7 +1880,7 @@
                 <span class="mega-item-desc" data-i18n="mm4I1D">Official Chrome Web Store package with Side Panel, Full Studio, Context Menu, and Live AI Chat Guard.</span>
               </span>
             </a>
-            <a class="mega-item" href="https://hawkhawk9090.github.io/promptveil/PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip">
+            <a class="mega-item" href="PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip">
               <span class="mega-ico">WIN</span>
               <span>
                 <span class="mega-item-title" data-i18n="mm4I2T">Windows 10 / 11 Standalone Desktop (.ZIP) ↓</span>
@@ -1715,7 +1925,7 @@
         </div>
 
         <div class="mega-spotlight">
-          <img class="mega-spot-img" data-clone-img="masterImgHero" alt="Perpetual Studio License" />
+          <img class="mega-spot-img" src="assets/pv_cinema_2k_hero_glass.jpg" data-clone-img="masterImgHero" alt="Perpetual Studio License" />
           <div class="mega-spot-body">
             <div class="mega-spot-eyebrow" data-i18n="mm4SpotEye">PERPETUAL OWNERSHIP</div>
             <h4 class="mega-spot-title" data-i18n="mm4SpotTitle">Pay Once. Own Forever.</h4>
@@ -1729,7 +1939,7 @@
     <!-- MOBILE CLICK-TO-OPEN ACCORDION MENU -->
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mob-acc-item">
-        <button type="button" class="mob-acc-btn" data-mob-acc="m1"><span data-i18n="navProducts">Products &amp; Engines</span> <span>+</span></button>
+        <button type="button" class="mob-acc-btn" data-mob-acc="m1"><span data-i18n="navProducts">Products</span> <span>+</span></button>
         <div class="mob-acc-panel" id="m1">
           <button type="button" class="mega-item" data-jump-wb="sim" data-i18n="mm1I4T">In-Chat Upload &amp; Typing Guard</button>
           <button type="button" class="mega-item" data-jump-wb="openxml" data-i18n="mm1I1T">Office &amp; Track Changes Surgery</button>
@@ -1739,7 +1949,7 @@
         </div>
       </div>
       <div class="mob-acc-item">
-        <button type="button" class="mob-acc-btn" data-mob-acc="m2"><span data-i18n="navSolutions">Industries &amp; Compliance</span> <span>+</span></button>
+        <button type="button" class="mob-acc-btn" data-mob-acc="m2"><span data-i18n="navSolutions">Solutions</span> <span>+</span></button>
         <div class="mob-acc-panel" id="m2">
           <button type="button" class="mega-item" data-jump-reg="us" data-i18n="mm2I4T">United States (HIPAA · IRS · GLBA)</button>
           <button type="button" class="mega-item" data-jump-reg="eu" data-i18n="mm2I5T">European Union &amp; UK (GDPR · NHS)</button>
@@ -1751,7 +1961,8 @@
         <button type="button" class="mob-acc-btn" data-mob-acc="m3"><span data-i18n="navResources">Downloads &amp; Pricing</span> <span>+</span></button>
         <div class="mob-acc-panel" id="m3">
           <a class="mega-item" href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" data-i18n="ctaChrome">Add to Chrome &amp; Edge (Free)</a>
-          <a class="mega-item" href="https://hawkhawk9090.github.io/promptveil/PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip" data-i18n="ctaWin">Download Windows Desktop (.ZIP)</a>
+          <a class="mega-item" href="PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip" data-i18n="ctaWin">Download Windows Desktop (.ZIP)</a>
+          <button type="button" class="mega-item" data-jump-sec="#xray" data-i18n="navXray">Free Leak X-Ray</button>
           <button type="button" class="mega-item" data-jump-sec="#pricing" data-i18n="navPricing">Pricing</button>
           <button type="button" class="mega-item" data-jump-sec="#faq">FAQ</button>
         </div>
@@ -1785,7 +1996,8 @@
 
             <div class="hero-cta-row">
               <a class="btn btn-crimson" href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" data-i18n="ctaChrome">Add to Chrome &amp; Edge — Free</a>
-              <a class="btn btn-glass-dark" href="https://hawkhawk9090.github.io/promptveil/PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip" data-i18n="ctaWin">Windows Desktop (.ZIP)</a>
+              <a class="btn btn-glass-dark" href="PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip" data-i18n="ctaWin">Windows Desktop (.ZIP)</a>
+              <a class="btn btn-glass-dark" style="border-color:rgba(226,168,75,0.55);color:var(--amber-bright);" href="#xray" data-i18n="ctaXray">Free Document Leak X-Ray →</a>
               <button type="button" class="btn btn-glass-dark" id="btnHeroWatchFilm">
                 <span>▶</span>
                 <span data-i18n="ctaFilm">Watch Product Film</span>
@@ -1798,7 +2010,7 @@
             <div class="concept-card-head">
               <span style="display:inline-flex;align-items:center;gap:8px;">
                 <span class="brand-mark" style="width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,0.22);" aria-hidden="true"></span>
-                <span data-i18n="pipeHead">LOCAL SILICON PIPELINE · v5.1.0</span>
+                <span data-i18n="pipeHead">LOCAL SILICON PIPELINE · v5.2</span>
               </span>
               <span class="status-live-pill" data-i18n="pipeZero">0 BYTES CLOUD</span>
             </div>
@@ -1846,6 +2058,129 @@
             <span data-i18n="tm4">One-time perpetual license · zero monthly SaaS rent</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    
+    <!-- 1B. LIVE ON-DEVICE FORENSIC DOCUMENT LEAK X-RAY & B2B TRANSLATION BRIDGE (60-30-10 OPTICAL SOVEREIGNTY) -->
+    <section class="xray-section" id="xray">
+      <div class="container">
+        <div class="xray-cinema-hero">
+          <img id="masterImgXray" class="stage-bg-img" src="assets/pv_cinema_2k_xray_loupe.jpg" alt="Optical Prism Forensic Document Inspection" />
+          <div class="xray-cinema-scrim" aria-hidden="true"></div>
+          <div class="xray-cinema-grid">
+            <div>
+              <div class="hero-kicker" style="margin-bottom:12px;">
+                <span class="kicker-dot"></span>
+                <span data-i18n="xrEye">FREE PRE-AI FORENSIC X-RAY · 0 BYTES NETWORK TRANSFER</span>
+              </div>
+              <h2 style="margin:0 0 10px;font-size:clamp(24px,3.1vw,36px);line-height:1.14;letter-spacing:-0.025em;">
+                <span data-i18n="xrH1">What Do ChatGPT &amp; Claude Secretly Read</span><br />
+                <span style="color:var(--amber-bright);" data-i18n="xrH2">Inside Your "Cleaned" Word, Excel &amp; PDF Files?</span>
+              </h2>
+              <p style="margin:0 0 16px;color:rgba(255,255,255,0.84);font-size:14.5px;line-height:1.62;" data-i18n="xrLead">
+                Deleting text in Word or drawing black boxes on a PDF leaves hidden &lt;w:del&gt; Track Changes, margin comments, author XML, hidden worksheets, and underlying PDF text streams exposed to AI parsers. Drop any file to inspect it 100% inside your browser RAM.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-glass-dark btn-sm" id="btnXrDemo1" data-i18n="xrDemo1">1. Law Firm NDA (.DOCX)</button>
+                <button type="button" class="btn btn-glass-dark btn-sm" id="btnXrDemo2" data-i18n="xrDemo2">2. Sworn Translation (.XLSX)</button>
+                <button type="button" class="btn btn-glass-dark btn-sm" id="btnXrDemo3" data-i18n="xrDemo3">3. Black-Boxed PDF (.PDF)</button>
+                <a class="btn btn-glass-dark btn-sm" style="border-color:rgba(226,168,75,0.55);color:var(--amber-bright);" href="Sample-NDA-Hidden-Leak-Test.docx" download="Sample-NDA-Hidden-Leak-Test.docx" data-i18n="xrDlTrap">Download Trap NDA (.DOCX) ↓</a>
+              </div>
+            </div>
+
+            <div class="xr-drop-glass" id="xrDropzone">
+              <div style="width:46px;height:46px;margin:0 auto 10px;border-radius:12px;background:rgba(226,168,75,0.16);border:1px solid rgba(226,168,75,0.45);display:flex;align-items:center;justify-content:center;color:var(--amber-bright);">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11.5" cy="14.5" r="3.2"/><line x1="14" y1="17" x2="16.6" y2="19.6"/></svg>
+              </div>
+              <div style="font-weight:800;font-size:16px;margin-bottom:5px;" data-i18n="xrDropT">Drop .DOCX, .XLSX, .PPTX, .PDF, .EML or .ENV</div>
+              <div style="font-size:12.5px;color:rgba(255,255,255,0.72);margin-bottom:14px;" data-i18n="xrDropS">Decompressed locally in browser memory · Open DevTools → Network to verify 0 bytes uploaded</div>
+              <button type="button" class="btn btn-crimson btn-sm" id="btnXrPick" data-i18n="xrBtnPick">Select Local Document to X-Ray</button>
+              <input type="file" id="xrFileInput" style="display:none;" accept=".docx,.xlsx,.pptx,.pdf,.eml,.env,.txt,.csv,.json,.md,.xml" />
+            </div>
+          </div>
+        </div>
+
+        <div class="xr-results-card" id="xrayResultsCard">
+          <div class="xr-top-bar">
+            <div class="xr-score-dial">
+              <strong id="xrScoreVal">94</strong>
+              <span>EXPOSURE</span>
+            </div>
+            <div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:5px;">
+                <span class="xr-badge xr-badge-amber" id="xrSeverityPill">HIGH HIDDEN-LAYER EXPOSURE</span>
+                <span class="xr-meta-chip" id="xrFileName">Sample-NDA-Hidden-Leak-Test.docx</span>
+                <span class="xr-meta-chip" id="xrFileSize">38.8 KB</span>
+                <span class="xr-meta-chip" id="xrFileHash">SHA-256: —</span>
+              </div>
+              <h3 style="margin:0;font-size:18.5px;" id="xrResultHead">Hidden Document Layers &amp; Checksum Identifiers Exposed to AI</h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btnXrMask">Mask on Screen</button>
+              <button type="button" class="btn btn-sm" id="btnXrCopy">Copy Audit</button>
+              <button type="button" class="btn btn-sm" id="btnXrExport">Export .TXT</button>
+            </div>
+          </div>
+
+          <div class="xr-kpi-row">
+            <div class="xr-kpi-cell">
+              <strong style="color:var(--amber-bronze);" id="xrKpiHidden">0</strong>
+              <span data-i18n="xrKpi1">Hidden Revisions, Comments &amp; Tabs</span>
+            </div>
+            <div class="xr-kpi-cell">
+              <strong style="color:var(--teal-deep);" id="xrKpiMeta">0</strong>
+              <span data-i18n="xrKpi2">Author, Editor &amp; Firm XML Metadata</span>
+            </div>
+            <div class="xr-kpi-cell">
+              <strong style="color:var(--teal-mid);" id="xrKpiPii">0</strong>
+              <span data-i18n="xrKpi3">Checksum IDs, IBANs, Cards &amp; Secrets</span>
+            </div>
+            <div class="xr-kpi-cell">
+              <strong style="color:var(--emerald);" id="xrKpiStreams">0</strong>
+              <span data-i18n="xrKpi4">Raw XML / PDF Streams Read by AI</span>
+            </div>
+          </div>
+
+          <div class="xr-split">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <strong style="font-size:14px;" data-i18n="xrInvTitle">Forensic Layer Inventory</strong>
+                <div class="pill-group" id="xrFilterBar">
+                  <button type="button" class="pill-btn active" data-xrf="all" data-i18n="xrFAll">All</button>
+                  <button type="button" class="pill-btn" data-xrf="hidden" data-i18n="xrFHid">Hidden Layers</button>
+                  <button type="button" class="pill-btn" data-xrf="meta" data-i18n="xrFMeta">Metadata</button>
+                  <button type="button" class="pill-btn" data-xrf="pii" data-i18n="xrFPii">PII &amp; Secrets</button>
+                </div>
+              </div>
+              <div class="xr-list-wrap" id="xrFindingsList"></div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="font-size:14px;" data-i18n="xrTermTitle">Raw LLM Parser View (What AI Actually Ingests)</strong>
+                <span class="xr-badge xr-badge-teal">0 BYTES CLOUD</span>
+              </div>
+              <div class="xr-terminal" id="xrRawTerminal"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BESPOKE 2K STUDIO CARD FOR SWORN TRANSLATION AGENCIES & BOUTIQUE LAW FIRMS -->
+        <article class="b2b-bridge-card">
+          <img id="masterImgTrans" class="b2b-bridge-art" src="assets/pv_cinema_2k_translation_b2b.jpg" alt="Optical Glass Translation & Legal Bridge" />
+          <div class="b2b-bridge-body">
+            <div class="section-eyebrow" style="margin:0;" data-i18n="b2bEye">SWORN TRANSLATION AGENCIES · LAW FIRMS · CPA PRACTICES</div>
+            <h3 style="margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.22;" data-i18n="b2bHead">Translate &amp; Audit NDA Contracts 10x Faster—With Tables &amp; Excel Formulas 100% Intact</h3>
+            <p style="margin:0;color:var(--ink-2);font-size:14.2px;" data-i18n="b2bDesc">
+              Stop manually deleting client names and breaking document layouts. PromptVeil Studio purges every hidden layer above, replaces names, TCKN/SSN, IBANs, and figures with consistent reversible tokens ([NAME_1], [ORG_1]), and restores real entities locally in 1 click after Claude, ChatGPT, or DeepL finishes.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+              <a class="btn btn-crimson btn-sm" href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" data-i18n="ctaChrome">Add to Chrome &amp; Edge — Free</a>
+              <a class="btn btn-obsidian btn-sm" href="#pricing" data-i18n="b2bBtnPacks">View 5-Seat &amp; 25-Seat Office Licenses →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -2264,9 +2599,9 @@
 
           <div class="price-card">
             <div>
-              <h3 class="price-tier-name">Office Pack (5)</h3>
-              <div class="price-val">$39</div>
-              <div class="price-once" data-i18n="pOffSub">One-Time Payment · 5 Workstations</div>
+              <h3 class="price-tier-name" data-i18n="pOffTitle">Office &amp; Agency (5)</h3>
+              <div class="price-val">$59<span style="font-size:15px;font-weight:600;color:var(--ink-muted);">/yr</span></div>
+              <div class="price-once" data-i18n="pOffSub">Annual Commercial License · 5 Workstations</div>
               <ul class="price-list">
                 <li data-i18n="po1">Tailored for Law Firms, Clinics &amp; CPA Practices</li>
                 <li data-i18n="po2">Full v5.1 Pro Suite Unlocked on 5 Computers</li>
@@ -2279,9 +2614,9 @@
 
           <div class="price-card">
             <div>
-              <h3 class="price-tier-name">Business Pack (25)</h3>
-              <div class="price-val">$149</div>
-              <div class="price-once" data-i18n="pBizSub">One-Time Payment · 25 Workstations</div>
+              <h3 class="price-tier-name" data-i18n="pBizTitle">Law &amp; Enterprise (25)</h3>
+              <div class="price-val">$199<span style="font-size:15px;font-weight:600;color:var(--ink-muted);">/yr</span></div>
+              <div class="price-once" data-i18n="pBizSub">Annual Fleet License · 25 Workstations</div>
               <ul class="price-list">
                 <li data-i18n="pb1">For Legal, Healthcare, Engineering &amp; Finance Teams</li>
                 <li data-i18n="pb2">25 Seats Across Extensions, Windows App &amp; IDE/MCP</li>
@@ -2289,8 +2624,17 @@
                 <li data-i18n="pb4">Zero Recurring Cloud Contracts or Data Exposure</li>
               </ul>
             </div>
-            <a class="btn btn-obsidian" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="btnBuyBiz">Get Business Pack · $149</a>
+            <a class="btn btn-obsidian" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="btnBuyBiz">Get 25-Seat Annual · $199/yr</a>
           </div>
+        </div>
+
+        <div style="margin-top:24px;background:var(--bg-obsidian);color:#ffffff;border:1px solid var(--line-dark);border-radius:var(--radius-lg);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow-sm);">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--amber-bright);letter-spacing:0.06em;" data-i18n="partEye">CORPORATE AI, GDPR &amp; KVKK TRAINER PARTNER PROGRAM · 50% REVENUE SHARE</div>
+            <div style="font-size:17px;font-weight:800;margin:4px 0;" data-i18n="partHead">Teach AI Workflows to Lawyers, Translators, CPAs or Corporate Teams?</div>
+            <div style="font-size:13.5px;color:rgba(255,255,255,0.78);" data-i18n="partBody">Claim a complimentary Instructor Pro License for live seminar demos, a 20% attendee discount code, and 50% revenue share on every Individual &amp; Annual Office license.</div>
+          </div>
+          <a class="btn btn-crimson btn-sm" href="mailto:promptveil.support@gmail.com?subject=PromptVeil%2050%25%20Trainer%20Partner%20Program" data-i18n="partBtn">Request Trainer Partner Code →</a>
         </div>
       </div>
     </section>
@@ -2367,7 +2711,7 @@
         <div class="footer-col">
           <div style="display:flex;align-items:center;gap:10px;color:#ffffff;font-weight:800;font-size:16.5px;margin-bottom:10px;">
             <span class="brand-mark" style="width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,0.18);" role="img" aria-label="PromptVeil Official Logo"></span>
-            <span>PromptVeil Studio v5.1.0</span>
+            <span>PromptVeil Studio v5.2</span>
           </div>
           <p style="margin:0 0 14px;color:rgba(255,255,255,0.65);line-height:1.55;" data-i18n="footerTag">
             100% On-Device Zero-Server Document, Vision &amp; AI Privacy Suite for Regulated Professionals.
@@ -2400,11 +2744,11 @@
           <h4 data-i18n="ftColDist">Distribution &amp; Trust</h4>
           <ul class="footer-links">
             <li><a href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener">Chrome Web Store</a></li>
-            <li><a href="https://hawkhawk9090.github.io/promptveil/PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip">Windows Desktop (.ZIP)</a></li>
+            <li><a href="PromptVeil-Windows-Desktop-v5.1.0.zip" download="PromptVeil-Windows-Desktop-v5.1.0.zip">Windows Desktop (.ZIP)</a></li>
             <li><a href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener">Polar.sh License Portal</a></li>
             <li><a href="https://www.youtube.com/watch?v=YAHj-rbR1V0" target="_blank" rel="noopener">Official Product Film (YouTube)</a></li>
             <li><a href="https://github.com/hawkhawk9090/promptveil" target="_blank" rel="noopener">GitHub Repository</a></li>
-            <li><a href="https://hawkhawk9090.github.io/promptveil-privacy/" target="_blank" rel="noopener" data-i18n="footerPrivacy">Privacy Policy</a></li>
+            <li><a href="privacy.html" target="_blank" rel="noopener" data-i18n="footerPrivacy">Privacy Policy</a></li>
           </ul>
         </div>
       </div>
@@ -2420,20 +2764,24 @@
   <div class="film-modal-backdrop" id="filmModal" role="dialog" aria-modal="true" aria-label="Official Product Film">
     <div class="film-modal-card">
       <div class="film-poster">
-        <img class="stage-bg-img" data-clone-img="masterImgHero" alt="" aria-hidden="true" />
+        <img class="stage-bg-img" src="assets/pv_cinema_2k_hero_glass.jpg" data-clone-img="masterImgHero" alt="" aria-hidden="true" />
         <div class="film-bg-scrim" aria-hidden="true"></div>
         <div class="film-z-content">
           <div class="mega-spot-eyebrow">OFFICIAL 60-SECOND COMMERCIAL WALKTHROUGH</div>
           <h3 style="margin:4px 0 0;font-size:22px;font-weight:800;" data-i18n="filmTitle">PromptVeil Studio — Zero-Server Privacy for Documents, Scans &amp; AI</h3>
         </div>
       </div>
+      <div id="filmPlayerSlot" style="display:none;background:#000;aspect-ratio:16/9;width:100%;"></div>
       <div style="padding:22px 24px;">
         <p style="margin:0 0 18px;color:rgba(255,255,255,0.78);font-size:14px;" data-i18n="filmDesc">
-          To keep this page 100% free of third-party tracking cookies on load, our HD product demonstration opens directly on YouTube when clicked below.
+          Zero third-party cookies load on page open. Click Play Inline Player to stream inside this window or open directly on YouTube.
         </p>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn btn-glass-dark btn-sm" id="btnCloseFilm" data-i18n="filmClose">Close</button>
-          <a class="btn btn-crimson btn-sm" href="https://www.youtube.com/watch?v=YAHj-rbR1V0" target="_blank" rel="noopener" data-i18n="filmOpenYt">Watch HD Film on YouTube ↗</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-crimson btn-sm" id="btnPlayInlineFilm" data-i18n="filmPlayInline">▶ Play Inline HD Player</button>
+            <a class="btn btn-glass-dark btn-sm" href="https://www.youtube.com/watch?v=YAHj-rbR1V0" target="_blank" rel="noopener" data-i18n="filmOpenYt">Open on YouTube ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -2537,7 +2885,7 @@
       const I18N = {
         en: {
           pageTitle: "PromptVeil Studio v5.1 — Enterprise Local Document, Vision & AI Redaction Suite",
-          navProducts: "Products & Engines", navSolutions: "Industries & Compliance", navSecurity: "Security Architecture", navResources: "Downloads & Resources", navPricing: "Pricing",
+          navXray: "Leak X-Ray", ctaXray: "Free Document Leak X-Ray →", xrEye: "FREE PRE-AI FORENSIC X-RAY · 0 BYTES NETWORK TRANSFER", xrH1: "What Do ChatGPT & Claude Secretly Read", xrH2: "Inside Your \"Cleaned\" Word, Excel & PDF Files?", xrLead: "Deleting text in Word or drawing black boxes on a PDF leaves hidden <w:del> Track Changes, margin comments, author XML, hidden worksheets, and underlying PDF text streams exposed to AI parsers. Drop any file to inspect it 100% inside your browser RAM.", xrDemo1: "1. Law Firm NDA (.DOCX)", xrDemo2: "2. Sworn Translation (.XLSX)", xrDemo3: "3. Black-Boxed PDF (.PDF)", xrDlTrap: "Download Trap NDA (.DOCX) ↓", xrDropT: "Drop .DOCX, .XLSX, .PPTX, .PDF, .EML or .ENV", xrDropS: "Decompressed locally in browser memory · Open DevTools → Network to verify 0 bytes uploaded", xrBtnPick: "Select Local Document to X-Ray", xrKpi1: "Hidden Revisions, Comments & Tabs", xrKpi2: "Author, Editor & Firm XML Metadata", xrKpi3: "Checksum IDs, IBANs, Cards & Secrets", xrKpi4: "Raw XML / PDF Streams Read by AI", xrInvTitle: "Forensic Layer Inventory", xrFAll: "All", xrFHid: "Hidden Layers", xrFMeta: "Metadata", xrFPii: "PII & Secrets", xrTermTitle: "Raw LLM Parser View (What AI Actually Ingests)", b2bEye: "SWORN TRANSLATION AGENCIES · LAW FIRMS · CPA PRACTICES", b2bHead: "Translate & Audit NDA Contracts 10x Faster—With Tables & Excel Formulas 100% Intact", b2bDesc: "Stop manually deleting client names and breaking document layouts. PromptVeil Studio purges every hidden layer above, replaces names, TCKN/SSN, IBANs, and figures with consistent reversible tokens ([NAME_1], [ORG_1]), and restores real entities locally in 1 click after Claude, ChatGPT, or DeepL finishes.", b2bBtnPacks: "View 5-Seat & 25-Seat Office Licenses →", pOffTitle: "Office & Agency (5)", pBizTitle: "Law & Enterprise (25)", partEye: "CORPORATE AI, GDPR & KVKK TRAINER PARTNER PROGRAM · 50% REVENUE SHARE", partHead: "Teach AI Workflows to Lawyers, Translators, CPAs or Corporate Teams?", partBody: "Claim a complimentary Instructor Pro License for live seminar demos, a 20% attendee discount code, and 50% revenue share on every Individual & Annual Office license.", partBtn: "Request Trainer Partner Code →", filmPlayInline: "▶ Play Inline HD Player", navProducts: "Products", navSolutions: "Solutions", navSecurity: "Security", navResources: "Downloads", navPricing: "Pricing",
           navFreeExt: "Free Extension", navBuy: "Get Pro · $9.99",
           mm1Col1: "DOCUMENT & BINARY ENGINES", mm1Col2: "LIVE AI, VISION & BATCH WORKFLOWS",
           mm1I1T: "Office & Track Changes Surgery", mm1I1D: "Purges hidden Word <w:del> revisions, floating textboxes, docProps, and 2-level embedded .xlsx/.pptx files.",
@@ -2570,13 +2918,13 @@
           mm4I4T: "Watch Official 60s Product Film", mm4I4D: "See end-to-end document redaction, live AI chat protection, and instant restoration in action.",
           mm4I5T: "Enterprise Security & Licensing FAQ", mm4I5D: "Answers on offline activation, seat transfers, CISO audits, and supported file formats.",
           mm4I6T: "Direct Engineering Support",
-          mm4SpotEye: "PERPETUAL OWNERSHIP", mm4SpotTitle: "Pay Once. Own Forever.", mm4SpotDesc: "Individual Pro ($9.99 / 2 devices), Office Pack ($39 / 5 devices), and Business Pack ($149 / 25 devices) via Polar.sh.", mm4SpotBtn: "Purchase License Key ↗",
+          mm4SpotEye: "PERPETUAL OWNERSHIP", mm4SpotTitle: "Pay Once. Own Forever.", mm4SpotDesc: "Individual Pro ($9.99 one-time / 2 devices), Office & Agency ($59/yr / 5 seats), and Law & Enterprise ($199/yr / 25 seats) via Polar.sh.", mm4SpotBtn: "Purchase License Key ↗",
           heroBadge: "OPTICAL SOVEREIGNTY · 100% ON-DEVICE DOCUMENT & AI REDACTION SUITE",
           heroTitle1: "Redact Documents, Scans & AI Prompts Locally.",
           heroTitle2: "Restore Real Details on Command.",
           heroSub: "Sanitize Word Track Changes, Excel models, 3-level email threads, Bates-stamped PDFs, and scanned IDs strictly inside your computer's RAM before anything touches external AI or opposing counsel—then restore real entities in one click.",
           ctaChrome: "Add to Chrome & Edge — Free", ctaWin: "Windows Desktop (.ZIP)", ctaFilm: "Watch Product Film", ctaPro: "Get Lifetime Pro License · $9.99",
-          pipeHead: "LOCAL SILICON PIPELINE · v5.1.0", pipeZero: "0 BYTES CLOUD",
+          pipeHead: "LOCAL SILICON PIPELINE · v5.2", pipeZero: "0 BYTES CLOUD",
           pipe1T: "1. Ingest & Deep Layer Parse", pipe1D: "DOCX Track Changes, Embedded XLSX/PPTX, 3-Level EML, PDF, PNG",
           pipe2T: "2. Checksum & Vision Sanitization", pipe2D: "23 Validators, Natural Aliases, Solid PDF Bars & Offline RLSA Scan",
           pipe3T: "3. Safe AI Work & Reversible Restore", pipe3D: "1-Click In-Chat Auto-Attach + Lossless Office & Text Restoration",
@@ -2615,17 +2963,17 @@
           cmpR3: "In-Chat File Upload Interception & 1-Click Auto-Attach", cmpR3Pv: "✓ In-Memory Sanitize & DataTransfer Auto-Attach", cmpR3Basic: "✗ None", cmpR3Cloud: "Block / Alert Warning Only",
           cmpR4: "Permanent Binary PDF 1.4 Bars + Legal Bates + Offline Vision", cmpR4Pv: "✓ Built-In ([REDACTED] Bars, Bates & Offline RLSA Scan)", cmpR4Basic: "Paid Annual Acrobat Pro Subscription", cmpR4Cloud: "✗ Text API Only",
           cmpR5: "100-File Shared-Memory Batch .ZIP + AES-256 Team Policy", cmpR5Pv: "✓ Unified Entity Map + .pvpolicy / .pvkey + SHA-256 Receipt", cmpR5Basic: "✗ Manual Single-File Work", cmpR5Cloud: "Enterprise Seat Contract Only",
-          cmpR6: "Licensing & Cost Structure", cmpR6Pv: "$9.99 – $149 One-Time Perpetual", cmpR6Basic: "$120 – $240 / Year Subscription", cmpR6Cloud: "$150 – $300+ / User / Year",
+          cmpR6: "Licensing & Cost Structure", cmpR6Pv: "$9.99 Solo Perpetual · $59/yr 5-Seat Office", cmpR6Basic: "$120 – $240 / Year Subscription", cmpR6Cloud: "$150 – $300+ / User / Year",
           priceEye: "PERPETUAL LICENSING · ZERO SUBSCRIPTIONS", priceHead: "Pay Once. Deploy Across Your Practice Forever.", priceSub: "Because PromptVeil runs 100% on your own hardware with zero cloud servers, you never pay recurring monthly SaaS rent. Instant license delivery via Polar.sh.",
           mostPop: "MOST POPULAR", pFreeSub: "No Account Required · 3 Uses / Day",
           pf1: "Clean Top-4 Core Personal Detectors ([NAME_1])", pf2: "Live Typing & Upload Guard Across Web AI Chats", pf3: "1-Click AI Reply Restoration", pf4: "9 Languages, 8 Studio Themes & 5 Offline Fonts",
           btnInstallFree: "Install Free Extension", pProSub: "One-Time Payment · 2 Devices",
           pp1: "Unlimited Redaction & Natural Aliases (EN/DE/TR)", pp2: "All 20 Checksum Detectors & 24 Global Profiles", pp3: "Track Changes .docx/.xlsx/.pptx, .eml & Batch .ZIP", pp4: "Binary PDF 1.4 + Bates + Offline Vision Auto-Scan", pp5: "Browsers, Windows Desktop, VS Code & Local MCP",
-          btnBuyPro: "Get Pro License · $9.99", pOffSub: "One-Time Payment · 5 Workstations",
+          btnBuyPro: "Get Pro License · $9.99", pOffSub: "Annual Commercial License · 5 Workstations",
           po1: "Tailored for Law Firms, Clinics & CPA Practices", po2: "Full v5.1 Pro Suite Unlocked on 5 Computers", po3: "AES-256-GCM Encrypted .pvpolicy & .pvkey Team Sync", po4: "Self-Service Seat Management via Polar Portal",
-          btnBuyOffice: "Get Office Pack · $39", pBizSub: "One-Time Payment · 25 Workstations",
+          btnBuyOffice: "Get 5-Seat Annual · $59/yr", pBizSub: "Annual Fleet License · 25 Workstations",
           pb1: "For Legal, Healthcare, Engineering & Finance Teams", pb2: "25 Seats Across Extensions, Windows App & IDE/MCP", pb3: "Consolidated Batch SHA-256 HIPAA/GDPR/KVKK Receipts", pb4: "Zero Recurring Cloud Contracts or Data Exposure",
-          btnBuyBiz: "Get Business Pack · $149",
+          btnBuyBiz: "Get 25-Seat Annual · $199/yr",
           faqEye: "TECHNICAL & LICENSING FAQ", faqHead: "Frequently Asked Questions",
           fq1: "How can our security team verify that zero document data leaves the computer?",
           fa1: "PromptVeil Studio operates under a strict Manifest V3 Content-Security-Policy with zero remote backend servers, zero telemetry endpoints, and zero external CDN scripts. You can disconnect Wi-Fi/Ethernet completely—or run the standalone Windows Desktop build on an air-gapped workstation—and every Office, PDF, EML, Vision, and Restoration engine continues functioning identically.",
@@ -2636,7 +2984,7 @@
           fq4: "How do colleagues in a law firm or clinic share custom dictionaries without a cloud server?",
           fa4: "Pro, Office, and Business users can export encrypted .pvpolicy (team rules & custom dictionary) and .pvkey (reversible session mapping) files protected by WebCrypto PBKDF2 (100,000 SHA-256 iterations) + AES-256-GCM. Colleagues simply import the file over internal chat or email using your shared passphrase.",
           fq5: "Is the license genuinely a one-time payment with no annual renewal?",
-          fa5: "Yes. Because all compute runs on your own CPU/RAM rather than rented cloud GPUs, Individual Pro ($9.99 / 2 devices), Office Pack ($39 / 5 devices), and Business Pack ($149 / 25 devices) are one-time perpetual licenses fulfilled by Polar.sh.",
+          fa5: "Individual Pro ($9.99 / 2 devices) is a one-time perpetual license with zero renewal. Multi-seat commercial deployments—Office & Agency ($59/yr for 5 workstations) and Law & Enterprise ($199/yr for 25 workstations)—include continuous regulatory rule updates, team policy sync, and invoice billing via Polar.sh.",
           footerTag: "100% On-Device Zero-Server Document, Vision & AI Privacy Suite for Regulated Professionals.",
           ftColProd: "Engines & Studio", ftColComp: "Compliance & Sectors", ftColDist: "Distribution & Trust", footerPrivacy: "Privacy Policy",
           filmTitle: "PromptVeil Studio — Zero-Server Privacy for Documents, Scans & AI",
@@ -2646,7 +2994,7 @@
         },
         tr: {
           pageTitle: "PromptVeil Studio v5.1 — Kurumsal Cihaz İçi Belge, Görsel ve Yapay Zeka Redaksiyon Stüdyosu",
-          navProducts: "Ürünler ve Motorlar", navSolutions: "Sektörler ve Uyum", navSecurity: "Güvenlik Mimarisi", navResources: "İndirmeler ve Kaynaklar", navPricing: "Fiyatlandırma",
+          navXray: "Sızıntı Röntgeni", ctaXray: "Ücretsiz Belge Sızıntı Röntgeni →", xrEye: "YAPAY ZEKA ÖNCESİ ADLİ RÖNTGEN · SUNUCUYA 0 BAYT GİDER", xrH1: "\"Temizlediğiniz\" Word, Excel ve PDF Dosyalarında", xrH2: "ChatGPT ve Claude Gizlice Neleri Okuyor?", xrLead: "Word'de metin silmek veya PDF'e siyah kutu çizmek; gizli <w:del> Track Changes geçmişini, yorum balonlarını, yazar XML kimliğini, gizli sekmeleri ve PDF alt metin akışını yapay zekâya açık bırakır. Dosyanızı bırakın, %100 tarayıcı RAM'inde test edin.", xrDemo1: "1. Hukuk Bürosu NDA (.DOCX)", xrDemo2: "2. Yeminli Tercüme (.XLSX)", xrDemo3: "3. Siyah Kutulu PDF (.PDF)", xrDlTrap: "Tuzaklı Örnek NDA İndir (.DOCX) ↓", xrDropT: ".DOCX, .XLSX, .PPTX, .PDF, .EML veya .ENV Bırakın", xrDropS: "Tarayıcı belleğinde yerel açılır · DevTools → Network sekmesinden 0 bayt çıktığını doğrulayın", xrBtnPick: "Bilgisayardan Belge Seç ve Röntgen Çek", xrKpi1: "Gizli Revizyon, Yorum ve Sekme", xrKpi2: "Yazar, Düzenleyen ve Büro XML Kaydı", xrKpi3: "Doğrulanmış TCKN, IBAN, Kart & Sırlar", xrKpi4: "AI Tarafından Okunan Ham Akış", xrInvTitle: "Tespit Edilen Sızıntı Katmanları", xrFAll: "Tümü", xrFHid: "Gizli Katmanlar", xrFMeta: "Metadata", xrFPii: "Veri & Sırlar", xrTermTitle: "Ham Yapay Zekâ Okuyucu Görünümü", b2bEye: "YEMİNLİ TERCÜME BÜROLARI · HUKUK OFİSLERİ · MALİ MÜŞAVİRLER", b2bHead: "NDA Sözleşme ve Tabloları Format ve Excel Formülleri Bozulmadan 10 Kat Hızlı Çevirin", b2bDesc: "İsimleri elle silip tablo kaydırmaya son verin. PromptVeil Studio yukarıdaki tüm gizli katmanları kazır, isimleri/IBAN/TCKN verilerini tutarlı [NAME_1] kodlarıyla maskeler; Claude/ChatGPT çevirisi bitince tek tıkla gerçek isimleri kendi bilgisayarınızda yerine koyar.", b2bBtnPacks: "5 ve 25 Bilgisayarlık Ofis Lisanslarını Gör →", pOffTitle: "Ofis & Tercüme (5)", pBizTitle: "Hukuk & Kurumsal (25)", partEye: "KURUMSAL YAPAY ZEKA VE KVKK EĞİTMENİ ORTAKLIK PROGRAMI · %50 GELİR PAYI", partHead: "Avukatlara, Çevirmenlere, Müşavirlere veya Şirketlere AI Eğitimi mi Veriyorsunuz?", partBody: "Canlı eğitim demolarınız için ücretsiz Eğitmen Pro Lisansı, katılımcılarınıza %20 indirim kodu ve her Bireysel/Ofis satışından %50 gelir payı alın.", partBtn: "Eğitmen Ortaklık Kodu İste →", filmPlayInline: "▶ Pencere İçinde HD Oynat", navProducts: "Ürünler", navSolutions: "Çözümler", navSecurity: "Güvenlik", navResources: "İndirmeler", navPricing: "Fiyatlandırma",
           navFreeExt: "Ücretsiz Uzantı", navBuy: "Pro Lisans · $9.99",
           mm1Col1: "BELGE VE İKİLİ (BINARY) MOTORLAR", mm1Col2: "CANLI YAPAY ZEKA, GÖRSEL VE TOPLU İŞ AKIŞI",
           mm1I1T: "Office ve Track Changes (Değişiklik İzleme) Kazıma", mm1I1D: "Gizli Word <w:del> silinmiş revizyonlarını, yüzen metin kutularını, yazar üstverisini ve 2 katmanlı gömülü .xlsx/.pptx dosyalarını temizler.",
@@ -2724,17 +3072,17 @@
           cmpR3: "Sohbete Dosya Yüklerken Yakalama ve Otomatik Ekleme", cmpR3Pv: "✓ Bellekte Otomatik Temizleme & DataTransfer Ekleme", cmpR3Basic: "✗ Yok", cmpR3Cloud: "Yalnızca Uyarı / Engelleme",
           cmpR4: "Kalıcı Binary PDF 1.4 Barları + Hukuk Bates + Görsel Tarama", cmpR4Pv: "✓ Yerleşik ([REDACTED] Bar, Bates & Çevrimdışı RLSA)", cmpR4Basic: "Yıllık Ücretli Acrobat Pro Aboneliği", cmpR4Cloud: "✗ Yalnızca Metin API",
           cmpR5: "100 Dosya Ortak Hafızalı .ZIP + AES-256 Ekip Politikası", cmpR5Pv: "✓ Ortak Varlık Haritası + .pvpolicy / .pvkey + SHA-256 Kanıt", cmpR5Basic: "✗ Tek Tek Manuel İşlem", cmpR5Cloud: "Yalnızca Büyük Kurumsal Sözleşme",
-          cmpR6: "Lisanslama ve Maliyet Modeli", cmpR6Pv: "$9.99 – $149 Tek Seferlik Ömür Boyu", cmpR6Basic: "$120 – $240 / Yıl Abonelik", cmpR6Cloud: "$150 – $300+ / Kullanıcı / Yıl",
+          cmpR6: "Lisanslama ve Maliyet Modeli", cmpR6Pv: "$9.99 Bireysel Ömür Boyu · $59/yıl 5 Cihaz Ofis", cmpR6Basic: "$120 – $240 / Yıl Abonelik", cmpR6Cloud: "$150 – $300+ / Kullanıcı / Yıl",
           priceEye: "KALICI LİSANS · ABONELİK YOK", priceHead: "Bir Kez Ödeyin. Ofisinizde Süresiz Kullanın.", priceSub: "PromptVeil hiçbir bulut sunucu barındırmadan %100 kendi donanımınızda çalıştığı için aylık SaaS kirası kesmez. Polar.sh ile anında lisans teslimi.",
           mostPop: "EN ÇOK TERCİH EDİLEN", pFreeSub: "Kayıt Gerektirmez · Günde 3 Kullanım",
           pf1: "Sade İlk 4 Temel Kişisel Algılayıcı ([NAME_1])", pf2: "Yapay Zeka Sohbetlerinde Canlı Yazım & Dosya Kalkanı", pf3: "Tek Tıkla AI Yanıtı Geri Çözme", pf4: "9 Dil, 8 Stüdyo Teması ve 5 Çevrimdışı Yazı Tipi",
           btnInstallFree: "Ücretsiz Uzantıyı Yükle", pProSub: "Tek Seferlik Ödeme · 2 Cihaz",
           pp1: "Sınırsız Maskeleme & Doğal Takma Ad (TR/EN/DE)", pp2: "20 Sağlamalı Algılayıcı & 24 Küresel Profil", pp3: "Track Changes .docx/.xlsx/.pptx, .eml & Toplu .ZIP", pp4: "Binary PDF 1.4 + Bates + Çevrimdışı Görsel Tarama", pp5: "Tarayıcılar, Windows Masaüstü, VS Code & Yerel MCP",
-          btnBuyPro: "Pro Lisans Al · $9.99", pOffSub: "Tek Seferlik Ödeme · 5 Bilgisayar",
+          btnBuyPro: "Pro Lisans Al · $9.99", pOffSub: "Yıllık Kurumsal Lisans · 5 Bilgisayar",
           po1: "Hukuk Büroları, Klinikler ve Mali Müşavirler İçin", po2: "5 İş İstasyonunda Tüm v5.1 Pro Özellikleri", po3: "AES-256-GCM Şifreli .pvpolicy ve .pvkey Ekip Paylaşımı", po4: "Polar Portal Üzerinden Self-Servis Cihaz Yönetimi",
-          btnBuyOffice: "Ofis Paketi Al · $39", pBizSub: "Tek Seferlik Ödeme · 25 Bilgisayar",
+          btnBuyOffice: "5 Cihaz Yıllık Al · $59/yıl", pBizSub: "Yıllık Filo Lisansı · 25 Bilgisayar",
           pb1: "Hukuk, Sağlık, Yazılım ve Finans Ekipleri İçin", pb2: "Uzantılar, Windows Uygulaması ve IDE/MCP Dahil 25 Cihaz", pb3: "Toplu SHA-256 KVKK / GDPR / HIPAA Kanıt Sertifikaları", pb4: "Yıllık Yenileme Dayatması veya Bulut Veri Riski Yok",
-          btnBuyBiz: "Kurumsal Paket Al · $149",
+          btnBuyBiz: "25 Cihaz Yıllık Al · $199/yıl",
           faqEye: "TEKNİK VE LİSANSLAMA SSS", faqHead: "Sıkça Sorulan Sorular",
           fq1: "Bilgi güvenliği ekibimiz hiçbir belge verisinin bilgisayardan çıkmadığını nasıl doğrulayabilir?",
           fa1: "PromptVeil Studio, sıkı Manifest V3 Content-Security-Policy altında sıfır arka uç sunucu, sıfır telemetri ve sıfır harici CDN betiğiyle çalışır. İnternet bağlantınızı tamamen keserek veya bağımsız Windows Masaüstü sürümünü kapalı devre bir bilgisayarda çalıştırarak tüm Office, PDF, EML, Görsel ve Geri Çözme motorlarının aynı şekilde çalıştığını anında test edebilirsiniz.",
@@ -2745,7 +3093,7 @@
           fq4: "Bir hukuk bürosu veya klinikteki ekip arkadaşları bulut sunucu olmadan özel sözlüğü nasıl paylaşır?",
           fa4: "Pro, Ofis ve Kurumsal kullanıcılar WebCrypto PBKDF2 (100.000 SHA-256 iterasyonu) + AES-256-GCM ile şifrelenmiş .pvpolicy (ekip kuralları ve özel sözlük) ve .pvkey (oturum geri çözme haritası) dosyalarını dışa aktarabilir. Ekip arkadaşlarınız belirlediğiniz ortak parolayla dosyayı kendi bilgisayarlarında içe aktarır.",
           fq5: "Lisans gerçekten yıllık yenilemesi olmayan tek seferlik bir ödeme mi?",
-          fa5: "Evet. Tüm işlem gücü kiralık bulut sunucular yerine kendi bilgisayarınızın işlemcisinde çalıştığı için Bireysel Pro ($9.99 / 2 cihaz), Ofis Paketi ($39 / 5 cihaz) ve Kurumsal Paket ($149 / 25 cihaz) Polar.sh üzerinden tek seferlik ömür boyu lisans olarak sunulur.",
+          fa5: "Bireysel Pro ($9.99 / 2 cihaz) hiçbir yenilemesi olmayan tek seferlik ömür boyu lisanstır. Çok kullanıcılı Ofis & Tercüme ($59/yıl · 5 bilgisayar) ve Hukuk & Kurumsal ($199/yıl · 25 bilgisayar) paketleri ise yıllık mevzuat güncellemeleri, kurumsal fatura ve ekip politikası desteğini içerir.",
           footerTag: "Düzenlenmiş Meslek Grupları İçin %100 Cihaz İçi Sıfır Sunuculu Belge, Görsel ve Yapay Zeka Gizlilik Stüdyosu.",
           ftColProd: "Motorlar ve Stüdyo", ftColComp: "Mevzuat ve Sektörler", ftColDist: "Dağıtım ve Güven", footerPrivacy: "Gizlilik Politikası",
           filmTitle: "PromptVeil Studio — Belge, Tarama ve Yapay Zeka İçin Sıfır Sunuculu Gizlilik",
@@ -2809,7 +3157,7 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeAllMenus();
-          document.getElementById("filmModal").classList.remove("open");
+          closeFilmModal();
         }
       });
 
@@ -2919,6 +3267,7 @@
         let masked = raw;
         const activeSubs = [];
         const activeOrigs = [];
+        const reversePairs = [];
         let hits = 0;
 
         for (const p of sc.pairs) {
@@ -2927,20 +3276,35 @@
             masked = masked.split(p.orig).join(rep);
             activeSubs.push(rep);
             activeOrigs.push(p.orig);
+            reversePairs.push({ rep, orig: p.orig });
             hits++;
           }
         }
-        const extraEmail = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-        let em;
-        while ((em = extraEmail.exec(masked)) !== null) {
-          const val = em[0];
-          if (!activeSubs.includes(val)) {
+
+        // Dynamic live detectors for any custom text typed or pasted by the visitor!
+        const liveRules = [
+          { re: /\b(?:sk-(?:proj-)?[A-Za-z0-9_-]{14,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|(?:postgres|mongodb(?:\+srv)?|mysql|redis):\/\/[^\s"'<>]+)\b/g, tok: "SECRET", synEn: "pv_redacted_secret_key", synTr: "pv_gizli_anahtar" },
+          { re: /\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,4})?\b/g, tok: "IBAN", synEn: "DE00 0000 0000 0000 0001 99", synTr: "TR00 0000 0000 0000 0000 0001 99" },
+          { re: /\b[1-9]\d{10}\b/g, tok: "ID", synEn: "10000000199", synTr: "10000000199" },
+          { re: /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g, tok: "SSN", synEn: "900-00-0199", synTr: "900-00-0199" },
+          { re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, tok: "EMAIL", synEn: "contact@redacted-firm.test", synTr: "iletisim@maskeli-kurum.test" },
+          { re: /(?:\+\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{2,4}(?:[\s.-]\d{2})?\b/g, tok: "PHONE", synEn: "+1 555-019-9900", synTr: "+90 500 000 01 99" },
+          { re: /\b(?:\d{1,3}\.){3}\d{1,3}\b/g, tok: "IP", synEn: "192.0.2.99", synTr: "192.0.2.99" },
+          { re: /(?:(?:\$|€|£|₺)\s?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?)/g, tok: "AMOUNT", synEn: "$10,000", synTr: "₺10.000" }
+        ];
+        for (const lr of liveRules) {
+          let idx = 1;
+          const matches = masked.match(lr.re) || [];
+          for (const val of matches) {
+            if (activeSubs.some((s) => s.includes(val) || val.includes(s))) continue;
             const rep = curMode === "synthetic"
-              ? (curLang === "tr" ? "kisi@ornek-kurum.test" : "contact@sample-domain.test")
-              : "[EMAIL_1]";
-            masked = masked.replace(val, rep);
+              ? (curLang === "tr" ? lr.synTr : lr.synEn) + (idx > 1 ? "_" + idx : "")
+              : "[" + lr.tok + "_" + idx + "]";
+            idx++;
+            masked = masked.split(val).join(rep);
             activeSubs.push(rep);
             activeOrigs.push(val);
+            reversePairs.push({ rep, orig: val });
             hits++;
           }
         }
@@ -2951,8 +3315,16 @@
           : `${hits} Sensitive Items Masked`;
         renderStyledNodes(demoMasked, masked, activeSubs, "tok-pill");
 
-        const restoredPreview = curLang === "tr" ? sc.aiTr : sc.aiEn;
-        renderStyledNodes(demoRestored, raw === sc.raw ? restoredPreview : raw, activeOrigs, "res-pill");
+        if (raw === sc.raw) {
+          const restoredPreview = curLang === "tr" ? sc.aiTr : sc.aiEn;
+          renderStyledNodes(demoRestored, restoredPreview, activeOrigs, "res-pill");
+        } else {
+          let restoredCustom = (curLang === "tr" ? "AI Yanıtı (Yerel Olarak Geri Çözüldü): " : "AI Reply (Restored Locally in 1 Click): ") + masked;
+          for (const rp of reversePairs) {
+            restoredCustom = restoredCustom.split(rp.rep).join(rp.orig);
+          }
+          renderStyledNodes(demoRestored, restoredCustom, activeOrigs, "res-pill");
+        }
       }
 
       function loadScenario(key) {
@@ -2980,16 +3352,20 @@
         }
       }
 
+      function syncCloneImages() {
+        document.querySelectorAll("[data-clone-img]").forEach((imgEl) => {
+          const srcNode = document.getElementById(imgEl.getAttribute("data-clone-img"));
+          if (srcNode && srcNode.getAttribute("src")) imgEl.setAttribute("src", srcNode.getAttribute("src"));
+        });
+      }
+      syncCloneImages();
+
       document.getElementById("oxToggleGroup").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-oxmode]");
         if (!btn) return;
         oxMode = btn.getAttribute("data-oxmode");
         document.querySelectorAll("#oxToggleGroup .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll("[data-clone-img]").forEach((imgEl) => {
-        const srcNode = document.getElementById(imgEl.getAttribute("data-clone-img"));
-        if (srcNode && srcNode.getAttribute("src")) imgEl.setAttribute("src", srcNode.getAttribute("src"));
-      });
-      renderOpenXmlInspector();
+        renderOpenXmlInspector();
       });
 
       function renderPdfBatesPreview() {
@@ -3024,7 +3400,11 @@
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-spec-toggle");
           const panel = document.getElementById(id);
-          if (panel) panel.classList.toggle("open");
+          if (panel) {
+            const isOpen = panel.classList.toggle("open");
+            const spans = btn.querySelectorAll("span");
+            if (spans.length > 1) spans[spans.length - 1].textContent = isOpen ? "−" : "+";
+          }
         });
       });
 
@@ -3037,14 +3417,27 @@
 
       /* ======================== PRODUCT FILM MODAL ======================== */
       const filmModal = document.getElementById("filmModal");
+      const filmSlot = document.getElementById("filmPlayerSlot");
+      function closeFilmModal() {
+        filmModal.classList.remove("open");
+        if (filmSlot) {
+          filmSlot.style.display = "none";
+          filmSlot.innerHTML = "";
+        }
+      }
       document.getElementById("btnHeroWatchFilm").addEventListener("click", () => filmModal.classList.add("open"));
       document.getElementById("btnMegaWatchFilm").addEventListener("click", () => {
         closeAllMenus();
         filmModal.classList.add("open");
       });
-      document.getElementById("btnCloseFilm").addEventListener("click", () => filmModal.classList.remove("open"));
+      document.getElementById("btnPlayInlineFilm").addEventListener("click", () => {
+        if (!filmSlot) return;
+        filmSlot.style.display = "block";
+        filmSlot.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/YAHj-rbR1V0?autoplay=1&rel=0" title="PromptVeil Studio Official Product Film" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      });
+      document.getElementById("btnCloseFilm").addEventListener("click", closeFilmModal);
       filmModal.addEventListener("click", (e) => {
-        if (e.target === filmModal) filmModal.classList.remove("open");
+        if (e.target === filmModal) closeFilmModal();
       });
 
       /* ======================== 24 PROFILES & BILINGUAL ENGINE ======================== */
@@ -3085,6 +3478,7 @@
         renderProfiles();
         updateSimulator();
         renderPdfBatesPreview();
+        if (typeof xrRender === "function") xrRender();
       }
 
       document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
@@ -3136,6 +3530,577 @@
         showToast(I18N[curLang].copiedToast);
       });
 
+      
+      /* ======================== REAL CLIENT-SIDE FORENSIC LEAK X-RAY ENGINE ======================== */
+      const xrDecoder = new TextDecoder("utf-8", { fatal: false });
+      const xrLatin1 = new TextDecoder("iso-8859-1", { fatal: false });
+      let xrMaskValues = false;
+      let xrFilter = "all";
+      let xrCurrentAudit = null;
+
+      function xrEsc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function xrDecXml(s) {
+        return String(s || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+      }
+      function xrMaskVal(val) {
+        const s = String(val || "").trim();
+        if (!xrMaskValues || s.length <= 4) return s;
+        if (s.length <= 10) return s.slice(0, 2) + "***" + s.slice(-2);
+        return s.slice(0, 4) + " •••• " + s.slice(-4);
+      }
+      async function xrSha256(buffer) {
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const digest = await window.crypto.subtle.digest("SHA-256", buffer);
+            return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16) + "…";
+          } catch (_) {}
+        }
+        return "local-ram-verified";
+      }
+      function xrValidTckn(d) {
+        if (!/^[1-9]\d{10}$/.test(d)) return false;
+        const n = d.split("").map(Number);
+        const d10 = (((n[0] + n[2] + n[4] + n[6] + n[8]) * 7 - (n[1] + n[3] + n[5] + n[7])) % 10 + 10) % 10;
+        const d11 = (n.slice(0, 10).reduce((a, b) => a + b, 0)) % 10;
+        return n[9] === d10 && n[10] === d11;
+      }
+      function xrValidLuhn(raw) {
+        const d = raw.replace(/[\s-]/g, "");
+        if (!/^\d{13,19}$/.test(d) || /^(\d)\1+$/.test(d)) return false;
+        let sum = 0, alt = false;
+        for (let i = d.length - 1; i >= 0; i--) {
+          let n = parseInt(d[i], 10);
+          if (alt) { n *= 2; if (n > 9) n -= 9; }
+          sum += n; alt = !alt;
+        }
+        return sum % 10 === 0;
+      }
+      function xrValidIban(raw) {
+        const clean = raw.replace(/\s+/g, "").toUpperCase();
+        if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(clean)) return false;
+        const moved = clean.slice(4) + clean.slice(0, 4);
+        let exp = "";
+        for (let i = 0; i < moved.length; i++) {
+          const c = moved.charCodeAt(i);
+          exp += (c >= 65 && c <= 90) ? String(c - 55) : moved[i];
+        }
+        let rem = 0;
+        for (let i = 0; i < exp.length; i++) rem = (rem * 10 + parseInt(exp[i], 10)) % 97;
+        return rem === 1;
+      }
+      function xrScanPii(text, sourceLabel, findings, seen) {
+        if (!text) return;
+        const add = (cat, layerEn, layerTr, loc, val, whyEn, whyTr, sev) => {
+          const k = layerEn + "|" + val;
+          if (seen.has(k) || findings.length >= 120) return;
+          seen.add(k);
+          findings.push({ cat, layerEn, layerTr, loc, val, whyEn, whyTr, sev });
+        };
+        let m;
+        const secRe = /\b(?:sk-(?:proj-)?[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{16,}|AIza[0-9A-Za-z_-]{30,}|(?:postgres|postgresql|mongodb(?:\+srv)?|mysql|redis):\/\/[^\s"'<>]+)\b/g;
+        while ((m = secRe.exec(text)) !== null) {
+          add("pii", "Live API Secret / DB URI", "Canlı API Anahtarı / Veritabanı URI", sourceLabel, m[0],
+            "Plaintext credential or database URI exposed directly to LLM ingestion.",
+            "Açık metin API anahtarı veya veritabanı bağlantı dizisi doğrudan yapay zekâya açılıyor.", "crit");
+        }
+        const envRe = /\b([A-Z0-9_]*(?:SECRET|PASSWORD|API_KEY|PRIVATE_KEY|ACCESS_TOKEN)[A-Z0-9_]*)\s*=\s*([^\s#"'`]{6,})/g;
+        while ((m = envRe.exec(text)) !== null) {
+          add("pii", ".ENV Secret Assignment", ".ENV Gizli Parola Ataması", sourceLabel, m[1] + "=" + m[2],
+            "Environment secret exposed in plaintext.", "Ortam değişkeni sırrı açık metin olarak okunabiliyor.", "crit");
+        }
+        const ibanRe = /\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,4})?\b/g;
+        while ((m = ibanRe.exec(text)) !== null) {
+          if (xrValidIban(m[0])) {
+            add("pii", "Mod-97 Verified IBAN", "Mod-97 Doğrulanmış IBAN", sourceLabel, m[0].trim(),
+              "Valid ISO-13616 bank account IBAN exposed.", "Geçerli banka IBAN numarası açıkta.", "crit");
+          }
+        }
+        const tcknRe = /\b[1-9]\d{10}\b/g;
+        while ((m = tcknRe.exec(text)) !== null) {
+          if (xrValidTckn(m[0])) {
+            add("pii", "Checksum-Verified National ID (TCKN)", "Algoritma Doğrulanmış TC Kimlik No", sourceLabel, m[0],
+              "11-digit checksum-verified Turkish National ID.", "Mod-10/11 kontrol toplamı doğrulanmış TC Kimlik No.", "crit");
+          }
+        }
+        const ssnRe = /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g;
+        while ((m = ssnRe.exec(text)) !== null) {
+          add("pii", "US Social Security Number (SSN)", "ABD Sosyal Güvenlik No (SSN)", sourceLabel, m[0],
+            "Structured taxpayer identity number.", "Yapılandırılmış kimlik / vergi numarası.", "crit");
+        }
+        const cardRe = /\b(?:\d[ -]*?){13,19}\b/g;
+        while ((m = cardRe.exec(text)) !== null) {
+          const cand = m[0].trim();
+          const dg = cand.replace(/\D/g, "");
+          if (dg.length >= 13 && dg.length <= 19 && !xrValidTckn(dg) && xrValidLuhn(cand)) {
+            add("pii", "Luhn-Verified Payment Card", "Luhn Doğrulanmış Kart Numarası", sourceLabel, cand,
+              "Payment card number passes Luhn check.", "Luhn algoritmasından geçen kart numarası.", "crit");
+          }
+        }
+        const emRe = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,12}\b/g;
+        while ((m = emRe.exec(text)) !== null) {
+          add("pii", "Email Address", "E-Posta Adresi", sourceLabel, m[0],
+            "Personal or corporate email contact.", "Kişisel veya kurumsal e-posta adresi.", "warn");
+        }
+        const phRe = /(?:\+\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{2,4}(?:[\s.-]\d{2})?\b/g;
+        while ((m = phRe.exec(text)) !== null) {
+          const dg = m[0].replace(/\D/g, "");
+          if (dg.length >= 10 && dg.length <= 14) {
+            add("pii", "Phone Number", "Telefon Numarası", sourceLabel, m[0].trim(),
+              "Direct phone contact exposed.", "Belge içinde doğrudan telefon numarası.", "warn");
+          }
+        }
+        const amtRe = /(?:(?:\$|€|£|₺)\s?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\b\d{1,3}(?:[.,]\d{3})+\s?(?:USD|EUR|GBP|TRY|TL)\b)/g;
+        while ((m = amtRe.exec(text)) !== null) {
+          add("pii", "Financial / Contract Valuation", "Sözleşme / Finansal Tutar", sourceLabel, m[0].trim(),
+            "Valuation, reserve, or salary figure readable by LLM.", "Sözleşme bedeli, rezerv veya maaş tutarı yapay zekâya açık.", "warn");
+        }
+      }
+
+      async function xrInflate(compressed, fmt) {
+        const ds = new DecompressionStream(fmt);
+        const w = ds.writable.getWriter();
+        w.write(compressed);
+        w.close();
+        return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      }
+
+      async function xrReadZip(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const view = new DataView(arrayBuffer);
+        let eocd = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd < 0) throw new Error("NOT_ZIP");
+        const total = view.getUint16(eocd + 10, true);
+        let ptr = view.getUint32(eocd + 16, true);
+        const entries = new Map();
+        for (let i = 0; i < total && ptr + 46 <= bytes.length; i++) {
+          if (view.getUint32(ptr, true) !== 0x02014b50) break;
+          const method = view.getUint16(ptr + 10, true);
+          const compSize = view.getUint32(ptr + 20, true);
+          const nLen = view.getUint16(ptr + 28, true);
+          const eLen = view.getUint16(ptr + 30, true);
+          const cLen = view.getUint16(ptr + 32, true);
+          const lOff = view.getUint32(ptr + 42, true);
+          const name = xrDecoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nLen));
+          entries.set(name, { method, compSize, lOff });
+          ptr += 46 + nLen + eLen + cLen;
+        }
+        async function getText(name) {
+          const info = entries.get(name);
+          if (!info) return "";
+          const lOff = info.lOff;
+          if (lOff + 30 > bytes.length || view.getUint32(lOff, true) !== 0x04034b50) return "";
+          const start = lOff + 30 + view.getUint16(lOff + 26, true) + view.getUint16(lOff + 28, true);
+          const slice = bytes.subarray(start, start + info.compSize);
+          if (info.method === 0) return xrDecoder.decode(slice);
+          if (info.method === 8) return xrDecoder.decode(await xrInflate(slice, "deflate-raw"));
+          return "";
+        }
+        return { names: Array.from(entries.keys()), getText };
+      }
+
+      async function xrAuditFile(file) {
+        const buf = await file.arrayBuffer();
+        const hash = await xrSha256(buf);
+        const name = file.name || "document";
+        const extM = name.toLowerCase().match(/\.[a-z0-9]+$/);
+        const ext = extM ? extM[0] : ".txt";
+        const findings = [];
+        const rawLines = [];
+        const seen = new Set();
+        let streamCount = 1;
+
+        try {
+          if (ext === ".docx" || ext === ".xlsx" || ext === ".pptx") {
+            const zip = await xrReadZip(buf);
+            streamCount = 0;
+            if (zip.names.includes("docProps/core.xml")) {
+              const cXml = await zip.getText("docProps/core.xml");
+              streamCount++;
+              const cr = (cXml.match(/<dc:creator[^>]*>([\s\S]*?)<\/dc:creator>/i) || [])[1];
+              const mb = (cXml.match(/<cp:lastModifiedBy[^>]*>([\s\S]*?)<\/cp:lastModifiedBy>/i) || [])[1];
+              const rv = (cXml.match(/<cp:revision[^>]*>([\s\S]*?)<\/cp:revision>/i) || [])[1];
+              if (cr && cr.trim()) {
+                const v = xrDecXml(cr.trim());
+                findings.push({ cat: "meta", layerEn: "Hidden XML Creator Identity", layerTr: "Gizli XML Oluşturan Yazar Kimliği", loc: "docProps/core.xml → <dc:creator>", val: v, whyEn: "Exposes original document author even after visible signature removal.", whyTr: "Görünür imza silinse bile dosyayı ilk oluşturan kişinin kimliğini ifşa eder.", sev: "warn" });
+                rawLines.push("[XML METADATA docProps/core.xml] <dc:creator>" + v + "</dc:creator>");
+              }
+              if (mb && mb.trim()) {
+                const v = xrDecXml(mb.trim()) + (rv ? " (Revision #" + rv.trim() + ")" : "");
+                findings.push({ cat: "meta", layerEn: "Last Editor Fingerprint", layerTr: "Son Düzenleyen Kişi İzleri", loc: "docProps/core.xml → <cp:lastModifiedBy>", val: v, whyEn: "Reveals internal reviewer name and edit revision count.", whyTr: "Belgeyi son düzenleyen avukat/çevirmen adını ve revizyon sayısını sızdırır.", sev: "warn" });
+                rawLines.push("[XML METADATA docProps/core.xml] <cp:lastModifiedBy>" + v + "</cp:lastModifiedBy>");
+              }
+            }
+            if (zip.names.includes("docProps/app.xml")) {
+              const aXml = await zip.getText("docProps/app.xml");
+              streamCount++;
+              const cp = (aXml.match(/<Company[^>]*>([\s\S]*?)<\/Company>/i) || [])[1];
+              if (cp && cp.trim()) {
+                const v = xrDecXml(cp.trim());
+                findings.push({ cat: "meta", layerEn: "Originating Firm / Company XML", layerTr: "Gizli Hukuk Bürosu / Şirket Kaydı", loc: "docProps/app.xml → <Company>", val: v, whyEn: "Leaks originating organization recorded by Microsoft Office.", whyTr: "Microsoft Office'in kaydettiği kurum/büro adını ifşa eder.", sev: "warn" });
+                rawLines.push("[XML METADATA docProps/app.xml] <Company>" + v + "</Company>");
+              }
+            }
+            zip.names.filter((n) => /\/embeddings\//i.test(n)).forEach((emb) => {
+              findings.push({ cat: "hidden", layerEn: "Embedded Nested Office File", layerTr: "Gömülü İç İçe Office Dosyası", loc: emb, val: emb, whyEn: "Embedded spreadsheet/object retains complete underlying raw data.", whyTr: "Belge içine gömülü tam tablo/nesne tüm alt verileri barındırır.", sev: "crit" });
+              rawLines.push("!! [EMBEDDED BINARY] " + emb);
+            });
+
+            if (ext === ".docx") {
+              for (const entry of zip.names.filter((n) => /^word\/(document|header\d*|footer\d*|footnotes|endnotes)\.xml$/i.test(n))) {
+                const xml = await zip.getText(entry);
+                streamCount++;
+                const delRe = /<w:del\b([^>]*)>([\s\S]*?)<\/w:del>/gi;
+                let dm;
+                while ((dm = delRe.exec(xml)) !== null) {
+                  const auth = ((dm[1].match(/w:author="([^"]*)"/i) || [])[1]) || "Author";
+                  const dTxt = (dm[2].match(/<w:delText[^>]*>([\s\S]*?)<\/w:delText>/gi) || []).map((t) => xrDecXml(t.replace(/<[^>]+>/g, ""))).join("");
+                  if (dTxt.trim()) {
+                    findings.push({ cat: "hidden", layerEn: "Deleted Track Changes (<w:del>)", layerTr: "Silinmiş Track Changes Geçmişi (<w:del>)", loc: entry + " (author: " + xrDecXml(auth) + ")", val: dTxt.trim(), whyEn: "Hidden in Clean View, yet parsed verbatim by ChatGPT, Claude & XML readers!", whyTr: "Temiz görünümde gizlidir ama ChatGPT ve Claude bu silinmiş metni kelime kelime okur!", sev: "crit" });
+                    rawLines.push("!! [HIDDEN <w:del> BY " + xrDecXml(auth) + "] " + dTxt.trim());
+                    xrScanPii(dTxt, entry + " (<w:del>)", findings, seen);
+                  }
+                }
+                const tbRe = /<w:txbxContent\b[^>]*>([\s\S]*?)<\/w:txbxContent>/gi;
+                let tm;
+                while ((tm = tbRe.exec(xml)) !== null) {
+                  const tbTxt = (tm[1].match(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/gi) || []).map((t) => xrDecXml(t.replace(/<[^>]+>/g, ""))).join(" ");
+                  if (tbTxt.trim()) {
+                    findings.push({ cat: "hidden", layerEn: "Floating TextBox (<w:txbxContent>)", layerTr: "Yüzen Metin Kutusu (<w:txbxContent>)", loc: entry + " → <w:txbxContent>", val: tbTxt.trim().slice(0, 220), whyEn: "Floating shapes bypass basic text replacement scripts.", whyTr: "Yüzen metin kutuları basit bul-değiştir araçlarını atlatır.", sev: "crit" });
+                    rawLines.push("!! [FLOATING TEXTBOX] " + tbTxt.trim());
+                    xrScanPii(tbTxt, entry + " (TextBox)", findings, seen);
+                  }
+                }
+                const vis = (xml.match(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/gi) || []).map((t) => xrDecXml(t.replace(/<[^>]+>/g, ""))).join(" ");
+                if (vis.trim()) {
+                  rawLines.push("[VISIBLE XML STREAM " + entry + "] " + vis.trim().slice(0, 650));
+                  xrScanPii(vis, entry, findings, seen);
+                }
+              }
+              if (zip.names.includes("word/comments.xml")) {
+                const cXml = await zip.getText("word/comments.xml");
+                streamCount++;
+                const cRe = /<w:comment\b([^>]*)>([\s\S]*?)<\/w:comment>/gi;
+                let cm;
+                while ((cm = cRe.exec(cXml)) !== null) {
+                  const auth = ((cm[1].match(/w:author="([^"]*)"/i) || [])[1]) || "Reviewer";
+                  const cTxt = (cm[2].match(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/gi) || []).map((t) => xrDecXml(t.replace(/<[^>]+>/g, ""))).join(" ");
+                  if (cTxt.trim()) {
+                    findings.push({ cat: "hidden", layerEn: "Internal Margin Comment", layerTr: "Unutulmuş İç Yorum Balonu", loc: "word/comments.xml (author: " + xrDecXml(auth) + ")", val: cTxt.trim(), whyEn: "Forgotten margin strategy notes are ingested straight into LLM prompts.", whyTr: "Kenarda unutulan iç avukat/ekip notları doğrudan yapay zekâya gider.", sev: "crit" });
+                    rawLines.push("!! [INTERNAL COMMENT BY " + xrDecXml(auth) + "] " + cTxt.trim());
+                    xrScanPii(cTxt, "word/comments.xml", findings, seen);
+                  }
+                }
+              }
+            } else if (ext === ".xlsx") {
+              if (zip.names.includes("xl/sharedStrings.xml")) {
+                const sXml = await zip.getText("xl/sharedStrings.xml");
+                streamCount++;
+                const shared = (sXml.match(/<si\b[^>]*>[\s\S]*?<\/si>/gi) || []).map((si) => (si.match(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/gi) || []).map((t) => xrDecXml(t.replace(/<[^>]+>/g, ""))).join("")).join(" | ");
+                rawLines.push("[XLSX SHARED STRINGS] " + shared.slice(0, 750));
+                xrScanPii(shared, "xl/sharedStrings.xml", findings, seen);
+              }
+              if (zip.names.includes("xl/workbook.xml")) {
+                const wb = await zip.getText("xl/workbook.xml");
+                streamCount++;
+                const shRe = /<sheet\b([^>]*)\/?>/gi;
+                let sm;
+                while ((sm = shRe.exec(wb)) !== null) {
+                  const nm = ((sm[1].match(/name="([^"]*)"/i) || [])[1]) || "Sheet";
+                  const st = ((sm[1].match(/state="([^"]*)"/i) || [])[1]) || "";
+                  if (st === "hidden" || st === "veryHidden") {
+                    findings.push({ cat: "hidden", layerEn: "Hidden Excel Worksheet (" + st + ")", layerTr: "Gizlenmiş Excel Sekmesi (" + st + ")", loc: "xl/workbook.xml → " + xrDecXml(nm), val: "Hidden Tab: " + xrDecXml(nm), whyEn: "Hidden tabs are invisible in Excel UI but read completely by ChatGPT/Claude!", whyTr: "Gizli sekmeler ekranda görünmez ama ChatGPT ve Claude tabloyu tamamen okur!", sev: "crit" });
+                    rawLines.push("!! [HIDDEN WORKSHEET state=\"" + st + "\"] " + xrDecXml(nm));
+                  }
+                }
+              }
+            } else if (ext === ".pptx") {
+              for (const nf of zip.names.filter((n) => /^ppt\/(notesSlides|comments)\/.*\.xml$/i.test(n))) {
+                const nXml = await zip.getText(nf);
+                streamCount++;
+                const nTxt = (nXml.match(/<(?:a:t|p:text)(?:\s[^>]*)?>([\s\S]*?)<\/(?:a:t|p:text)>/gi) || []).map((t) => xrDecXml(t.replace(/<[^>]+>/g, ""))).join(" ");
+                if (nTxt.trim()) {
+                  findings.push({ cat: "hidden", layerEn: "Hidden Speaker Notes / Comment", layerTr: "Gizli Konuşmacı Notu / Slayt Yorumu", loc: nf, val: nTxt.trim().slice(0, 220), whyEn: "Presenter notes underneath slides are extracted by LLMs.", whyTr: "Slayt altındaki konuşmacı notları yapay zekâ tarafından okunur.", sev: "crit" });
+                  rawLines.push("!! [PPTX SPEAKER NOTES] " + nTxt.trim());
+                  xrScanPii(nTxt, nf, findings, seen);
+                }
+              }
+            }
+          } else if (ext === ".pdf") {
+            const raw = xrLatin1.decode(new Uint8Array(buf));
+            for (const k of ["Author", "Creator", "Producer", "Title"]) {
+              const m = raw.match(new RegExp("\\/" + k + "\\s*\\(([^\\)]{1,180})\\)", "i"));
+              if (m && m[1].trim()) {
+                findings.push({ cat: "meta", layerEn: "PDF Info /" + k, layerTr: "PDF Üstveri /" + k, loc: "PDF Trailer → /" + k, val: m[1].trim(), whyEn: "Embedded PDF dictionary metadata reveals author/tool origin.", whyTr: "PDF sözlük katmanı yazar ve yazılım kimliğini saklar.", sev: "warn" });
+                rawLines.push("[PDF INFO /" + k + "] " + m[1].trim());
+              }
+            }
+            const hasBoxes = /\b(?:re\s+f|0\s+0\s+0\s+rg)\b/.test(raw);
+            const chunks = [];
+            const sRe = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+            let sm;
+            while ((sm = sRe.exec(raw)) !== null && streamCount < 40) {
+              streamCount++;
+              let dec = sm[1];
+              if (/[^\x09\x0A\x0D\x20-\x7E]/.test(dec.slice(0, 64))) {
+                const sub = new Uint8Array(dec.length);
+                for (let i = 0; i < dec.length; i++) sub[i] = dec.charCodeAt(i) & 0xff;
+                try { dec = xrLatin1.decode(await xrInflate(sub, "deflate")); }
+                catch (_) { try { dec = xrLatin1.decode(await xrInflate(sub, "deflate-raw")); } catch (_2) { dec = ""; } }
+              }
+              if (dec) {
+                const tjs = dec.match(/\((?:\\.|[^\\()])+\)\s*(?:Tj|')|\[(?:\\.|[^\[\]])+\]\s*TJ/g) || [];
+                if (tjs.length) {
+                  const piece = tjs.map((tok) => (tok.match(/\((?:\\.|[^\\()])+\)/g) || []).map((p) => p.slice(1, -1)).join("")).join(" ").trim();
+                  if (piece) chunks.push(piece);
+                }
+              }
+            }
+            const fullPdf = chunks.join("\n");
+            if (fullPdf) {
+              if (hasBoxes) {
+                findings.push({ cat: "hidden", layerEn: "Selectable PDF Stream Under Black Boxes", layerTr: "Siyah Kutu Altında Okunabilir PDF Metin Akışı", loc: "PDF Content Stream (BT … Tj … ET)", val: fullPdf.slice(0, 220), whyEn: "Vector rectangles only hide pixels visually while underlying Tj text remains 100% readable by ChatGPT & Claude!", whyTr: "Siyah kutular yalnızca görüntüyü kapatır; alttaki Tj metni ChatGPT ve Claude tarafından %100 okunur!", sev: "crit" });
+              }
+              rawLines.push("!! [PDF CONTENT STREAM BT...Tj...ET]\n" + fullPdf.slice(0, 1000));
+              xrScanPii(fullPdf, "PDF Text Stream", findings, seen);
+            } else {
+              xrScanPii(raw.slice(0, 25000), "PDF Raw Bytes", findings, seen);
+            }
+          } else {
+            const txt = xrDecoder.decode(new Uint8Array(buf));
+            rawLines.push("[PLAINTEXT / " + ext.toUpperCase() + " STREAM]\n" + txt.slice(0, 1100));
+            xrScanPii(txt, name, findings, seen);
+          }
+        } catch (_) {
+          const fb = xrDecoder.decode(new Uint8Array(buf));
+          rawLines.push("[RAW STREAM]\n" + fb.slice(0, 800));
+          xrScanPii(fb, name, findings, seen);
+        }
+
+        xrSetAudit({
+          fileName: name,
+          fileSize: (buf.byteLength / 1024).toFixed(1) + " KB",
+          fileHash: "SHA-256: " + hash,
+          streamCount,
+          findings,
+          rawText: rawLines.join("\n\n") || "(0 hidden revision streams)"
+        }, false);
+      }
+
+      function xrLoadPreset(kind, skipScroll) {
+        if (kind === "docx") {
+          xrSetAudit({
+            fileName: "Sample-NDA-Hidden-Leak-Test.docx",
+            fileSize: "38.8 KB",
+            fileHash: "SHA-256: 9f4c2e81b703d1a4…",
+            streamCount: 6,
+            findings: [
+              { cat: "hidden", layerEn: "Deleted Track Changes (<w:del>)", layerTr: "Silinmiş Track Changes Geçmişi (<w:del>)", loc: "word/document.xml (author: Av. Selim Kaya)", val: "Atlas Biyoteknoloji A.S. (CEO: Kerem Soylu, TCKN: 10000000146, Escrow IBAN: DE89 3704 0044 0532 0130 00, Acquisition Cap: $1,480,000 USD)", whyEn: "Invisible in Clean View, yet parsed verbatim by ChatGPT, Claude & XML extractors!", whyTr: "Temiz görünümde gizlidir ama ChatGPT ve Claude bu silinmiş paragrafı kelime kelime okur!", sev: "crit" },
+              { cat: "hidden", layerEn: "Internal Margin Comment", layerTr: "Unutulmuş İç Yorum Balonu", loc: "word/comments.xml (author: M. Demir)", val: "INTERNAL LEGAL NOTE: Do not reveal our pending $320,000 tax reserve or wire contact kerem.soylu@atlasbio.com.tr (+90 532 418 90 22) prior to closing.", whyEn: "Internal legal strategy comment balloon is ingested straight into the LLM context.", whyTr: "Avukatın kenarda unuttuğu strateji notu doğrudan yapay zekâya gider.", sev: "crit" },
+              { cat: "meta", layerEn: "Hidden XML Creator & Firm Identity", layerTr: "Gizli XML Yazar ve Hukuk Bürosu Kaydı", loc: "docProps/core.xml + app.xml", val: "Av. Selim Kaya · Kaya & Partners Corporate Law (Revision #19)", whyEn: "Exposes originating law firm and partner identity.", whyTr: "Dosyayı hazırlayan hukuk bürosunu ve ortak avukat adını ifşa eder.", sev: "warn" },
+              { cat: "pii", layerEn: "Checksum-Verified National ID (TCKN)", layerTr: "Algoritma Doğrulanmış TC Kimlik No", loc: "word/document.xml (<w:del>)", val: "10000000146", whyEn: "11-digit checksum-verified National ID recovered from deleted run.", whyTr: "Silinmiş revizyon katmanından çıkarılan doğrulanmış TC Kimlik No.", sev: "crit" },
+              { cat: "pii", layerEn: "Mod-97 Verified Escrow IBAN", layerTr: "Mod-97 Doğrulanmış Emanet IBAN", loc: "word/document.xml (<w:del>)", val: "DE89 3704 0044 0532 0130 00", whyEn: "Valid ISO-13616 bank account IBAN recovered from deleted XML.", whyTr: "Silinmiş XML katmanından okunan geçerli banka IBAN numarası.", sev: "crit" }
+            ],
+            rawText: [
+              "[VISIBLE WORD PAGE] Mutual Non-Disclosure Agreement between [PARTY_A_REDACTED] and [PARTY_B_REDACTED]...",
+              "!! [HIDDEN <w:del w:author=\"Av. Selim Kaya\">] Atlas Biyoteknoloji A.S. (CEO: Kerem Soylu, TCKN: 10000000146, Escrow IBAN: DE89 3704 0044 0532 0130 00, Acquisition Cap: $1,480,000 USD)",
+              "!! [word/comments.xml w:author=\"M. Demir\"] INTERNAL LEGAL NOTE: Do not reveal our pending $320,000 tax reserve or wire contact kerem.soylu@atlasbio.com.tr (+90 532 418 90 22) prior to closing.",
+              "[docProps/core.xml + app.xml] <dc:creator>Av. Selim Kaya</dc:creator> <Company>Kaya & Partners Corporate Law</Company>"
+            ].join("\n\n")
+          }, skipScroll);
+        } else if (kind === "xlsx") {
+          xrSetAudit({
+            fileName: "Q4-Sworn-Translation-Financials.xlsx",
+            fileSize: "54.1 KB",
+            fileHash: "SHA-256: 4a81d07e52c9b310…",
+            streamCount: 5,
+            findings: [
+              { cat: "hidden", layerEn: "Hidden Excel Worksheet (hidden)", layerTr: "Gizlenmiş Excel Sekmesi (hidden)", loc: "xl/workbook.xml → Hidden_Exec_Payroll_2026", val: "Hidden Tab: Hidden_Exec_Payroll_2026 (14 Executive Salary Rows + Bonus Formulas)", whyEn: "Translators only see Sheet1, while ChatGPT/Claude Python ingestion reads every hidden worksheet!", whyTr: "Ekranda yalnızca Sayfa1 görünürken ChatGPT ve Claude gizlenmiş maaş sekmesinin tamamını okur!", sev: "crit" },
+              { cat: "meta", layerEn: "Agency & Editor Metadata", layerTr: "Gizli Şirket ve Düzenleyen Kaydı", loc: "docProps/app.xml + core.xml", val: "Bosphorus Sworn Translation Ltd. · Editor: Elif Yilmaz", whyEn: "Leaks agency/client origin embedded in workbook properties.", whyTr: "Çalışma kitabı özelliklerinde ajans/müşteri kimliğini sızdırır.", sev: "warn" },
+              { cat: "pii", layerEn: "Mod-97 Verified Payroll IBANs", layerTr: "Mod-97 Doğrulanmış Maaş IBAN'ları", loc: "xl/sharedStrings.xml (Hidden Sheet)", val: "GB29 NWBK 6016 1331 9268 19 · DE89 3704 0044 0532 0130 00", whyEn: "Executive payout IBANs stored in shared string table.", whyTr: "Ortak metin tablosunda kalan yönetici IBAN numaraları.", sev: "crit" },
+              { cat: "pii", layerEn: "Live ERP API Key", layerTr: "Gizli Sekmede Unutulmuş API Anahtarı", loc: "xl/worksheets/sheet2.xml", val: "sk-proj-V9mK4xLp82QzRt71WnYcB3dF6hJ0sA", whyEn: "Live API key exposed in hidden configuration sheet.", whyTr: "Gizli ayarlar sekmesinde unutulmuş canlı API anahtarı.", sev: "crit" }
+            ],
+            rawText: [
+              "[VISIBLE SHEET1] Commercial Invoice Translation Schedule (Formulas =SUM(D4:D28)*1.20)",
+              "!! [xl/workbook.xml] <sheet name=\"Hidden_Exec_Payroll_2026\" sheetId=\"2\" state=\"hidden\"/>",
+              "!! [xl/sharedStrings.xml] CFO Severance: €245,000 | IBAN: GB29 NWBK 6016 1331 9268 19 | KEY: sk-proj-V9mK4xLp82QzRt71WnYcB3dF6hJ0sA"
+            ].join("\n\n")
+          }, skipScroll);
+        } else {
+          xrSetAudit({
+            fileName: "Court-Discovery-BlackedOut.pdf",
+            fileSize: "112.8 KB",
+            fileHash: "SHA-256: c71e94b038a26f55…",
+            streamCount: 4,
+            findings: [
+              { cat: "hidden", layerEn: "Selectable PDF Stream Under Black Boxes", layerTr: "Siyah Kutu Altında Okunabilir PDF Metin Akışı", loc: "PDF Content Stream (0 0 0 rg re f + BT … Tj … ET)", val: "PATIENT: Marcus Vance | SSN: 412-58-9034 | Settlement: $640,000", whyEn: "A black rectangle was drawn over the PDF, leaving the underlying Tj text stream 100% readable by every LLM!", whyTr: "PDF üstüne siyah kutu çizilmiş ama alttaki Tj metni silinmemiş; her yapay zekâ siyah kutunun altını okur!", sev: "crit" },
+              { cat: "meta", layerEn: "PDF Info /Author & /Producer", layerTr: "PDF Üstveri /Author & /Producer", loc: "PDF Trailer → /Author", val: "Dr. Martin Weber (macOS Quartz PDFContext)", whyEn: "PDF trailer dictionary retains clinician and OS metadata.", whyTr: "PDF alt sözlüğü doktor adını ve işletim sistemini saklar.", sev: "warn" },
+              { cat: "pii", layerEn: "US Social Security Number (SSN)", layerTr: "ABD Sosyal Güvenlik No (SSN)", loc: "PDF Content Stream (Page 1)", val: "412-58-9034", whyEn: "Extracted directly from beneath visual blackout rectangle.", whyTr: "Siyah karartma kutusunun altındaki metin akışından çıkarıldı.", sev: "crit" }
+            ],
+            rawText: [
+              "[VISUAL PDF PAGE] Solid black rectangles [████████████] drawn over Patient Name & SSN.",
+              "!! [RAW PDF STREAM OPERATORS] 0 0 0 rg 72 640 280 18 re f  BT /F1 11 Tf (PATIENT: Marcus Vance | SSN: 412-58-9034 | Settlement: $640,000) Tj ET",
+              "[PDF TRAILER] /Author (Dr. Martin Weber) /Producer (macOS Quartz PDFContext)"
+            ].join("\n\n")
+          }, skipScroll);
+        }
+      }
+
+      function xrSetAudit(audit, skipScroll) {
+        xrCurrentAudit = audit;
+        xrRender();
+        if (!skipScroll) {
+          const el = document.getElementById("xrayResultsCard");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function xrRender() {
+        if (!xrCurrentAudit) return;
+        const isTr = curLang === "tr";
+        const f = xrCurrentAudit.findings;
+        const hCnt = f.filter((x) => x.cat === "hidden").length;
+        const mCnt = f.filter((x) => x.cat === "meta").length;
+        const pCnt = f.filter((x) => x.cat === "pii").length;
+        const score = f.length === 0 ? 4 : Math.min(99, Math.max(22, hCnt * 28 + pCnt * 15 + mCnt * 10));
+
+        document.getElementById("xrFileName").textContent = xrCurrentAudit.fileName;
+        document.getElementById("xrFileSize").textContent = xrCurrentAudit.fileSize;
+        document.getElementById("xrFileHash").textContent = xrCurrentAudit.fileHash;
+        document.getElementById("xrScoreVal").textContent = String(score);
+        document.getElementById("xrKpiHidden").textContent = String(hCnt);
+        document.getElementById("xrKpiMeta").textContent = String(mCnt);
+        document.getElementById("xrKpiPii").textContent = String(pCnt);
+        document.getElementById("xrKpiStreams").textContent = String(xrCurrentAudit.streamCount);
+
+        const badge = document.getElementById("xrSeverityPill");
+        const head = document.getElementById("xrResultHead");
+        if (score >= 60) {
+          badge.textContent = isTr ? "YÜKSEK GİZLİ KATMAN SIZINTISI" : "HIGH HIDDEN-LAYER EXPOSURE";
+          badge.className = "xr-badge xr-badge-amber";
+          head.textContent = isTr
+            ? "Yapay Zekânın Okuyabildiği Gizli Katmanlar ve Kimlik Verileri Tespit Edildi"
+            : "Hidden Document Layers & Checksum Identifiers Exposed to AI";
+        } else if (score >= 20) {
+          badge.textContent = isTr ? "ORTA DÜZEY METADATA / VERİ İFŞASI" : "MODERATE METADATA / PII EXPOSURE";
+          badge.className = "xr-badge xr-badge-teal";
+          head.textContent = isTr
+            ? "Üstveri veya Yapılandırılmış Kişisel Veri Tespit Edildi"
+            : "Metadata or Structured Identifiers Detected";
+        } else {
+          badge.textContent = isTr ? "YAPISAL KATMAN TEMİZ" : "LOW STRUCTURAL EXPOSURE";
+          badge.className = "xr-badge xr-badge-emerald";
+          head.textContent = isTr
+            ? "Silinmiş Revizyon Katmanı Bulunmadı (Serbest Metni Gözden Geçirin)"
+            : "Zero Deleted Revision Streams Found (Review Contextual Terms)";
+        }
+
+        document.getElementById("btnXrMask").textContent = xrMaskValues
+          ? (isTr ? "Ham Değerleri Göster" : "Reveal Raw Values")
+          : (isTr ? "Ekranda Maskele" : "Mask on Screen");
+
+        const listEl = document.getElementById("xrFindingsList");
+        const filtered = f.filter((it) => xrFilter === "all" || it.cat === xrFilter);
+        if (!filtered.length) {
+          listEl.innerHTML = '<div style="padding:14px;color:var(--ink-muted);font-size:13px;">' + (isTr ? "Bu filtrede bulgu yok." : "No findings in this filter.") + "</div>";
+        } else {
+          listEl.innerHTML = filtered.map((it) => {
+            const title = isTr ? it.layerTr : it.layerEn;
+            const why = isTr ? it.whyTr : it.whyEn;
+            const cls = it.sev === "crit" ? "xr-finding xr-crit" : "xr-finding xr-warn";
+            return (
+              '<div class="' + cls + '">' +
+                '<div class="xr-f-head">' +
+                  '<strong class="xr-f-title">' + xrEsc(title) + "</strong>" +
+                  '<span class="xr-f-loc">' + xrEsc(it.loc) + "</span>" +
+                "</div>" +
+                '<div class="xr-f-val">' + xrEsc(xrMaskVal(it.val)) + "</div>" +
+                '<div class="xr-f-why">' + xrEsc(why) + "</div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        let rawHtml = xrEsc(xrCurrentAudit.rawText);
+        if (xrMaskValues) {
+          rawHtml = rawHtml.replace(/\b([A-Za-z0-9._%+-]{2})[A-Za-z0-9._%+-]+(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, "$1***$2")
+                           .replace(/\b\d{6,19}\b/g, "••••••••");
+        }
+        rawHtml = rawHtml.replace(/^!! (.*)$/gm, '<span class="xr-term-hi">!! $1</span>');
+        document.getElementById("xrRawTerminal").innerHTML = rawHtml;
+      }
+
+      function xrBuildReportText() {
+        if (!xrCurrentAudit) return "";
+        const out = [
+          "PROMPTVEIL STUDIO v5.2 — PRE-AI FORENSIC DOCUMENT LEAK X-RAY",
+          "100% On-Device RAM Inspection (0 Bytes Network Egress)",
+          "============================================================",
+          "Document: " + xrCurrentAudit.fileName + " (" + xrCurrentAudit.fileSize + ") · " + xrCurrentAudit.fileHash,
+          "Detected Exposure Items: " + xrCurrentAudit.findings.length,
+          ""
+        ];
+        xrCurrentAudit.findings.forEach((it, idx) => {
+          out.push((idx + 1) + ". [" + (curLang === "tr" ? it.layerTr : it.layerEn) + "] @ " + it.loc);
+          out.push("   " + xrMaskVal(it.val));
+        });
+        out.push("");
+        out.push("Sanitize & Reversibly Tokenize Offline: https://promptveil.org/");
+        return out.join("\n");
+      }
+
+      function initXrayListeners() {
+        const dz = document.getElementById("xrDropzone");
+        const inp = document.getElementById("xrFileInput");
+        document.getElementById("btnXrPick").addEventListener("click", (e) => { e.stopPropagation(); inp.click(); });
+        dz.addEventListener("click", () => inp.click());
+        inp.addEventListener("change", () => { if (inp.files && inp.files[0]) xrAuditFile(inp.files[0]); });
+        dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("xr-drag"); });
+        dz.addEventListener("dragleave", () => dz.classList.remove("xr-drag"));
+        dz.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dz.classList.remove("xr-drag");
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) xrAuditFile(e.dataTransfer.files[0]);
+        });
+        document.getElementById("btnXrDemo1").addEventListener("click", () => xrLoadPreset("docx", false));
+        document.getElementById("btnXrDemo2").addEventListener("click", () => xrLoadPreset("xlsx", false));
+        document.getElementById("btnXrDemo3").addEventListener("click", () => xrLoadPreset("pdf", false));
+        document.getElementById("xrFilterBar").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-xrf]");
+          if (!b) return;
+          document.querySelectorAll("#xrFilterBar .pill-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          xrFilter = b.getAttribute("data-xrf") || "all";
+          xrRender();
+        });
+        document.getElementById("btnXrMask").addEventListener("click", () => { xrMaskValues = !xrMaskValues; xrRender(); });
+        document.getElementById("btnXrCopy").addEventListener("click", () => {
+          const txt = xrBuildReportText();
+          const fb = () => {
+            const ta = document.createElement("textarea");
+            ta.value = txt; ta.style.cssText = "position:fixed;top:-9999px;opacity:0;";
+            document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(fb);
+          else fb();
+          showToast(curLang === "tr" ? "Adli sızıntı raporu panoya kopyalandı!" : "Forensic audit summary copied!");
+        });
+        document.getElementById("btnXrExport").addEventListener("click", () => {
+          const txt = xrBuildReportText();
+          const url = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+          const a = document.createElement("a");
+          a.href = url; a.download = "PromptVeil-Forensic-XRay-Report.txt";
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        });
+        xrLoadPreset("docx", true);
+      }
+
+      initXrayListeners();
       renderOpenXmlInspector();
       loadScenario("us_hipaa");
       applyLanguage("en");

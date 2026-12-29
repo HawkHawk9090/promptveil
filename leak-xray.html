@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/pv_official_favicon_32.png" />
-  <title>PromptVeil Studio v5.2 — Pre-AI Document Leak X-Ray (100% On-Device RAM)</title>
+  <title>PromptVeil Studio v5.3 — Pre-AI Document Leak X-Ray (100% On-Device RAM)</title>
   <meta name="description" content="Inspect hidden Word Track Changes, comments, Excel veryHidden sheets, orphaned PivotCache rows, and selectable text beneath PDF black boxes 100% locally in browser RAM." />
   <link rel="canonical" href="https://promptveil.org/leak-xray.html" />
   <meta property="og:type" content="website" />
@@ -1777,7 +1777,7 @@
       <div class="footer-bottom" style="border-top:none;padding-top:0;">
         <span style="display:inline-flex;align-items:center;gap:10px;">
           <span class="brand-mark" style="width:26px;height:26px;border-radius:7px;" role="img" aria-label="PromptVeil Official Logo"></span>
-          <span>© 2026 PromptVeil Studio v5.2 · 100% On-Device Zero-Server Forensic Architecture.</span>
+          <span>© 2026 PromptVeil Studio v5.3 · 100% On-Device Zero-Server Forensic Architecture.</span>
         </span>
         <span>Zero Telemetry · DecompressionStream RAM Audit · WebCrypto SHA-256</span>
       </div>
@@ -1797,7 +1797,7 @@
       }
       const XR_I18N = {
         en: {
-          pageTitle: "PromptVeil Studio v5.2 — Pre-AI Document Leak X-Ray",
+          pageTitle: "PromptVeil Studio v5.3 — Pre-AI Document Leak X-Ray",
           xrBackSite: "Full Studio Website ↗",
           ctaChrome: "Add to Chrome & Edge — Free",
           xrEye: "FREE PRE-AI FORENSIC X-RAY · 0 BYTES NETWORK TRANSFER",
@@ -1819,7 +1819,7 @@
           b2bBtnPacks: "Get 5-Seat Office ($59/yr) or Solo ($19/yr) ↗"
         },
         tr: {
-          pageTitle: "PromptVeil Studio v5.2 — ChatGPT Öncesi Belge Sızıntı Röntgeni",
+          pageTitle: "PromptVeil Studio v5.3 — ChatGPT Öncesi Belge Sızıntı Röntgeni",
           xrBackSite: "Ana Stüdyo Sitesi ↗",
           ctaChrome: "Chrome & Edge'e Ekle — Ücretsiz",
           xrEye: "YAPAY ZEKA ÖNCESİ ADLİ RÖNTGEN · SUNUCUYA 0 BAYT GİDER",
@@ -1935,6 +1935,23 @@
               "11-digit checksum-verified Turkish National ID.", "Mod-10/11 kontrol toplamı doğrulanmış TC Kimlik No.", "crit");
           }
         }
+
+        const plateXrRe = /\b(?:0[1-9]|[1-7]\d|8[01])(?:[ \t]+[A-HJ-NPR-VYZ]{1,3}[ \t]+|-[A-HJ-NPR-VYZ]{1,3}-)\d{2,4}\b/g;
+        while ((m = plateXrRe.exec(text)) !== null) {
+          add("pii", "Vehicle License Plate", "Araç Plakası", sourceLabel, m[0],
+            "Vehicle registration plate exposed in document text.", "Belge metninde araç plakası açıkta.", "high");
+        }
+        const uuidXrRe = /\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\b/g;
+        while ((m = uuidXrRe.exec(text)) !== null) {
+          add("pii", "Hardware / Device UUID", "Cihaz / Donanım UUID", sourceLabel, m[0],
+            "Unique RFC-4122 device or record identifier exposed.", "Benzersiz RFC-4122 cihaz/kayıt kimliği açıkta.", "high");
+        }
+        const dlInsXrRe = /\b(?:POL|CLM|SGK|DL|EHL)[-_#][A-Z0-9-]{5,18}\b|\b[A-Z]\d{3}-\d{3}-\d{2}-\d{3}-\d\b|\b[A-Z9]{5}\d[0156]\d(?:0[1-9]|[12]\d|3[01])\d[A-Z9]{2}\d[A-Z]{2}\b/g;
+        while ((m = dlInsXrRe.exec(text)) !== null) {
+          add("pii", "Insurance / Driver's License ID", "Sigorta / Ehliyet Numarası", sourceLabel, m[0],
+            "Regulated insurance policy or driver's license identifier exposed.", "Sigorta poliçe veya sürücü belgesi numarası açıkta.", "crit");
+        }
+
         const ssnRe = /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g;
         while ((m = ssnRe.exec(text)) !== null) {
           add("pii", "US Social Security Number (SSN)", "ABD Sosyal Güvenlik No (SSN)", sourceLabel, m[0],
@@ -2457,7 +2474,7 @@
       function xrBuildReportText() {
         if (!xrCurrentAudit) return "";
         const out = [
-          "PROMPTVEIL STUDIO v5.2 — PRE-AI FORENSIC DOCUMENT LEAK X-RAY",
+          "PROMPTVEIL STUDIO v5.3 — PRE-AI FORENSIC DOCUMENT LEAK X-RAY",
           "100% On-Device RAM Inspection (0 Bytes Network Egress)",
           "============================================================",
           "Document: " + xrCurrentAudit.fileName + " (" + xrCurrentAudit.fileSize + ") · " + xrCurrentAudit.fileHash,

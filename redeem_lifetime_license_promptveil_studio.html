@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/pv_official_favicon_32.png" />
+  <title>Redeem Lifetime License — PromptVeil Studio</title>
+  <meta name="description" content="Activate your PromptVeil Studio Lifetime Deal code from AppSumo, GrabLTD, StackSocial, or RocketHub and receive your instant Polar license key." />
+  <link rel="canonical" href="https://promptveil.org/redeem.html" />
+  <style>
+    :root {
+      --paper: #fbfaf7;
+      --paper-2: #f3f1ec;
+      --surface: #ffffff;
+      --ink: #14181f;
+      --ink-2: #353d4a;
+      --muted: #5f6876;
+      --line: #dfdcd3;
+      --line-strong: #c9c4b8;
+      --accent: #164e63;
+      --accent-hover: #0f3a4a;
+      --accent-soft: #e6f1f5;
+      --emerald: #136f56;
+      --emerald-soft: #e5f5ef;
+      --rose: #9f2a36;
+      --rose-soft: #fbe9eb;
+      --amber: #9a5b13;
+      --amber-soft: #fcf2e3;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-soft: 0 18px 48px rgba(20, 24, 31, 0.06), 0 2px 8px rgba(20, 24, 31, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Lora", "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { line-height: 1.6; font-size: 16px; min-height: 100vh; display: flex; flex-direction: column; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 250, 247, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .ver-tag {
+      font-size: 11px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); padding: 2px 8px; border-radius: 999px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--line-strong);
+      border-radius: 8px; overflow: hidden; background: var(--surface);
+    }
+    .lang-btn {
+      border: 0; background: transparent; padding: 5px 10px;
+      font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 10px; font-weight: 600; text-decoration: none;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;
+      font-size: 14px; padding: 10px 18px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    main { flex: 1; padding: 52px 0 72px; }
+
+    .hero-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--emerald);
+      background: var(--emerald-soft); padding: 5px 14px; border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.18; font-weight: 700; color: var(--ink); margin-bottom: 12px;
+    }
+    .hero-sub { color: var(--ink-2); font-size: 16px; }
+
+    .grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px; align-items: start;
+    }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 30px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block; font-size: 13px; font-weight: 600;
+      color: var(--ink-2); margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: var(--paper);
+      font-size: 15px; color: var(--ink); font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus {
+      outline: none; border-color: var(--accent); background: #fff;
+      box-shadow: 0 0 0 3px rgba(22, 78, 99, 0.12);
+    }
+    .field input.code-input {
+      font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+    .submit-btn { width: 100%; padding: 14px 20px; font-size: 15px; margin-top: 6px; }
+
+    .alert {
+      margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+      font-size: 14px; display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(159,42,54,0.22); }
+    .alert-warn  { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(154,91,19,0.25); }
+
+    .result-box {
+      display: none; margin-top: 22px; padding: 22px;
+      border-radius: var(--radius-md); background: var(--emerald-soft);
+      border: 1px solid rgba(19, 111, 86, 0.28);
+    }
+    .result-box.show { display: block; }
+    .result-title { font-weight: 700; color: var(--emerald); font-size: 16px; margin-bottom: 6px; }
+    .result-meta { font-size: 13px; color: var(--ink-2); margin-bottom: 14px; }
+    .key-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #fff; border: 1px solid rgba(19, 111, 86, 0.35);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .key-text {
+      font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+      color: var(--ink); word-break: break-all; flex: 1;
+    }
+
+    .steps-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; color: var(--ink); }
+    .step-list { list-style: none; display: grid; gap: 14px; margin-bottom: 22px; }
+    .step-item { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+    .step-num {
+      flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 12px; font-weight: 700; display: inline-flex;
+      align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .dl-stack { display: grid; gap: 10px; }
+    .trust-note {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 13px; color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 24px 0;
+      font-size: 13px; color: var(--muted); background: var(--paper-2);
+    }
+    .foot-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a { color: var(--ink-2); text-decoration: none; }
+    .foot-links a:hover { color: var(--accent); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/pv_official_favicon_32.png" alt="PromptVeil Studio" />
+        <span>PromptVeil Studio</span>
+        <span class="ver-tag">v5.3</span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="btnLangEn">EN</button>
+          <button type="button" class="lang-btn" id="btnLangTr">TR</button>
+        </div>
+        <a class="btn btn-outline" href="index.html" data-i18n="backHome">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero-head">
+        <div class="pill" data-i18n="pill">Instant Lifetime License Activation</div>
+        <h1 data-i18n="title">Redeem Your PromptVeil Studio Code</h1>
+        <p class="hero-sub" data-i18n="subtitle">
+          Enter your partner redemption code from AppSumo, GrabLTD, StackSocial, or RocketHub to receive your permanent Polar license key immediately. No credit card required.
+        </p>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <form id="redeemForm" novalidate>
+            <div class="field">
+              <label for="fullName" data-i18n="lblName">Full Name</label>
+              <input id="fullName" name="name" type="text" autocomplete="name" required placeholder="Alex Morgan" />
+            </div>
+
+            <div class="field">
+              <label for="email" data-i18n="lblEmail">Email Address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" />
+              <div class="hint" data-i18n="hintEmail">Your lifetime license will be bound to this email for support and recovery.</div>
+            </div>
+
+            <div class="field">
+              <label for="code" data-i18n="lblCode">Redemption Code</label>
+              <input id="code" name="code" type="text" class="code-input" required placeholder="PV-GRAB1-XXXX-XXXX" />
+              <div class="hint" data-i18n="hintCode">Paste the exact code shown in your marketplace receipt.</div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary submit-btn" data-i18n="btnActivate">
+              Activate Lifetime License
+            </button>
+          </form>
+
+          <div id="alertBox" class="alert" role="alert"></div>
+
+          <div id="resultBox" class="result-box" aria-live="polite">
+            <div class="result-title" data-i18n="resTitle">Your PromptVeil Studio License Key is Ready</div>
+            <div class="result-meta" id="resultMeta"></div>
+            <div class="key-row">
+              <span class="key-text" id="licenseKeyText"></span>
+              <button type="button" class="btn btn-primary" id="copyKeyBtn" data-i18n="btnCopy">Copy Key</button>
+            </div>
+            <p class="hint" style="margin-top:10px;color:var(--ink-2);" data-i18n="resSaveHint">
+              Save this key in a safe place. You can also re-enter your email and redemption code here anytime to view it again.
+            </p>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="steps-title" data-i18n="stepsTitle">How to Activate in 60 Seconds</div>
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <span data-i18n="step1">Redeem your partner code on the left to generate your official PromptVeil license key.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <span data-i18n="step2">Install PromptVeil Studio on Chrome, Edge, Brave, Firefox, or download the Windows Offline Desktop ZIP below.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <span data-i18n="step3">Open PromptVeil Studio → click <strong>Activate Pro</strong> → paste your license key. All Pro features unlock immediately across your device limit.</span>
+            </li>
+          </ol>
+
+          <div class="dl-stack">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" data-i18n="dlChrome">
+              Install for Chrome / Edge / Brave
+            </a>
+            <a class="btn btn-outline" href="PromptVeil-Windows-Desktop-v5.3.2.zip" download data-i18n="dlWin">
+              Download Windows Offline Desktop (.ZIP)
+            </a>
+          </div>
+
+          <div class="trust-note" data-i18n="trustNote">
+            Need help or want to move a license to a new machine? Email <a href="mailto:support@promptveil.org" style="color:var(--accent);font-weight:600;">support@promptveil.org</a> with your redemption code.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <div><strong style="color:var(--ink);">PromptVeil Studio v5.3.2</strong> · 100% Local Document Redaction &amp; AI Chat Shield</div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="leak-xray.html">Leak X-Ray</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:support@promptveil.org">support@promptveil.org</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // IMPORTANT: Replace this URL with your Cloudflare Worker URL after deploy
+    // Example: "https://promptveil-redeem.YOUR-SUBDOMAIN.workers.dev"
+    // =========================================================================
+    const WORKER_BASE_URL = "https://promptveil-redeem.promptveil-support.workers.dev";
+
+    const I18N = {
+      en: {
+        backHome: "Home",
+        pill: "Instant Lifetime License Activation",
+        title: "Redeem Your PromptVeil Studio Code",
+        subtitle: "Enter your partner redemption code from AppSumo, GrabLTD, StackSocial, or RocketHub to receive your permanent Polar license key immediately. No credit card required.",
+        lblName: "Full Name",
+        lblEmail: "Email Address",
+        hintEmail: "Your lifetime license will be bound to this email for support and recovery.",
+        lblCode: "Redemption Code",
+        hintCode: "Paste the exact code shown in your marketplace receipt.",
+        btnActivate: "Activate Lifetime License",
+        btnActivating: "Activating...",
+        resTitle: "Your PromptVeil Studio License Key is Ready",
+        btnCopy: "Copy Key",
+        btnCopied: "Copied!",
+        resSaveHint: "Save this key in a safe place. You can also re-enter your email and redemption code here anytime to view it again.",
+        stepsTitle: "How to Activate in 60 Seconds",
+        step1: "Redeem your partner code on the left to generate your official PromptVeil license key.",
+        step2: "Install PromptVeil Studio on Chrome, Edge, Brave, Firefox, or download the Windows Offline Desktop ZIP below.",
+        step3: "Open PromptVeil Studio → click Activate Pro → paste your license key. All Pro features unlock immediately across your device limit.",
+        dlChrome: "Install for Chrome / Edge / Brave",
+        dlWin: "Download Windows Offline Desktop (.ZIP)",
+        trustNote: 'Need help or want to move a license to a new machine? Email <a href="mailto:support@promptveil.org" style="color:var(--accent);font-weight:600;">support@promptveil.org</a> with your redemption code.',
+        metaFmt: (dev) => `Lifetime Pro License · Up to ${dev} device${dev > 1 ? "s" : ""} · Lifetime updates included`
+      },
+      tr: {
+        backHome: "Ana Sayfa",
+        pill: "Anında Ömür Boyu Lisans Aktivasyonu",
+        title: "PromptVeil Studio Kodunuzu Aktive Edin",
+        subtitle: "AppSumo, GrabLTD, StackSocial veya RocketHub üzerinden aldığınız kodu girin; kalıcı Polar lisans anahtarınız anında oluşturulsun. Kredi kartı gerekmez.",
+        lblName: "Ad Soyad",
+        lblEmail: "E-posta Adresi",
+        hintEmail: "Ömür boyu lisansınız destek ve kurtarma için bu e-posta adresine tanımlanır.",
+        lblCode: "Aktivasyon Kodu",
+        hintCode: "Satın alma faturanızda yer alan kodu eksiksiz yapıştırın.",
+        btnActivate: "Ömür Boyu Lisansı Aktive Et",
+        btnActivating: "Aktive ediliyor...",
+        resTitle: "PromptVeil Studio Lisans Anahtarınız Hazır",
+        btnCopy: "Anahtarı Kopyala",
+        btnCopied: "Kopyalandı!",
+        resSaveHint: "Bu anahtarı saklayın. Dilerseniz aynı e-posta ve kod ile bu sayfadan anahtarınızı tekrar görüntüleyebilirsiniz.",
+        stepsTitle: "60 Saniyede Nasıl Aktive Edilir?",
+        step1: "Soldaki formdan kodunuzu girerek resmi PromptVeil lisans anahtarınızı alın.",
+        step2: "PromptVeil Studio'yu Chrome, Edge, Brave, Firefox için kurun veya aşağıdaki Windows Çevrimdışı Masaüstü ZIP paketini indirin.",
+        step3: "PromptVeil Studio'yu açın → Pro Aktive Et bölümüne tıklayın → lisans anahtarınızı yapıştırın. Tüm Pro özellikler anında açılır.",
+        dlChrome: "Chrome / Edge / Brave için Kur",
+        dlWin: "Windows Masaüstü Paketini İndir (.ZIP)",
+        trustNote: 'Yardım veya cihaz değişikliği için kodunuzla birlikte <a href="mailto:support@promptveil.org" style="color:var(--accent);font-weight:600;">support@promptveil.org</a> adresine yazabilirsiniz.',
+        metaFmt: (dev) => `Ömür Boyu Pro Lisans · ${dev} cihaz hakkı · Ömür boyu güncellemeler dahil`
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnLangTr").classList.toggle("active", lang === "tr");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) {
+          if (key === "trustNote") el.innerHTML = I18N[lang][key];
+          else el.textContent = I18N[lang][key];
+        }
+      });
+    }
+
+    document.getElementById("btnLangEn").addEventListener("click", () => applyLang("en"));
+    document.getElementById("btnLangTr").addEventListener("click", () => applyLang("tr"));
+
+    // Auto-fill ?code=... from marketplace redirect links
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("code")) {
+      document.getElementById("code").value = params.get("code").trim().toUpperCase();
+    }
+
+    const form = document.getElementById("redeemForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const alertBox = document.getElementById("alertBox");
+    const resultBox = document.getElementById("resultBox");
+    const licenseKeyText = document.getElementById("licenseKeyText");
+    const resultMeta = document.getElementById("resultMeta");
+    const copyKeyBtn = document.getElementById("copyKeyBtn");
+
+    function showAlert(msg, isWarn = false) {
+      alertBox.textContent = msg;
+      alertBox.className = "alert show " + (isWarn ? "alert-warn" : "alert-error");
+    }
+
+    function hideAlert() {
+      alertBox.className = "alert";
+      alertBox.textContent = "";
+    }
+
+    copyKeyBtn.addEventListener("click", async () => {
+      const key = licenseKeyText.textContent.trim();
+      if (!key) return;
+      try {
+        await navigator.clipboard.writeText(key);
+        copyKeyBtn.textContent = I18N[currentLang].btnCopied;
+        setTimeout(() => { copyKeyBtn.textContent = I18N[currentLang].btnCopy; }, 2000);
+      } catch {
+        window.prompt("Copy your license key:", key);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert();
+      resultBox.classList.remove("show");
+
+      if (WORKER_BASE_URL.includes("REPLACE-WITH-YOUR-SUBDOMAIN")) {
+        showAlert("Activation endpoint is not configured yet. Please contact support@promptveil.org.");
+        return;
+      }
+
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const code = document.getElementById("code").value.trim().toUpperCase();
+
+      if (!name || !email || !code) {
+        showAlert(currentLang === "tr" ? "Lütfen tüm alanları doldurun." : "Please fill in all fields.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = I18N[currentLang].btnActivating;
+
+      try {
+        const res = await fetch(`${WORKER_BASE_URL.replace(/\/$/, "")}/redeem`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, code }),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.ok && data.licenseKey) {
+          licenseKeyText.textContent = data.licenseKey;
+          resultMeta.textContent = I18N[currentLang].metaFmt(data.devices || 1);
+          resultBox.classList.add("show");
+        } else if (res.status === 202 || data.pending) {
+          showAlert(data.error || "Key is being generated. Please click Activate again in 10 seconds.", true);
+        } else {
+          showAlert(data.error || "Could not redeem code. Please check the code and try again.");
+        }
+      } catch {
+        showAlert(currentLang === "tr"
+          ? "Sunucuya bağlanılamadı. Lütfen birkaç saniye sonra tekrar deneyin."
+          : "Network error. Please try again in a few seconds.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = I18N[currentLang].btnActivate;
+      }
+    });
+  </script>
+</body>
+</html>

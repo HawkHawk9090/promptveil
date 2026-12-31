@@ -1,11 +1,12 @@
-const CACHE_NAME = 'promptveil-pwa-v5.3.2';
+const CACHE_NAME = 'promptveil-pwa-v5.3.2-fast';
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png'
+  '/pwa/',
+  '/pwa/index.html',
+  '/pwa/app-bundle.js',
+  '/pwa/manifest.json',
+  '/pwa/icon-192.png',
+  '/pwa/icon-512.png',
+  '/pwa/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,6 +34,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))
+      .catch(() => caches.match(event.request).then((r) => r || caches.match('/pwa/index.html')))
   );
 });

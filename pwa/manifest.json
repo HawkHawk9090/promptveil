@@ -18,19 +18,19 @@
   ],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/pwa/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/pwa/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-maskable-512.png",
+      "src": "/pwa/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -38,7 +38,7 @@
   ],
   "screenshots": [
     {
-      "src": "./screenshot-1.png",
+      "src": "/pwa/screenshot-1.png",
       "sizes": "1600x900",
       "type": "image/png",
       "form_factor": "wide",

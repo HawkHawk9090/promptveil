@@ -184,6 +184,31 @@
     .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
     .foot-links a { color: var(--ink-2); text-decoration: none; }
     .foot-links a:hover { color: var(--accent); text-decoration: underline; }
+
+    .verify-card { margin-top: 28px; }
+    .lifetime-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--emerald); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .plan-table {
+      width: 100%; border-collapse: collapse; margin: 12px 0 14px;
+      background: #fff; border: 1px solid rgba(19, 111, 86, 0.28);
+      border-radius: 10px; overflow: hidden; font-size: 13.5px;
+    }
+    .plan-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--ink); }
+    .plan-table tr:last-child td { border-bottom: 0; }
+    .plan-table td:first-child { width: 38%; font-weight: 600; color: var(--ink-2); background: var(--paper); }
+    .verify-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+    .verify-row input {
+      flex: 1; min-width: 240px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: var(--paper);
+      font-family: var(--font-mono); font-size: 14px; color: var(--ink);
+    }
+    .verify-row input:focus {
+      outline: none; border-color: var(--accent); background: #fff;
+      box-shadow: 0 0 0 3px rgba(22, 78, 99, 0.12);
+    }
   </style>
 </head>
 <body>
@@ -242,7 +267,10 @@
           <div id="alertBox" class="alert" role="alert"></div>
 
           <div id="resultBox" class="result-box" aria-live="polite">
-            <div class="result-title" data-i18n="resTitle">Your PromptVeil Studio License Key is Ready</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div class="result-title" style="margin-bottom:0;" data-i18n="resTitle">Your PromptVeil Studio Lifetime Key is Ready</div>
+              <span class="lifetime-badge" data-i18n="lifetimeTag">&#10003; Lifetime Plan &middot; Never Expires</span>
+            </div>
             <div class="result-meta" id="resultMeta"></div>
             <div class="key-row">
               <span class="key-text" id="licenseKeyText"></span>
@@ -285,6 +313,24 @@
           </div>
         </aside>
       </div>
+
+      <section class="card verify-card" id="verify">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+          <div class="steps-title" style="margin-bottom:0;" data-i18n="verifyTitle">Verify Active License &amp; Lifetime Plan Status</div>
+          <span class="ver-tag" data-i18n="verifyPill">Live Polar.sh Verification</span>
+        </div>
+        <p class="hint" style="font-size:14px;margin-bottom:14px;" data-i18n="verifySub">
+          Already activated via AppSumo OAuth or a partner code? Paste your PromptVeil license key below anytime to verify that your plan is an active <strong>Lifetime Plan (Never Expires)</strong> and view your workstation limit.
+        </p>
+        <form id="verifyForm" novalidate>
+          <div class="verify-row">
+            <input id="verifyKeyInput" type="text" required placeholder="PV-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" aria-label="License Key" />
+            <button type="submit" id="verifyBtn" class="btn btn-primary" data-i18n="btnVerify">Verify Plan Status</button>
+          </div>
+        </form>
+        <div id="verifyAlert" class="alert" role="alert"></div>
+        <div id="verifyResultBox" class="result-box" aria-live="polite"></div>
+      </section>
     </div>
   </main>
 
@@ -333,7 +379,13 @@
         dlChrome: "Install for Chrome / Edge / Brave",
         dlWin: "Download Windows Offline Desktop (.ZIP)",
         trustNote: 'Need help or want to move a license to a new machine? Email <a href="mailto:support@promptveil.org" style="color:var(--accent);font-weight:600;">support@promptveil.org</a> with your redemption code.',
-        metaFmt: (dev) => `Lifetime Pro License · Up to ${dev} device${dev > 1 ? "s" : ""} · Lifetime updates included`
+        metaFmt: (dev) => `Plan Type: Lifetime Plan (Never Expires · $0 Recurring) · Up to ${dev} Workstation${dev > 1 ? "s" : ""} · Lifetime Updates Included`,
+        lifetimeTag: "✓ Lifetime Plan · Never Expires",
+        verifyTitle: "Verify Active License & Lifetime Plan Status",
+        verifyPill: "Live Plan Verification",
+        verifySub: "Already activated via AppSumo OAuth or a partner code? Paste your PromptVeil license key below anytime to confirm your active Lifetime Plan (Never Expires) and workstation limit.",
+        btnVerify: "Verify Plan Status",
+        btnVerifying: "Checking..."
       },
       tr: {
         backHome: "Ana Sayfa",
@@ -358,7 +410,13 @@
         dlChrome: "Chrome / Edge / Brave için Kur",
         dlWin: "Windows Masaüstü Paketini İndir (.ZIP)",
         trustNote: 'Yardım veya cihaz değişikliği için kodunuzla birlikte <a href="mailto:support@promptveil.org" style="color:var(--accent);font-weight:600;">support@promptveil.org</a> adresine yazabilirsiniz.',
-        metaFmt: (dev) => `Ömür Boyu Pro Lisans · ${dev} cihaz hakkı · Ömür boyu güncellemeler dahil`
+        metaFmt: (dev) => `Plan Türü: Ömür Boyu Plan (Asla Sona Ermez · Ek Ücret Yok) · ${dev} Cihaz Hakkı · Ömür Boyu Güncellemeler Dahil`,
+        lifetimeTag: "✓ Ömür Boyu Plan · Süresiz",
+        verifyTitle: "Aktif Lisans & Ömür Boyu Plan Doğrulama",
+        verifyPill: "Canlı Plan Sorgulama",
+        verifySub: "AppSumo OAuth veya partner kodu ile aldığınız PromptVeil lisans anahtarınızı aşağıya yapıştırarak Ömür Boyu (Süresiz) plan durumunuzu ve cihaz limitinizi canlı doğrulayabilirsiniz.",
+        btnVerify: "Plan Durumunu Doğrula",
+        btnVerifying: "Kontrol ediliyor..."
       }
     };
 
@@ -451,6 +509,7 @@
           licenseKeyText.textContent = data.licenseKey;
           resultMeta.textContent = I18N[currentLang].metaFmt(data.devices || 1);
           resultBox.classList.add("show");
+          document.getElementById("verifyKeyInput").value = data.licenseKey;
         } else if (res.status === 202 || data.pending) {
           showAlert(data.error || "Key is being generated. Please click Activate again in 10 seconds.", true);
         } else {
@@ -463,6 +522,65 @@
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = I18N[currentLang].btnActivate;
+      }
+    });
+
+    // Live License & Lifetime Plan Status Verifier
+    const verifyForm = document.getElementById("verifyForm");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const verifyAlert = document.getElementById("verifyAlert");
+    const verifyResultBox = document.getElementById("verifyResultBox");
+
+    verifyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      verifyAlert.className = "alert";
+      verifyAlert.textContent = "";
+      verifyResultBox.classList.remove("show");
+      verifyResultBox.innerHTML = "";
+
+      const licenseKey = document.getElementById("verifyKeyInput").value.trim();
+      if (!licenseKey) return;
+
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = I18N[currentLang].btnVerifying;
+      try {
+        const res = await fetch(`${WORKER_BASE_URL.replace(/\/$/, "")}/license/verify`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ license_key: licenseKey }),
+        });
+        const d = await res.json();
+        if (res.ok && d.ok) {
+          const badgeLabel = d.isLifetime
+            ? (currentLang === "tr" ? "✓ ÖMÜR BOYU PLAN · SÜRESİZ" : "✓ LIFETIME PLAN · NEVER EXPIRES")
+            : (currentLang === "tr" ? "YILLIK ABONELİK" : "ANNUAL SUBSCRIPTION");
+          verifyResultBox.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <div class="result-title" style="margin-bottom:0;">${currentLang === "tr" ? "Lisans Doğrulandı: AKTİF" : "License Verified: ACTIVE"}</div>
+              <span class="lifetime-badge">${badgeLabel}</span>
+            </div>
+            <table class="plan-table">
+              <tr><td>${currentLang === "tr" ? "Lisans Anahtarı" : "License Key"}</td><td style="font-family:var(--font-mono);font-weight:700;">${d.displayKey}</td></tr>
+              <tr><td>${currentLang === "tr" ? "Plan Paketi" : "Plan Tier"}</td><td><strong>PromptVeil Studio — ${d.planName}</strong></td></tr>
+              <tr><td>${currentLang === "tr" ? "Plan Türü" : "Plan Type"}</td><td><strong>${d.planType}</strong></td></tr>
+              <tr><td>${currentLang === "tr" ? "Faturalandırma" : "Billing Term"}</td><td>${d.billing}</td></tr>
+              <tr><td>${currentLang === "tr" ? "Bitiş Tarihi" : "Expiration Date"}</td><td><strong>${d.expirationLabel}</strong></td></tr>
+              <tr><td>${currentLang === "tr" ? "Cihaz Limiti" : "Workstations Included"}</td><td><strong>${d.limitActivations} ${currentLang === "tr" ? "Cihaz" : "Workstations"}</strong></td></tr>
+            </table>
+          `;
+          verifyResultBox.classList.add("show");
+        } else {
+          verifyAlert.textContent = d.error || "Could not verify license key.";
+          verifyAlert.className = "alert show alert-error";
+        }
+      } catch {
+        verifyAlert.textContent = currentLang === "tr"
+          ? "Sunucuya bağlanılamadı. Lütfen tekrar deneyin."
+          : "Network error while verifying license. Please try again.";
+        verifyAlert.className = "alert show alert-error";
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = I18N[currentLang].btnVerify;
       }
     });
   </script>

@@ -12,11 +12,11 @@
   <meta property="og:url" content="https://promptveil.org/leak-xray.html" />
   <meta property="og:title" content="Pre-AI Document Leak X-Ray — Inspect Hidden Word, Excel &amp; PDF Layers Offline" />
   <meta property="og:description" content="See every hidden XML revision, margin comment, Excel PivotCache record, and PDF text stream that ChatGPT and Claude read behind clean views — 0 bytes uploaded." />
-  <meta property="og:image" content="https://promptveil.org/assets/pv_cinema_2k_xray_loupe.jpg" />
+  <meta property="og:image" content="https://promptveil.org/assets/brand/PV-02-Leak-X-Ray-1920x1080.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pre-AI Document Leak X-Ray (100% Local RAM)" />
   <meta name="twitter:description" content="Inspect hidden Word Track Changes, Excel PivotCaches &amp; PDF streams before uploading to AI." />
-  <meta name="twitter:image" content="https://promptveil.org/assets/pv_cinema_2k_xray_loupe.jpg" />
+  <meta name="twitter:image" content="https://promptveil.org/assets/brand/PV-02-Leak-X-Ray-1920x1080.jpg" />
   <style>
     :root {
       --art-logo: url("assets/pv_official_logo_256.png");
@@ -1752,6 +1752,17 @@
           </div>
         </div>
 
+
+        <!-- UNCROPPED EDITORIAL FORENSIC SHOWCASE (ZERO CROP, NATIVE 16:9) -->
+        <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
+          <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);">
+            <img src="assets/brand/PV-02-Leak-X-Ray-1920x1080.jpg" alt="Looks redacted. Still readable? Leak X-Ray PDF black box check" width="1600" height="900" loading="lazy" style="width:100%;height:auto;display:block;" />
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);">
+            <img id="lxWordPoster" src="assets/brand/PV-05-Word-History-1920x1080.jpg" data-img-en="assets/brand/PV-05-Word-History-1920x1080.jpg" data-img-tr="assets/brand/PV-05-Word-Gecmisi-1920x1080.jpg" alt="You deleted her name. Did Word? Hidden Track Changes check" width="1600" height="900" loading="lazy" style="width:100%;height:auto;display:block;" />
+          </figure>
+        </div>
+
         <!-- BESPOKE 2K STUDIO CARD FOR SWORN TRANSLATION AGENCIES & BOUTIQUE LAW FIRMS -->
         <article class="b2b-bridge-card">
           <img id="masterImgTrans" class="b2b-bridge-art" src="assets/pv_cinema_2k_translation_b2b.jpg" alt="Optical Glass Translation & Legal Bridge" />
@@ -2555,6 +2566,18 @@
       initXrayListeners();
       setStandaloneLang("en");
     })();
+  
+    (function(){
+      var bEn = document.getElementById("btnLangEn");
+      var bTr = document.getElementById("btnLangTr");
+      function syncLxImgs(lang){
+        document.querySelectorAll("[data-img-en]").forEach(function(img){
+          img.setAttribute("src", lang === "tr" ? img.getAttribute("data-img-tr") : img.getAttribute("data-img-en"));
+        });
+      }
+      if (bEn) bEn.addEventListener("click", function(){ syncLxImgs("en"); });
+      if (bTr) bTr.addEventListener("click", function(){ syncLxImgs("tr"); });
+      if ((navigator.language || "").toLowerCase().startsWith("tr")) syncLxImgs("tr");
+    })();
   </script>
 </body>
-</html>

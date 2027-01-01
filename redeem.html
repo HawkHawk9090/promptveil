@@ -218,6 +218,28 @@
       box-shadow: 0 0 0 3px rgba(22, 78, 99, 0.12);
     }
   </style>
+<style>
+
+.card,.grid>*,.key-text,.verify-row input {min-width:0}
+.card,.plan-table td,.result-box,.alert,.foot-row {overflow-wrap:anywhere}
+.plan-table {table-layout:fixed}
+@media(max-width:600px){
+  .wrap {padding-inline:15px}
+  .card {padding:18px}
+  .topbar-inner {gap:6px;height:auto;min-height:64px}
+  .topbar .ver-tag {display:none}
+  .topbar .brand {font-size:15px;line-height:1.12;gap:7px}
+  .topbar .nav-actions {gap:6px;flex-shrink:0}
+  .topbar .btn {font-size:12px;padding:7px 9px}
+  .topbar .lang-btn {padding:8px}
+  .verify-row,.key-row {flex-direction:column;align-items:stretch}
+  .verify-row input {flex:0 0 auto;width:100%}
+  .key-text {flex:auto;word-break:break-word}
+  .plan-table td {padding:7px 6px;font-size:12.5px}
+  .btn {max-width:100%;text-align:center;white-space:normal}
+}
+
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -502,6 +524,12 @@
         return;
       }
 
+      const emailInput = document.getElementById("email");
+      if (!emailInput.validity.valid) {
+        showAlert(currentLang === "tr" ? "Geçerli bir e-posta adresi girin." : "Enter a valid email address.");
+        emailInput.focus();
+        return;
+      }
       submitBtn.disabled = true;
       submitBtn.textContent = I18N[currentLang].btnActivating;
 
@@ -519,9 +547,9 @@
           resultBox.classList.add("show");
           document.getElementById("verifyKeyInput").value = data.licenseKey;
         } else if (res.status === 202 || data.pending) {
-          showAlert(data.error || "Key is being generated. Please click Activate again in 10 seconds.", true);
+          showAlert(data.error || (currentLang === "tr" ? "Anahtarınız oluşturuluyor. 10 saniye sonra yeniden deneyin." : "Key is being generated. Please click Activate again in 10 seconds."), true);
         } else {
-          showAlert(data.error || "Could not redeem code. Please check the code and try again.");
+          showAlert(data.error || (currentLang === "tr" ? "Lütfen kodunuzu kontrol edip tekrar deneyin." : "Could not redeem code. Please check the code and try again."));
         }
       } catch {
         showAlert(currentLang === "tr"
@@ -568,17 +596,20 @@
               <span class="lifetime-badge">${badgeLabel}</span>
             </div>
             <table class="plan-table">
-              <tr><td>${currentLang === "tr" ? "Lisans Anahtarı" : "License Key"}</td><td style="font-family:var(--font-mono);font-weight:700;">${d.displayKey}</td></tr>
-              <tr><td>${currentLang === "tr" ? "Plan Paketi" : "Plan Tier"}</td><td><strong>PromptVeil Studio — ${d.planName}</strong></td></tr>
-              <tr><td>${currentLang === "tr" ? "Plan Türü" : "Plan Type"}</td><td><strong>${d.planType}</strong></td></tr>
-              <tr><td>${currentLang === "tr" ? "Faturalandırma" : "Billing Term"}</td><td>${d.billing}</td></tr>
-              <tr><td>${currentLang === "tr" ? "Bitiş Tarihi" : "Expiration Date"}</td><td><strong>${d.expirationLabel}</strong></td></tr>
-              <tr><td>${currentLang === "tr" ? "Cihaz Limiti" : "Workstations Included"}</td><td><strong>${d.limitActivations} ${currentLang === "tr" ? "Cihaz" : "Workstations"}</strong></td></tr>
+              <tr><td>${currentLang === "tr" ? "Lisans Anahtarı" : "License Key"}</td><td style="font-family:var(--font-mono);font-weight:700;"><span data-plan-field="displayKey"></span></td></tr>
+              <tr><td>${currentLang === "tr" ? "Plan Paketi" : "Plan Tier"}</td><td><strong>PromptVeil Studio — <span data-plan-field="planName"></span></strong></td></tr>
+              <tr><td>${currentLang === "tr" ? "Plan Türü" : "Plan Type"}</td><td><strong><span data-plan-field="planType"></span></strong></td></tr>
+              <tr><td>${currentLang === "tr" ? "Faturalandırma" : "Billing Term"}</td><td><span data-plan-field="billing"></span></td></tr>
+              <tr><td>${currentLang === "tr" ? "Bitiş Tarihi" : "Expiration Date"}</td><td><strong><span data-plan-field="expirationLabel"></span></strong></td></tr>
+              <tr><td>${currentLang === "tr" ? "Cihaz Limiti" : "Workstations Included"}</td><td><strong><span data-plan-field="limitActivations"></span> ${currentLang === "tr" ? "Cihaz" : "Workstations"}</strong></td></tr>
             </table>
           `;
+          verifyResultBox.querySelectorAll("[data-plan-field]").forEach(el => {
+            el.textContent = String(d[el.dataset.planField] ?? "—");
+          });
           verifyResultBox.classList.add("show");
         } else {
-          verifyAlert.textContent = d.error || "Could not verify license key.";
+          verifyAlert.textContent = d.error || (currentLang === "tr" ? "Lisans anahtarı doğrulanamadı." : "Could not verify license key.");
           verifyAlert.className = "alert show alert-error";
         }
       } catch {

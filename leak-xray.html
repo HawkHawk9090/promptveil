@@ -1626,6 +1626,47 @@
     }
 
   </style>
+<style>
+
+.xr-top-bar>*, .xr-split>*, .xray-cinema-grid>*, .b2b-bridge-card>* {min-width:0}
+.xr-meta-chip,.xr-badge,.xr-f-loc,.xr-f-val,.xr-f-title,.xr-f-why,.xr-terminal,.hero-kicker {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.xr-terminal {white-space:pre-wrap}
+.xr-f-head {flex-wrap:wrap}
+.pill-group {flex-wrap:wrap;max-width:100%}
+.xray-section .btn {white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .header-bar {height:auto;min-height:62px;padding-block:10px;gap:10px}
+ .brand-release-tag {display:none}
+ .header-actions {min-width:0;gap:9px;flex-shrink:1}
+ .header-actions .btn {white-space:normal;text-align:center;line-height:1.25;min-height:38px}
+ .header-actions .lang-btn {padding-block:8px}
+}
+@media(max-width:700px){
+ .container {padding-inline:16px}
+ .header-actions [data-i18n=xrBackSite] {display:none}
+ .brand-lockup {gap:6px;font-size:15px}
+ .brand-mark {width:26px;height:26px}
+ .header-actions .btn {font-size:12px;padding:6px 8px}
+ .header-actions .lang-btn {padding-inline:7px}
+ .xray-section {padding-top:26px}
+ .xray-cinema-hero,.xr-results-card,.b2b-bridge-body {padding:18px 15px}
+ .xr-split>div>div:first-child {flex-wrap:wrap;gap:8px}
+ .xr-kpi-cell {padding:10px;overflow-wrap:anywhere}
+ .xr-top-bar {grid-template-columns:minmax(0,1fr)}
+ .xray-cinema-grid,.xr-split,.b2b-bridge-card {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:390px){
+ .header-bar {gap:5px;padding-inline:9px}
+ .brand-lockup {font-size:14px;gap:4px}
+ .header-actions {gap:5px}
+ .header-actions .lang-btn {padding-inline:6px}
+ .header-actions .btn {padding-inline:4px;font-size:11.5px}
+ .xr-kpi-cell {padding:9px 6px}
+ .hero-kicker {font-size:10px}
+ .xr-drop-glass {padding-inline:10px}
+}
+
+</style>
 </head>
 <body>
   <header class="global-header">
@@ -1633,7 +1674,7 @@
       <a href="index.html" class="brand-lockup">
         <span class="brand-mark" role="img" aria-label="PromptVeil Official Logo"></span>
         <span>PromptVeil</span>
-        <span class="brand-release-tag">LEAK X-RAY 5.2</span>
+        <span class="brand-release-tag">LEAK X-RAY</span>
       </a>
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language">
@@ -1754,7 +1795,7 @@
 
 
         <!-- UNCROPPED EDITORIAL FORENSIC SHOWCASE (ZERO CROP, NATIVE 16:9) -->
-        <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
+        <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;">
           <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);">
             <img src="assets/brand/PV-02-Leak-X-Ray-1920x1080.jpg" alt="Looks redacted. Still readable? Leak X-Ray PDF black box check" width="1600" height="900" loading="lazy" style="width:100%;height:auto;display:block;" />
           </figure>
@@ -1827,7 +1868,7 @@
           b2bEye: "SWORN TRANSLATION AGENCIES · LAW FIRMS · CPA PRACTICES",
           b2bHead: "Translate & Audit NDA Contracts 10x Faster—With Tables & Excel Formulas 100% Intact",
           b2bDesc: "Stop manually deleting client names and breaking document layouts. PromptVeil Studio purges every hidden layer above, replaces names, TCKN/SSN, IBANs, and figures with consistent reversible tokens ([NAME_1], [ORG_1]), and restores real entities locally in 1 click after Claude, ChatGPT, or DeepL finishes.",
-          b2bBtnPacks: "Get 5-Seat Office ($59/yr) or Solo ($19/yr) ↗"
+          b2bBtnPacks: "Choose a plan on Polar ↗"
         },
         tr: {
           pageTitle: "PromptVeil Studio v5.3 — ChatGPT Öncesi Belge Sızıntı Röntgeni",
@@ -1849,7 +1890,7 @@
           b2bEye: "YEMİNLİ TERCÜME BÜROLARI · HUKUK OFİSLERİ · MALİ MÜŞAVİRLER",
           b2bHead: "NDA Sözleşme ve Tabloları Format ve Excel Formülleri Bozulmadan 10 Kat Hızlı Çevirin",
           b2bDesc: "İsimleri elle silip tablo kaydırmaya son verin. PromptVeil Studio yukarıdaki tüm gizli katmanları kazır, isimleri/IBAN/TCKN verilerini tutarlı [NAME_1] kodlarıyla maskeler; Claude/ChatGPT çevirisi bitince tek tıkla gerçek isimleri kendi bilgisayarınızda yerine koyar.",
-          b2bBtnPacks: "5 Cihaz Ofis ($59/yıl) veya Solo ($19/yıl) Al ↗"
+          b2bBtnPacks: "Polar’da plan seç ↗"
         }
       };
       
@@ -1867,10 +1908,7 @@
         return String(s || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
       }
       function xrMaskVal(val) {
-        const s = String(val || "").trim();
-        if (!xrMaskValues || s.length <= 4) return s;
-        if (s.length <= 10) return s.slice(0, 2) + "***" + s.slice(-2);
-        return s.slice(0, 4) + " •••• " + s.slice(-4);
+        return xrMaskValues ? "••••••" : String(val ?? "").trim();
       }
       async function xrSha256(buffer) {
         if (window.crypto && window.crypto.subtle) {
@@ -2416,7 +2454,8 @@
         const pCnt = f.filter((x) => x.cat === "pii").length;
         const score = f.length === 0 ? 4 : Math.min(99, Math.max(22, hCnt * 28 + pCnt * 15 + mCnt * 10));
 
-        document.getElementById("xrFileName").textContent = xrCurrentAudit.fileName;
+        document.getElementById("xrFileName").textContent = xrMaskVal(xrCurrentAudit.fileName);
+        document.getElementById("btnXrMask").setAttribute("aria-pressed",String(xrMaskValues));
         document.getElementById("xrFileSize").textContent = xrCurrentAudit.fileSize;
         document.getElementById("xrFileHash").textContent = xrCurrentAudit.fileHash;
         document.getElementById("xrScoreVal").textContent = String(score);
@@ -2447,6 +2486,8 @@
             : "Zero Deleted Revision Streams Found (Review Contextual Terms)";
         }
 
+        document.getElementById("btnXrCopy").textContent = isTr ? "Raporu Kopyala" : "Copy Audit";
+        document.getElementById("btnXrExport").textContent = isTr ? "TXT İndir" : "Export .TXT";
         document.getElementById("btnXrMask").textContent = xrMaskValues
           ? (isTr ? "Ham Değerleri Göster" : "Reveal Raw Values")
           : (isTr ? "Ekranda Maskele" : "Mask on Screen");
@@ -2464,7 +2505,7 @@
               '<div class="' + cls + '">' +
                 '<div class="xr-f-head">' +
                   '<strong class="xr-f-title">' + xrEsc(title) + "</strong>" +
-                  '<span class="xr-f-loc">' + xrEsc(it.loc) + "</span>" +
+                  '<span class="xr-f-loc">' + xrEsc(xrMaskVal(it.loc)) + "</span>" +
                 "</div>" +
                 '<div class="xr-f-val">' + xrEsc(xrMaskVal(it.val)) + "</div>" +
                 '<div class="xr-f-why">' + xrEsc(why) + "</div>" +
@@ -2473,13 +2514,16 @@
           }).join("");
         }
 
-        let rawHtml = xrEsc(xrCurrentAudit.rawText);
+        const rawPreview = document.getElementById("xrRawTerminal");
         if (xrMaskValues) {
-          rawHtml = rawHtml.replace(/\b([A-Za-z0-9._%+-]{2})[A-Za-z0-9._%+-]+(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, "$1***$2")
-                           .replace(/\b\d{6,19}\b/g, "••••••••");
+          rawPreview.textContent = isTr
+            ? "Ekran maskelemesi açık. Ham metin, dosya adı, konumlar ve bulgu değerleri gizlendi."
+            : "Screen masking is on. Raw text, file name, locations and finding values are hidden.";
+          return;
         }
+        let rawHtml = xrEsc(xrCurrentAudit.rawText);
         rawHtml = rawHtml.replace(/^!! (.*)$/gm, '<span class="xr-term-hi">!! $1</span>');
-        document.getElementById("xrRawTerminal").innerHTML = rawHtml;
+        rawPreview.innerHTML = rawHtml;
       }
 
       function xrBuildReportText() {
@@ -2488,12 +2532,12 @@
           "PROMPTVEIL STUDIO v5.3 — PRE-AI FORENSIC DOCUMENT LEAK X-RAY",
           "100% On-Device RAM Inspection (0 Bytes Network Egress)",
           "============================================================",
-          "Document: " + xrCurrentAudit.fileName + " (" + xrCurrentAudit.fileSize + ") · " + xrCurrentAudit.fileHash,
+          "Document: " + xrMaskVal(xrCurrentAudit.fileName) + " (" + xrCurrentAudit.fileSize + ") · " + xrCurrentAudit.fileHash,
           "Detected Exposure Items: " + xrCurrentAudit.findings.length,
           ""
         ];
         xrCurrentAudit.findings.forEach((it, idx) => {
-          out.push((idx + 1) + ". [" + (curLang === "tr" ? it.layerTr : it.layerEn) + "] @ " + it.loc);
+          out.push((idx + 1) + ". [" + (curLang === "tr" ? it.layerTr : it.layerEn) + "] @ " + xrMaskVal(it.loc));
           out.push("   " + xrMaskVal(it.val));
         });
         out.push("");

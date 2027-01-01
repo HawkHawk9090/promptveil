@@ -22,7 +22,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "PromptVeil Studio",
-    "softwareVersion": "5.3.3",
+    "softwareVersion": "5.3.4",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Chrome, Edge, Brave, Firefox, Windows, macOS, Linux",
     "url": "https://promptveil.org/",
@@ -37,18 +37,18 @@
   </script>
   <style>
     :root {
-      --paper: #fbfaf7;
-      --paper-2: #f3f1ec;
-      --paper-3: #e8e5dd;
-      --surface: #ffffff;
-      --ink: #14181f;
-      --ink-2: #353d4a;
-      --muted: #5f6876;
-      --line: #dfdcd3;
-      --line-strong: #c9c4b8;
-      --accent: #164e63;
-      --accent-hover: #0f3a4a;
-      --accent-soft: #e6f1f5;
+      --paper: #f6f1e7;
+      --paper-2: rgba(246, 242, 234, 0.92);
+      --paper-3: #e8e1d5;
+      --surface: rgba(255, 255, 255, 0.95);
+      --ink: #111626;
+      --ink-2: #283044;
+      --muted: #4f5870;
+      --line: rgba(18, 24, 52, 0.13);
+      --line-strong: rgba(18, 24, 52, 0.24);
+      --accent: #0000b6;
+      --accent-hover: #00008c;
+      --accent-soft: rgba(0, 0, 182, 0.09);
       --emerald: #136f56;
       --emerald-soft: #e5f5ef;
       --amber: #9a5b13;
@@ -123,13 +123,21 @@
     /* Hero Section */
     .hero { padding: 24px 0 42px; text-align: center; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 13px; border-radius: 999px;
-      background: var(--emerald-soft); color: var(--emerald);
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 15px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 0, 182, 0.26);
+      color: #000099;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
       font-size: 12.5px; font-weight: 650; letter-spacing: 0.01em;
       margin-bottom: 20px;
     }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #0000b6;
+      box-shadow: 0 0 0 3px rgba(0, 0, 182, 0.16);
+    }
     .hero h1 {
       font-family: var(--font-serif);
       font-weight: 600;
@@ -311,7 +319,7 @@
     .price-tier { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
     .price-num { font-family: var(--font-serif); font-size: 34px; font-weight: 700; margin-bottom: 4px; }
     .price-num span { font-family: var(--font-sans); font-size: 13.5px; font-weight: 500; color: var(--muted); }
-    .price-seat { font-size: 12.5px; color: var(--emerald); font-weight: 650; margin-bottom: 14px; min-height: 18px; }
+    .price-seat { font-size: 12.5px; color: var(--accent); font-weight: 650; margin-bottom: 14px; min-height: 18px; }
     .price-list { list-style: none; margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: var(--ink-2); }
     .price-list li::before { content: "✓ "; color: var(--emerald); font-weight: 700; }
 
@@ -359,9 +367,9 @@
       margin: 0 auto 30px;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid rgba(0, 20, 204, 0.22);
+      border: 1px solid rgba(0, 0, 182, 0.22);
       box-shadow: var(--shadow-soft);
-      background: #0014cc;
+      background: #0000b6;
     }
     .card-visual {
       padding: 0;
@@ -415,10 +423,10 @@
       color: var(--ink);
     }
     .tour-tab.active {
-      background: #0014cc;
+      background: #0000b6;
       color: #ffffff;
-      border-color: #0014cc;
-      box-shadow: 0 6px 18px rgba(0, 20, 204, 0.22);
+      border-color: #0000b6;
+      box-shadow: 0 6px 18px rgba(0, 0, 182, 0.22);
     }
     .tour-stage {
       background: var(--surface);
@@ -461,8 +469,8 @@
     }
     .tour-thumb-btn.active {
       opacity: 1;
-      border-color: #0014cc;
-      box-shadow: 0 4px 14px rgba(0, 20, 204, 0.2);
+      border-color: #0000b6;
+      box-shadow: 0 4px 14px rgba(0, 0, 182, 0.2);
     }
 
     /* Editorial 2-Up Campaign Banner (Privacy & Offline Windows) */
@@ -518,9 +526,85 @@
       .xray-head-grid, .campaign-duo { grid-template-columns: 1fr; }
       .tour-thumb-strip { grid-template-columns: repeat(4, 1fr); }
     }
+
+    /* === Fixed Classical Marble Gallery Backdrop (Zero JS / Zero Pointer Blocking) === */
+    html { background-color: #f4eee4; }
+    body { background: transparent; position: relative; }
+    .marble-bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #f4eee4;
+      background-image: url("assets/brand/01-mermer.webp");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+    .marble-bg-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 64% 88% at 50% 45%, rgba(253, 250, 244, 0.28) 0%, rgba(253, 250, 244, 0.06) 70%, rgba(253, 250, 244, 0) 100%);
+    }
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+    .topbar {
+      background: rgba(252, 249, 244, 0.90);
+    }
+    footer {
+      background: rgba(248, 244, 236, 0.90);
+      backdrop-filter: blur(10px);
+    }
+    .btn-primary {
+      box-shadow: 0 6px 18px rgba(0, 0, 182, 0.22);
+    }
+    .hero-meta {
+      display: inline-flex;
+      background: rgba(255, 253, 248, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 24, 52, 0.14);
+      color: var(--ink-2);
+      font-weight: 550;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    [data-i18n="partnerNote"] {
+      background: rgba(255, 253, 248, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(18, 24, 52, 0.13);
+      color: var(--ink-2) !important;
+      max-width: 780px;
+      margin: 22px auto 0 !important;
+    }
+    .tour-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .tour-thumb-btn.active {
+      border-color: var(--accent);
+    }
+    @media (max-width: 940px) {
+      .marble-bg-stage::after {
+        background: rgba(253, 250, 245, 0.65);
+      }
+    }
+    @media (max-width: 600px) {
+      .topbar-inner { gap: 8px; }
+      .ver-tag { display: none; }
+      .brand { gap: 7px; font-size: 15.5px; }
+      .topbar .btn-sm { white-space: nowrap; padding: 6px 10px; font-size: 11.8px; }
+      .hero-meta { border-radius: 14px; padding: 8px 14px; }
+    }
   </style>
 </head>
 <body id="top">
+  <div class="marble-bg-stage" aria-hidden="true"></div>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#top" class="brand">
@@ -986,7 +1070,7 @@
     <div class="wrap">
       <div class="foot-row">
         <div>
-          <strong style="color:var(--ink);">PromptVeil Studio v5.3.3</strong> · <span data-i18n="footSub">100% Local Document Redaction &amp; AI Chat Guard. Human review recommended prior to external sharing.</span>
+          <strong style="color:var(--ink);">PromptVeil Studio v5.3.4</strong> · <span data-i18n="footSub">100% Local Document Redaction &amp; AI Chat Guard. Human review recommended prior to external sharing.</span>
         </div>
         <div class="foot-links">
           <a href="leak-xray.html">Leak X-Ray</a>

@@ -60,7 +60,7 @@
     return el;
   }
 
-  add("h1", "PromptVeil Studio v5.3.2");
+  add("h1", "PromptVeil Studio v5.4.0");
   add(
     "p",
     t(
@@ -5096,7 +5096,7 @@ window.PromptVeilI18N = {
   function shiftDatePreservingFormat(raw, deltaDays, hipaaStrict) {
     const s = String(raw || "").trim();
     // 1. ISO YYYY-MM-DD / YYYY/MM/DD / YYYY.MM.DD (with optional timestamp)
-    let m = /^((?:19|20)\d{2})([-/.])(0?[1-9]|1[0-2])\2(0?[1-9]|[12]\d|3[01])(.*)$/.exec(s);
+    let m = /^((?:19|20)\d{2})([-/.])(1[0-2]|0?[1-9])\2(3[01]|[12]\d|0?[1-9])(?!\d)(.*)$/.exec(s);
     if (m) {
       const sh = shiftUtcDate(Number(m[1]), Number(m[3]) - 1, Number(m[4]), deltaDays, hipaaStrict);
       return `${sh.y}${m[2]}${String(sh.m + 1).padStart(2, "0")}${m[2]}${String(sh.d).padStart(2, "0")}${m[5] || ""}`;
@@ -6158,6 +6158,559 @@ window.PromptVeilI18N = {
   const AR_ENTITIES_RE = new RegExp(`(?<![\\u0600-\\u06FF])(?:[وفبلك])?(?:ال)?(?:${AR_ENTITIES_LIST.map(escapeRegex).join("|")})(?![\\u0600-\\u06FF])`, "gu");
   const AR_NAMES_RE = new RegExp(`(?<![\\u0600-\\u06FF])(?:[وفبلك])?(?:${AR_NAMES_LIST.map(escapeRegex).join("|")})(?![\\u0600-\\u06FF])`, "gu");
 
+
+  // ==========================================================================
+  // PromptVeil v5.4 — Identity Graph, Derived Handles, Turkish Suffixes,
+  // Shared-Name Disambiguation & Inverse Shifted-Math / Role-Reversal Auditor
+  // ==========================================================================
+  const PV_DOTTED_LEGAL_SHIELD_RE = /(?<![\p{L}\p{N}])(?:T\.C\.|U\.S\.(?:A\.)?|U\.K\.|E\.U\.|U\.N\.|İ\.İ\.K\.|T\.C\.K\.|H\.M\.K\.|T\.T\.K\.|T\.B\.K\.|C\.M\.K\.|K\.V\.K\.K\.|K\.D\.V\.|Ö\.T\.V\.|S\.G\.K\.|V\.U\.K\.)/gu;
+  const PV_CODE_DECORATOR_SHIELD_RE = /(?<![\p{L}\p{N}._%+-])@(?:media|keyframes|import|font-face|supports|charset|page|layer|property|container|scope|starting-style|tailwind|apply|screen|custom-media|Override|Deprecated|SuppressWarnings|FunctionalInterface|SafeVarargs|Autowired|Inject|Injectable|Component|Service|Repository|Controller|RestController|Bean|Configuration|SpringBootApplication|Transactional|Entity|Table|Column|Id|GeneratedValue|Getter|Setter|Data|Builder|Slf4j|param|params|return|returns|throws|exception|type|typedef|template|callback|prop|example|see|since|version|author|license|private|public|protected|readonly|internal|virtual|abstract|async|staticmethod|classmethod|dataclass|pytest|fixture|app|route)\b/gu;
+  const PV_TECH_PROPER_SHIELD_RE = /(?<![\p{L}\p{N}])(?:JavaScript|TypeScript|Java|JSDoc|Python|PyTorch|TensorFlow|PostgreSQL|MySQL|SQLite|MongoDB|Cloudflare|GitHub|GitLab|Bitbucket|Docker|Kubernetes|Linux|Ubuntu|Windows|macOS|Android|Chromium|Firefox|[Çç]ağrı[ \t]+[Mm]erkez(?:i|leri|ine|inde|inden|inin)?|(?:Username|User[ \t]+Name|Login|Password|Email|Date|Amount|Input|Text|Form|Required|Cap|Table|Chart|See)[ \t]+(?:Field|Fields|Column|Columns|Figure|Figures|Screen|Page)|Figure[ \t]+\d+)(?![\p{L}\p{N}])/gu;
+  const PV_B2B_ACRONYM_SHIELD_RE = /(?<![\p{L}\p{N}])(?:NDA|SLA|MSA|DPA|SOW|LOI|MOU|POA|RFP|RFQ|GDPR|KVKK|HIPAA|CCPA|FERPA|GLBA|SOX|PCI|SOC|ISO|NIST|OWASP|API|SDK|SQL|XML|JSON|YAML|HTML|CSS|PDF|DOCX|XLSX|PPTX|CSV|TSV|EML|JWT|JWK|SSO|SAML|OIDC|MFA|2FA|OTP|VPN|VPC|DNS|TLS|SSL|MTLS|HTTP|HTTPS|SMTP|IMAP|POP3|SSH|SFTP|FTP|TCP|UDP|CPU|GPU|NPU|RAM|ROM|DOM|URL|URI|URN|GUI|CLI|CRM|ERP|CMS|LMS|EMR|EHR|PHI|PII|B2B|B2C|SAAS|PAAS|IAAS|ROI|KPI|OKR|ARR|MRR|ACV|LTV|CAC|EBITDA|COGS|GAAP|IFRS|USD|EUR|GBP|TRY|CHF|JPY|CAD|AUD|KDV|OTV|ÖTV|SGK|TCK|HMK|TTK|TBK|CMK|IIK|İİK|VUK|BDDK|SPK|RTUK|RTÜK|BTK|YOK|YÖK|TBB|UYAP|MERNIS|MERNİS|ETBIS|ETBİS|VERBİS|VERBIS|LLC|LLP|PLLC|CORP|GMBH|SARL|BV|NV|PLC|CEO|CTO|CFO|COO|CIO|CISO|CMO|CRO|CPO|DPO|CPA|ESQ|USA|UAE|PRC|ROK|NATO|OECD|UNICEF|UNESCO|WHO|FDA|SEC|FTC|FCC|DOJ|IRS|USCIS|HHS|OCR|OSHA|FINRA|FDIC|CFPB)(?![\p{L}\p{N}])/gu;
+
+  const PVIdentity = (() => {
+    const key = s => String(s || "").normalize("NFKD").toLowerCase().replace(/ı/g, "i")
+      .replace(/ß/g, "ss").replace(/[\p{M}\p{Cf}]/gu, "").replace(/[^\p{L}\p{N}]/gu, "");
+    const word = /[\p{L}\p{N}][\p{L}\p{M}\p{N}\p{Cf}]*(?:[’'\-][\p{L}\p{M}\p{N}]+)*/gu;
+    const stem = s => s.replace(/[’'](?:n?[ıiuü]n|y?[ae]|[dt][ae]n?|[ıiuü]|y?l[ae]|n?[ıiuü]z|s)$/iu, "");
+    const parts = s => (String(s || "").match(word) || []).map(stem);
+    const leads = /^(?:(?:Müvekkilimiz|Müvekkil|Dosyayı|Çeviriyi|İmza|Avukatımız|Avukat|Av\.?|Sayın|Sn\.?|Başvuran|Hasta|Sorumlu|İlgili|Client|Attorney|Counsel|Patient|Applicant|Signed[ \t]+by|Signature|Mr\.?|Ms\.?|Mrs\.?|Mx\.?|Dr\.?|Prof\.?|Uzm\.?)[ \t]+)/iu;
+    const cleanLead = s => {
+      let cur = String(s || "").trim();
+      for (let i = 0; i < 3; i++) {
+        const nxt = cur.replace(leads, "").trim();
+        if (nxt === cur) break;
+        cur = nxt;
+      }
+      return cur;
+    };
+    const skip = new Set("the and our you for from this that her his their with was are will has one dear contract client patient signature company account username kullanici imza dosya ile bir ben veya icin ve hanim bey sir sayin adresi".split(" "));
+    // Dotted legal, state, corporate, degree & time abbreviations that must NEVER be treated as human initials
+    const dottedAbbrevSkip = new Set([
+      "tc", "as", "ltd", "sti", "ab", "abd", "us", "usa", "uk", "eu", "un", "ny", "ca", "dc", "tx", "fl", "il", "ma", "wa", "va", "pa", "nj", "ga", "nc", "oh", "mi",
+      "llc", "llp", "pllc", "pc", "inc", "co", "corp", "ag", "sa", "nv", "bv", "kg", "gmbh",
+      "md", "phd", "jd", "ba", "bs", "ma", "ms", "mba", "llb", "llm", "rn", "dds", "dmd", "do", "od",
+      "iik", "tck", "hmk", "ttk", "tbk", "cmk", "kvkk", "kdv", "otv", "sgk", "vuk", "mk", "bk", "aym", "yarg", "dn",
+      "am", "pm", "po", "bc", "ad", "vb", "vs", "vd", "eg", "ie", "cf", "et", "al", "no", "nr", "st", "dr", "av", "sn", "uzm", "prof"
+    ]);
+    // Code / CSS / JSDoc @-decorators that must NEVER be treated as @user handles
+    const codeAtSkip = new Set([
+      "media", "keyframes", "import", "fontface", "supports", "charset", "page", "layer", "property", "container", "scope", "startingstyle", "tailwind", "apply", "screen", "custommedia",
+      "override", "deprecated", "suppresswarnings", "functionalinterface", "safevarargs", "autowired", "inject", "injectable", "component", "service", "repository", "controller", "restcontroller", "bean", "configuration", "springbootapplication", "transactional", "entity", "table", "column", "id", "generatedvalue", "getter", "setter", "data", "builder", "slf4j",
+      "param", "params", "return", "returns", "throws", "exception", "type", "typedef", "template", "callback", "prop", "property", "example", "see", "since", "version", "author", "license", "private", "public", "protected", "readonly", "internal", "virtual", "abstract", "async",
+      "staticmethod", "classmethod", "dataclass", "pytest", "fixture", "app", "route", "get", "post", "put", "delete", "patch"
+    ]);
+    // Common Turkish dual-use nouns/adjectives skipped for un-apostrophized suffix guessing to guarantee zero false positives
+    const trCommonNounStems = new Set([
+      "deniz", "kaya", "toprak", "bulut", "gunes", "isik", "su", "irmak", "doga", "baris", "umut", "cagri", "ozgur", "gul", "bahar", "yaz", "kis", "afak", "safak", "ufuk", "ilke", "ulkü", "ulku", "bilge", "destan", "eylem", "devrim", "zafer", "savas", "engin", "derin", "serin", "akin", "ates", "alev", "ipek", "atlas", "demir", "celik", "altin", "gumus", "elmas", "inci", "mercan", "zumrut", "yakut", "cinar", "ardic", "defne", "yasemin", "lale", "nergis", "menekse", "filiz", "yaprak", "dal", "agac", "orman", "dag", "tepe", "ova", "vadi", "nehir", "gol", "ada", "koy", "kent", "sehir", "yurt", "vatan", "ulus", "halk", "can", "ruh", "kalp", "gonul", "akil", "fikir", "dusunce", "duygu", "sevgi", "ask", "mutlu", "sen", "neseli", "uzgun", "korkmaz", "yilmaz", "solmaz", "durmaz", "orulmez", "donmez", "sonmez", "bitmez", "gecmez", "aslan", "arslan", "kaplan", "kartal", "sahin", "dogan", "bozkurt", "kurt", "koc", "boga", "at", "kus"
+    ]);
+    const can = k => k.length >= 2 && k.length <= 60 && !skip.has(k) && /\p{L}/u.test(k);
+
+    function plan(input, accepted, cfg, excluded, custom, protectedMask) {
+      const safeCfg = (cfg && typeof cfg === "object") ? cfg : {};
+      const names = new Map(), single = new Map(), manualSingle = new Set(), handles = new Map(), initials = new Set(), trStems = new Map();
+      const insert = (map, k, n) => {
+        if (!k) return;
+        if (!map.has(k)) map.set(k, new Set());
+        map.get(k).add(n);
+      };
+
+      function learn(original, manual = false) {
+        const cleaned = cleanLead(original);
+        const ps = parts(cleaned);
+        if (!ps.length || ps.length > 5) return;
+        const f = key(ps[0]), l = key(ps[ps.length - 1]);
+        if (ps.length === 1) {
+          if (manual && f.length > 1) {
+            insert(single, f, original);
+            manualSingle.add(f);
+          }
+          return;
+        }
+        if (!can(f) || !can(l)) return;
+        const id = f + " " + l;
+        const canonOwner = names.get(id) || original;
+        if (!names.has(id)) names.set(id, canonOwner);
+        insert(single, f, canonOwner);
+        insert(single, l, canonOwner);
+        for (const k of [f + l, l + f, f[0] + l, f + l[0], l + f[0], l[0] + f]) insert(handles, k, canonOwner);
+        initials.add(f[0] + l[0]);
+        // Register stems (>= 3 letters, non-common-noun) for un-apostrophized Turkish suffix catching
+        for (const rawPart of [ps[0], ps[ps.length - 1]]) {
+          const pk = key(rawPart);
+          if (rawPart.length >= 3 && pk.length >= 3 && !trCommonNounStems.has(pk) && /^\p{Lu}/u.test(rawPart)) {
+            if (!trStems.has(rawPart)) trStems.set(rawPart, new Set());
+            trStems.get(rawPart).add(canonOwner);
+          }
+        }
+      }
+
+      // 1. Resolve "John Smith, Susan Smith" before any "Last, First" interpretation
+      const grouped = [];
+      for (const m of input.matchAll(/(?<![\p{L}\p{N}])([\p{Lu}][\p{L}’'\-]+[ \t]+([\p{Lu}][\p{L}’'\-]+)),[ \t]+([\p{Lu}][\p{L}’'\-]+[ \t]+([\p{Lu}][\p{L}’'\-]+))(?!\p{L})/gu)) {
+        if (key(m[2]) === key(m[4])) grouped.push(m);
+      }
+      if (grouped.length) {
+        accepted.sort((a, b) => a.start - b.start);
+        const add = [];
+        let ix = 0;
+        for (const m of grouped) {
+          const end = m.index + m[0].length;
+          while (ix < accepted.length && accepted[ix].end <= m.index) ix++;
+          let j = ix, ok = true;
+          while (j < accepted.length && accepted[j].start < end) {
+            const a = accepted[j++];
+            if (a.type !== "name" || a.start < m.index || a.end > end || excluded.has(a.original)) ok = false;
+          }
+          if (!ok || excluded.has(m[1]) || excluded.has(m[3]) || protectedMask.subarray(m.index, end).includes(1)) continue;
+          for (let k = ix; k < j; k++) accepted[k].pvRemoved = true;
+          for (const [start, original] of [[m.index, m[1]], [end - m[3].length, m[3]]]) {
+            add.push({ start, original, end: start + original.length, type: "name", prefix: "NAME", priority: 75 });
+          }
+        }
+        const keep = accepted.filter(a => !a.pvRemoved);
+        accepted.length = 0;
+        for (const a of keep.concat(add)) accepted.push(a);
+      }
+
+      for (const a of accepted) {
+        if (a.type === "name" && !excluded.has(a.original.trim())) learn(a.original);
+      }
+      for (const t of custom || []) {
+        if (t && !t.isPattern && /^(?:name|person|isim|kişi|kisi|client|müvekkil)$/i.test(t.label || "")) learn(t.term, true);
+      }
+      for (const v of safeCfg.people || []) {
+        if (v && v.trim()) learn(v.trim(), true);
+      }
+
+      const overlays = [], seen = new Set();
+      function propose(start, end, reason, links) {
+        if (start < 0 || end <= start || seen.has(start + ":" + end)) return;
+        const original = input.slice(start, end);
+        if (excluded.has(original.trim()) || /[\[\]@]/u.test(original)) return;
+        for (let p = start; p < end; p++) if (protectedMask[p]) return;
+        seen.add(start + ":" + end);
+        overlays.push({ start, end, original, reason, links: links ? [...links] : [] });
+      }
+
+      // Session-seeded people occurrences
+      for (const original of safeCfg.people || []) {
+        const v = String(original || "").trim();
+        if (v.length < 2 || v.length > 100) continue;
+        const quoted = v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp("(?<![\\p{L}\\p{N}])" + quoted + "(?![\\p{L}\\p{N}])", "giu");
+        for (const m of input.matchAll(re)) propose(m.index, m.index + m[0].length, "field");
+      }
+
+      // Labeled user IDs / logins / handles (even without a seeded name)
+      // Never cross TSV/Excel tab column boundaries unless an explicit ':' or '=' assignment is present!
+      const username = /(?:^|[^\p{L}\p{N}_])(?:kullan[ıi]c[ıi] +ad[ıi]|user *name|user *id|login|handle|kullan[ıi]c[ıi](?=\s*[:=])|(?:user|gebruikers?naam|gebruiker|usuario|utilisateur|benutzername|identifiant|nome utente)(?=\s*[:=])|kullan[ıi]c[ıi] +kodu)(?:[ \t]*[:=：][ \t]*| +is +| +)["“'«]?@?([\p{L}\p{N}_][\p{L}\p{M}\p{Cf}\p{N}_.+\-]{0,126}[\p{L}\p{M}\p{N}_])(?![\p{L}\p{N}_@])/giu;
+      const grammar = new Set("ve veya ile icin bir bu su da de yazin gerekiyor zorunlu gerekli ister eksik hatali yanlis alani bilgisi bilgileri girisi ekrani hatasi sutunu satiri tablosu listesi tutari bakiyesi durumu tarihi is was are be been can has have had here not the a an and or for to of in on by with from must will should could would failed required attempts form screen page button details information credentials password error amount total subtotal balance status email mail phone date time role type name field column row cell value header table list code id number notes address company client account action result".split(" "));
+      for (const m of input.matchAll(username)) {
+        const hk = key(m[1]);
+        if (!/[:=：@"“'«]/.test(m[0]) && !/[._\-0-9]/.test(m[1]) && !handles.has(hk) && grammar.has(hk)) continue;
+        const end = m.index + m[0].length;
+        propose(end - m[1].length, end, "handle", handles.get(hk));
+      }
+
+      // @handle mentions (excluding email domains and CSS/JS/Java/Python @decorators)
+      for (const m of input.matchAll(/(?:^|[^\p{L}\p{N}_.+\-])@([\p{L}\p{N}_][\p{L}\p{M}\p{N}_.\-]{0,62}[\p{L}\p{N}_])/gu)) {
+        const hRaw = m[1];
+        const hk = key(hRaw);
+        if (codeAtSkip.has(hk) && !handles.has(hk)) continue;
+        const end = m.index + m[0].length;
+        propose(end - hRaw.length, end, "handle", handles.get(hk));
+      }
+
+      // Dotted person initials (e.g., "A.K. imzası", "E.Y.") — strictly skipping legal/country/corporate abbreviations (T.C., U.S., A.Ş., L.L.C., etc.)
+      for (const m of input.matchAll(/(?<![\p{L}\p{N}.])(?:\p{Lu}\.)(?:\p{Lu}\.){1,3}(?![\p{L}\p{N}])/gu)) {
+        const ik = key(m[0]);
+        if (dottedAbbrevSkip.has(ik) && !initials.has(ik)) continue;
+        if (dottedAbbrevSkip.has(ik)) continue;
+        propose(m.index, m.index + m[0].length, "initials");
+      }
+
+      // Contextual person intros & labeled lower/mixed-case name fields
+      for (const m of input.matchAll(/(?:^|[^\p{L}\p{N}])(?:contact|cc|call|notify|consult|interview|attorney|hasta|avukat|müvekkil(?:imiz)?|iletişim|başvuran)[ \t]*[:=]?[ \t]+([\p{L}][\p{L}\p{M}’'\-]{1,45}[ \t]+[\p{L}][\p{L}\p{M}’'\-]{1,45})(?![\p{L}\p{N}@.][\p{L}\p{N}])/giu)) {
+        const v = m[1], pair = parts(v);
+        if (pair.length !== 2 || !pair.every(w => can(key(w)))) continue;
+        if (!/[:=]/.test(m[0]) && /^(?:henüz|yarın|bugün|bu|daha|lütfen|tekrar|yeniden|bilgi|belge|kayıt|yarına|tomorrow|later|yesterday|today|again|our|your|customer|support|technical|human|any|us|their|this|that|back|next|last|now|please|all)\s/iu.test(v)) continue;
+        const start = m.index + m[0].length - v.length;
+        propose(start, start + v.length, "field");
+        learn(v);
+      }
+
+      const field = /(?:^|[\n\r,;|\t ])(?:full name|first name|last name|name|client|patient|ad[ıi]?[ \t]+soyad[ıi]?|isim|soyad[ıi]?|müvekkil(?:imiz)?|başvuran)[ \t]*[:=：][ \t]*([\p{L}][\p{L}\p{M}’'\-]{1,48}(?:[ \t]+[\p{L}][\p{L}\p{M}’'\-]{1,48}){0,2})/giu;
+      for (const m of input.matchAll(field)) {
+        const terms = m[1].split(/[ \t]+/);
+        const v = terms.length === 3 && !/^\p{Lu}/u.test(terms[2]) ? m[1].replace(/[ \t]+[^ \t]+$/, "") : m[1];
+        const start = m.index + m[0].length - m[1].length;
+        propose(start, start + v.length, "field");
+        learn(v, true);
+      }
+
+      // Derived handles (e.yalcin, e_yalcin88, Cagla_Erdem_Taslak.docx) & capitalized single-name references
+      const atom = /[\p{L}\p{N}][\p{L}\p{M}\p{N}\p{Cf}]*(?:[._-][\p{L}\p{N}][\p{L}\p{M}\p{N}\p{Cf}]*)*/gu;
+      for (const m of input.matchAll(atom)) {
+        const raw = m[0], start = m.index, end = start + raw.length;
+        // Skip if part of an email address (immediately preceded or followed by @)
+        if (input[start - 1] === "@" || input[end] === "@") continue;
+        const k = key(raw), flat = k.replace(/\d{1,6}$/, "");
+        const h = handles.get(k) || handles.get(flat);
+        if (h || (initials.has(k) && /^[\p{Lu}]\.[\p{Lu}]$/u.test(raw) && !dottedAbbrevSkip.has(k))) {
+          propose(start, end, "handle", h);
+        } else if (single.has(k) && (/^\p{Lu}/u.test(raw) || manualSingle.has(k))) {
+          propose(start, end, "short", single.get(k));
+        } else if (/[._-]/.test(raw)) {
+          const chunks = [...raw.matchAll(/[\p{L}\p{M}\p{N}\p{Cf}]+/gu)];
+          for (let j = 0; j < chunks.length; j++) {
+            const a = chunks[j], b = chunks[j + 1], ak = key(a[0]);
+            const pair = b && handles.get(ak + key(b[0]).replace(/\d{1,6}$/, ""));
+            if (pair) {
+              propose(start + a.index, start + b.index + b[0].length, "handle", pair);
+              j++;
+            } else if (single.has(ak) && (/^\p{Lu}/u.test(a[0]) || manualSingle.has(ak))) {
+              propose(start + a.index, start + a.index + a[0].length, "short", single.get(ak));
+            }
+          }
+        }
+      }
+
+      // Un-apostrophized Turkish inflected person names (e.g. "Eceye", "Yalçına", "Aksoydan", "Ecenin")
+      if (trStems.size > 0) {
+        const sortedStems = [...trStems.keys()].sort((a, b) => b.length - a.length);
+        const trSuffixRe = new RegExp(
+          "(?<![\\p{L}\\p{N}])(" + sortedStems.map(escapeRegex).join("|") + ")(y?[ae]|y?[ıiuü]|n?[ıiuü]n|[dt][ae]n|y?l[ae])(?![\\p{L}\\p{N}])",
+          "gu"
+        );
+        for (const m of input.matchAll(trSuffixRe)) {
+          const stemHit = m[1];
+          const ownersSet = trStems.get(stemHit);
+          if (ownersSet && ownersSet.size > 0) {
+            propose(m.index, m.index + m[0].length, "tr_inflected", ownersSet);
+          }
+        }
+      }
+
+      // Full name with ASCII/diacritic variant spelling ("Ece Yalcin") or initial + surname ("E. Yalçın")
+      let prev = null;
+      for (const m of input.matchAll(word)) {
+        const v = stem(m[0]), k = key(v), start = m.index, end = start + v.length;
+        if (prev && start - prev.end <= 4 && /^\.?[ \t]+$/.test(input.slice(prev.end, start))) {
+          const owner = names.get(prev.k + " " + k);
+          const pool = prev.k.length === 1 && /^\p{Lu}/u.test(prev.raw) && /^\p{Lu}/u.test(v) && handles.get(prev.k + k);
+          if (owner || pool) propose(prev.start, end, owner ? "variant" : "initial", owner ? [owner] : pool);
+        }
+        prev = { k, start, end, raw: v };
+      }
+
+      // Merge overlays without displacing emails, vault terms, or explicitly excluded spans
+      accepted.sort((a, b) => a.start - b.start);
+      const base = accepted.slice(), more = [], extra = new Uint8Array(input.length);
+      let pos = 0, added = 0;
+      overlays.sort((a, b) => a.start - b.start || b.end - a.end);
+      for (const o of overlays) {
+        while (pos < base.length && base[pos].end <= o.start) pos++;
+        let j = pos, left = o.start, canMerge = true;
+        while (j < base.length && base[j].start < o.end) {
+          const b = base[j++];
+          if (b.start < o.start || b.end > o.end || excluded.has(b.original.trim()) || !["name", "company", "location", "number"].includes(b.type)) canMerge = false;
+        }
+        if (j === pos + 1 && base[pos].start === o.start && base[pos].end === o.end && !excluded.has(base[pos].original.trim())) {
+          const b = base[pos];
+          if (b.type === "name") {
+            b.pv = o;
+          } else if (b.type === "location" && !/\s/.test(b.original.trim()) && o.links && o.links.length >= 1 &&
+                     !/^[ \t]*(?:ilçesi|ilçesinde|ili|ilinde|mahallesi|belediyesi|şubesi|adliyesi|valiliği|kaymakamlığı|province|district|city|county|state)\b/iu.test(input.slice(b.end, b.end + 24))) {
+            b.type = "name";
+            b.prefix = "NAME";
+            b.pv = o;
+          }
+          continue;
+        }
+        function fill(s, e, meta) {
+          if (s >= e || !/[\p{L}\p{N}]/u.test(input.slice(s, e))) return;
+          let i = s;
+          while (i < e) {
+            if (extra[i]) { i++; continue; }
+            const begin = i;
+            while (i < e && !extra[i]) i++;
+            const original = input.slice(begin, i);
+            if (excluded.has(original.trim()) || !/[\p{L}\p{N}]/u.test(original)) continue;
+            extra.fill(1, begin, i);
+            const pv = begin === o.start && i === o.end ? meta : { reason: "fragment", links: [] };
+            more.push({ start: begin, end: i, original, type: "name", prefix: "NAME", priority: 75, pv });
+            added++;
+          }
+        }
+        if (canMerge && !extra.subarray(o.start, o.end).includes(1)) {
+          for (let t = pos; t < j; t++) base[t].pvMerged = true;
+          fill(o.start, o.end, o);
+        } else {
+          for (let t = pos; t < j; t++) {
+            fill(left, base[t].start, o);
+            left = Math.max(left, base[t].end);
+          }
+          fill(left, o.end, o);
+        }
+      }
+
+      const ambiguities = [], links = [], variants = [];
+      accepted.length = 0;
+      for (const a of base.concat(more)) {
+        if (a.pvMerged) continue;
+        if (a.type === "name" && !excluded.has(a.original.trim())) {
+          const v = a.original, k = key(v);
+          const owners = a.pv?.links?.length ? [...a.pv.links] : (single.has(k) ? [...single.get(k)] : []);
+          const cleaned = cleanLead(v);
+          const cp = parts(cleaned);
+          if (a.pv?.reason !== "handle" && cp.length === 2 && key(cp[0]).length === 1) {
+            const opts = handles.get(key(cp[0]) + key(cp[1]));
+            if (opts?.size) {
+              owners.splice(0, owners.length, ...opts);
+              a.pv = { reason: "initial", links: owners };
+            }
+          }
+          const id = a.start + "-" + a.end;
+          const getChoice = k => typeof safeCfg.choices?.get === "function" ? safeCfg.choices.get(k) : (safeCfg.choices && typeof safeCfg.choices === "object" ? safeCfg.choices[k] : "");
+          if (owners.length > 1) {
+            const chosen = getChoice(id) || "";
+            ambiguities.push({ id, original: v, owners, chosen: owners.includes(chosen) ? chosen : "", start: a.start });
+            links.push({ span: a, owner: owners.includes(chosen) ? chosen : null, neutral: true });
+          } else if (owners.length === 1 && owners[0] !== v) {
+            links.push({ span: a, owner: owners[0], neutral: false });
+          }
+          if (a.pv && variants.length < 32) variants.push(v);
+        }
+        accepted.push(a);
+      }
+      for (const { span, owner } of links) {
+        if (span.pv?.reason === "initial" || span.pv?.reason === "tr_inflected" || (owner && span.pv?.reason === "variant" && span.original !== owner) || span.pv?.links?.length > 1) {
+          span.pvLinked = true;
+        }
+      }
+      return { added, names: names.size, ambiguities, links, variants, single, handles };
+    }
+
+    return { plan, key, parts, clean: cleanLead };
+  })();
+
+  const PVAudit = (() => {
+    const amountRE = /(?:[$€£₺]\s*|(?:USD|EUR|GBP|TRY|TL)\s+)\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*[ \t]*(?:[$€£₺]|USD|EUR|GBP|TRY|TL)(?!\p{L})/giu;
+    const dateRE = /(?<!\d)(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})(?!\d)/g;
+
+    function parseMoneyList(t) {
+      return [...String(t || "").matchAll(amountRE)].map(m => {
+        const raw = m[0];
+        const code = raw.match(/USD|EUR|GBP|TRY|TL|[$€£₺]/i)[0].toUpperCase();
+        const currency = ({ USD: "$", TL: "₺", TRY: "₺", EUR: "€", GBP: "£" })[code] || code;
+        const digits = raw.match(/[\d.,]+/)[0];
+        const tail = digits.match(/[.,](\d{1,2})$/)?.[1];
+        const main = tail ? digits.slice(0, -1 - tail.length) : digits;
+        const valid = /^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d{3})+)$/.test(main) &&
+          !(tail && main.includes(digits[digits.length - tail.length - 1]));
+        const cents = Number(main.replace(/\D/g, "") + (tail || "").padEnd(2, "0"));
+        const ok = valid && Number.isSafeInteger(cents) && cents > 0 && cents <= 9e13;
+        return { value: raw, at: m.index, currency, cents, ok, id: ok ? currency + cents : raw, hasDec: !!tail, useCommaDec: tail ? raw.includes("," + tail) : raw.includes(".") && !raw.includes(",") && /\.\d{3}\b/.test(raw) };
+      });
+    }
+
+    function formatUnshiftedMoney(sampleRaw, unshiftedCents) {
+      const hasDec = /[.,]\d{1,2}(?!\d)/.test(sampleRaw) || (unshiftedCents % 100 !== 0);
+      const trStyle = /\d\.\d{3}/.test(sampleRaw) || /,\d{1,2}(?!\d)/.test(sampleRaw) || /(?:₺|TL|TRY)/i.test(sampleRaw);
+      const whole = Math.floor(Math.round(unshiftedCents) / 100);
+      const frac = String(Math.round(unshiftedCents) % 100).padStart(2, "0");
+      const sep = trStyle ? "." : ",";
+      const dec = trStyle ? "," : ".";
+      const wholeStr = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+      const numStr = hasDec ? `${wholeStr}${dec}${frac}` : wholeStr;
+      return sampleRaw.replace(/[\d.,]+/, numStr);
+    }
+
+    function detectShiftedCalculations(source, restored, map, opts) {
+      const fixes = [];
+      if (!Array.isArray(map) || !map.length || !restored) return fixes;
+      const alreadyUnshifted = (opts && opts.unshiftedValues instanceof Set) ? opts.unshiftedValues : new Set(Array.isArray(opts?.unshiftedValues) ? opts.unshiftedValues : []);
+      // 1. Detect active monetary scale factor from map (e.g. 0.84x)
+      const ratios = [];
+      const mappedTokenStrings = new Set();
+      const mappedOriginalIds = new Set();
+      for (const e of map) {
+        if (!e || e.excluded || !e.isSynthetic) continue;
+        if (e.type === "amount" && e.original && e.token) {
+          const o = parseMoneyList(e.original)[0];
+          const s = parseMoneyList(e.token)[0];
+          if (o && o.ok && s && s.ok && o.currency === s.currency && o.cents > 0) {
+            ratios.push(s.cents / o.cents);
+            mappedTokenStrings.add(e.token.trim());
+            mappedOriginalIds.add(o.id);
+          }
+        }
+      }
+      const origAmounts = parseMoneyList(source);
+      for (const oa of origAmounts) if (oa.ok) mappedOriginalIds.add(oa.id);
+      // Also recognize exact true-scale pairwise sums/differences of source amounts so true balances ($6,000 - $2,000 = $4,000) are never double-unshifted
+      for (let i = 0; i < origAmounts.length; i++) {
+        const a = origAmounts[i];
+        if (!a.ok) continue;
+        for (let j = i + 1; j < origAmounts.length; j++) {
+          const b = origAmounts[j];
+          if (!b.ok || a.currency !== b.currency) continue;
+          mappedOriginalIds.add(a.currency + (a.cents + b.cents));
+          if (a.cents !== b.cents) mappedOriginalIds.add(a.currency + Math.abs(a.cents - b.cents));
+        }
+      }
+
+      if (ratios.length > 0) {
+        // Snap ratio to known factors [0.84, 0.82, 0.78, 0.76, 0.88, 0.92] if within 1.5%
+        const avg = ratios.reduce((a, b) => a + b, 0) / ratios.length;
+        const knownFactors = [0.84, 0.82, 0.78, 0.76, 0.88, 0.92];
+        let factor = avg;
+        for (const kf of knownFactors) {
+          if (Math.abs(avg - kf) < 0.015) { factor = kf; break; }
+        }
+        if (factor > 0.1 && Math.abs(factor - 1) > 0.02) {
+          const seenRaw = new Set();
+          for (const m of parseMoneyList(restored)) {
+            if (!m.ok || mappedOriginalIds.has(m.id) || seenRaw.has(m.value) || alreadyUnshifted.has(m.value)) continue;
+            const trueCents = Math.round(m.cents / factor);
+            // Snap clean integer dollar/TL values when within 1 cent of rounding
+            const snappedCents = Math.abs(trueCents - Math.round(trueCents / 100) * 100) <= 2 ? Math.round(trueCents / 100) * 100 : trueCents;
+            const replacement = formatUnshiftedMoney(m.value, snappedCents);
+            if (replacement !== m.value) {
+              seenRaw.add(m.value);
+              fixes.push({ kind: "shiftedAmount", from: m.value, to: replacement, factor });
+            }
+          }
+        }
+      }
+
+      // 2. Detect active date shift (-47 days) for newly derived ISO/numeric dates in AI reply
+      const hasShiftedDates = map.some(e => e && !e.excluded && e.isSynthetic && e.type === "dob");
+      if (hasShiftedDates) {
+        const knownDates = new Set([...(String(source || "").match(dateRE) || []), ...map.filter(e => e?.type === "dob").flatMap(e => [e.original, e.token])]);
+        for (const d of (String(restored || "").match(dateRE) || [])) {
+          if (knownDates.has(d) || alreadyUnshifted.has(d)) continue;
+          const iso = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})$/.exec(d);
+          if (iso) {
+            const dt = new Date(Date.UTC(Number(iso[1]), Number(iso[3]) - 1, Number(iso[4])));
+            if (!Number.isNaN(dt.getTime())) {
+              dt.setUTCDate(dt.getUTCDate() + 47);
+              const unshifted = `${dt.getUTCFullYear()}${iso[2]}${String(dt.getUTCMonth() + 1).padStart(2, "0")}${iso[2]}${String(dt.getUTCDate()).padStart(2, "0")}`;
+              if (!fixes.some(f => f.from === d)) {
+                fixes.push({ kind: "shiftedDate", from: d, to: unshifted, offsetDays: 47 });
+              }
+            }
+          }
+        }
+      }
+      return fixes;
+    }
+
+    function run(source, restored, map, raw, missing, opts) {
+      const strictUnmatched = !Array.isArray(map) || map.length === 0 || !!(opts && opts.strictAmounts);
+      const flags = [];
+      const flag = (code, item = "") => {
+        if (!flags.some(v => v.code === code && v.item === item) && flags.length < 20) flags.push({ code, item });
+      };
+      if (!source) { flag("noSource"); return flags; }
+      if (missing?.length && strictUnmatched) flag("missing", String(missing.length));
+
+      const orig = parseMoneyList(source), res = parseMoneyList(restored);
+      const amounts = new Set(orig.map(m => m.id));
+      const dates = new Set(String(source).match(dateRE) || []);
+
+      if (strictUnmatched) {
+        for (const d of String(restored || "").match(dateRE) || []) {
+          if (!dates.has(d)) flag("date", d);
+        }
+      }
+
+      const tags = new Set((map || []).map(x => x?.token?.match(/\[[A-Z0-9_]+_\d+\]$/)?.[0]).filter(Boolean));
+      for (const t of String(raw || "").match(/\[[A-Z0-9_]+_\d+\]/g) || []) {
+        if (!tags.has(t)) flag("tag", t);
+      }
+
+      // Paired legal & financial role reversal checks (EN + TR)
+      function roles(s) {
+        const text = String(s || "").normalize("NFKC").toLowerCase().replace(/\u0307/g, "").replace(/[ \t]+/g, " ");
+        const direct = /(?:^|[.!?;\n]\s*)([\p{L}'’\-]+(?: [\p{L}'’\-]+){0,2}) (owes|paid) ([\p{L}'’\-]+(?: [\p{L}'’\-]+){0,2})(?= [\d$€₺£]|[.,;\n]|$)/gu;
+        const out = [];
+        for (const m of text.matchAll(direct)) out.push([m[2], m[1], m[3]]);
+        const pairs = [
+          ["debtor", "creditor"],
+          ["borçlu", "alacaklı"],
+          ["borclu", "alacakli"],
+          ["buyer", "seller"],
+          ["alıcı", "satıcı"],
+          ["alici", "satici"],
+          ["plaintiff", "defendant"],
+          ["davacı", "davalı"],
+          ["davaci", "davali"],
+          ["tenant", "landlord"],
+          ["kiracı", "kiraya veren"],
+          ["employer", "employee"],
+          ["işveren", "işçi"]
+        ];
+        for (const [r1, r2] of pairs) {
+          const val = k => text.match(new RegExp("(?:^|[;.,\\n]\\s*)" + k + " *[:=] *([\\p{L}'’\\-]+(?: [\\p{L}'’\\-]+){0,3})", "u"))?.[1];
+          const a = val(r1), b = val(r2);
+          if (a && b) out.push([r1, a, b]);
+        }
+        return out;
+      }
+
+      const norm = s => String(s || "").normalize("NFKC").toLowerCase().replace(/\u0307/g, "").replace(/[ \t]+/g, " ");
+      const known = norm(source);
+      const party = /(?:^|[\n;.,][ \t]*)(?:full name|name|ad[ıi]?[ \t]+soyad[ıi]?|isim|client|müvekkil|debtor|creditor|borçlu|alacaklı|buyer|seller|alıcı|satıcı|plaintiff|defendant|davacı|davalı)\s*[:=]\s*([\p{L}’'\-]+(?:[ \t]+[\p{L}’'\-]+){1,3})(?=\s*(?:[.,;\n]|$))/giu;
+      for (const m of String(restored || "").matchAll(party)) {
+        if (!known.includes(norm(m[1]))) flag("party", m[1]);
+      }
+
+      const before = roles(source), after = roles(restored);
+      const prior = new Set(before.map(v => JSON.stringify(v)));
+      for (const [r, a, b] of after) {
+        if (a !== b && prior.has(JSON.stringify([r, b, a])) && !prior.has(JSON.stringify([r, a, b]))) flag("reverse", r);
+      }
+
+      // Simple 2-amount principal minus payment balance check
+      const [x, y] = orig;
+      let answer = null;
+      if (orig.length === 2 && x.ok && y.ok && x.currency === y.currency && x.cents >= y.cents &&
+          !/(?:^|[\s(])[−-]\s*(?:[$€₺£]|(?:USD|EUR|GBP|TRY|TL)\b)\s*\d|\([ $€£₺]*[$€₺£]\s*\d/i.test(source)) {
+        const one = source.slice(Math.max(0, x.at - 85), x.at).toLowerCase();
+        const two = source.slice(x.at + x.value.length, y.at).toLowerCase();
+        const labels = /(?:borç|debt|principal|toplam borç)\s*[:=]\s*$/u.test(one) && /(?:ödenen|ödeme|paid|payment|peşinat)\s*[:=]\s*$/u.test(two);
+        const owed = before.filter(v => v[0] === "owes"), paid = before.filter(v => v[0] === "paid");
+        const short = s => s.split(" ")[0];
+        const pair = owed.length === 1 && paid.length === 1 && [1, 2].every(i => short(owed[0][i]) === short(paid[0][i])) && short(owed[0][1]) !== short(owed[0][2]);
+        if (labels || pair) answer = { cents: x.cents - y.cents, currency: x.currency, x: x.value, y: y.value };
+      }
+
+      for (const m of res) {
+        const isBalance = /(?:balance(?: due)?(?: is)?|remaining(?: balance)?|kalan(?: borç)?|bakiye)\s*[:=]?\s*$/iu.test(String(restored).slice(Math.max(0, m.at - 36), m.at));
+        if (answer && isBalance && m.ok && m.currency === answer.currency) {
+          if (m.cents !== answer.cents) {
+            flag("balance", m.value + " ≠ " + answer.x + " − " + answer.y + " = " + answer.currency + (answer.cents / 100).toFixed(2));
+          }
+        } else if (strictUnmatched && !amounts.has(m.id)) {
+          flag("amount", m.value);
+        }
+      }
+
+      // Attach shifted calculation hints in live UI mode when map has synthetic scaled amounts/dates
+      if (!strictUnmatched) {
+        const shiftedFixes = detectShiftedCalculations(source, restored, map, opts);
+        for (const fx of shiftedFixes) {
+          flag(fx.kind, `${fx.from} → ${fx.to}`);
+        }
+      }
+      return flags;
+    }
+
+    return { run, detectShiftedCalculations };
+  })();
+
   function maskText(text, options) {
     const input = String(text || "");
     const defaultRules = {
@@ -6272,6 +6825,10 @@ window.PromptVeilI18N = {
     applyShieldGroup(LEGAL_DOCTRINE_PRE_SHIELD_RE, 1);
     applyShieldGroup(LEGAL_DOCTRINE_POST_SHIELD_RE, 1);
     applyShieldGroup(GENERIC_COURT_TIER_SHIELD_RE, 0);
+    applyShieldGroup(PV_B2B_ACRONYM_SHIELD_RE, 0);
+    applyShieldGroup(PV_DOTTED_LEGAL_SHIELD_RE, 0);
+    applyShieldGroup(PV_CODE_DECORATOR_SHIELD_RE, 0);
+    applyShieldGroup(PV_TECH_PROPER_SHIELD_RE, 0);
 
     const tokenCorefBaseMap = new Map();
     const tokenCorefSubCounts = new Map();
@@ -6323,7 +6880,10 @@ window.PromptVeilI18N = {
           }
         }
       }
-      const next = (counters.get(prefix) || 0) + 1;
+      let next = (counters.get(prefix) || 0) + 1;
+      if (!useSynthetic) {
+        while (input.includes(`[${prefix}_${next}]`) || usedTokens.has(`[${prefix}_${next}]`)) next++;
+      }
       counters.set(prefix, next);
       const token = useSynthetic
         ? buildSyntheticAlias(original, prefix, type, next, detectedLang, rawInputLower, usedTokens, rawWordSet, usedNameParts, hipaaStrict)
@@ -6357,7 +6917,7 @@ window.PromptVeilI18N = {
         original: value,
         type,
         prefix,
-        priority: getPriority(type)
+        priority: (type === "name" && /\s/.test(value)) ? Math.max(getPriority(type), getPriority("location")) : getPriority(type)
       });
     }
 
@@ -7277,7 +7837,14 @@ window.PromptVeilI18N = {
 
       addMatches(/\b(?:Q[1-4][\s/-]+(?:19|20)\d{2}|(?:19|20)\d{2}[\s/-]+Q[1-4]|FY\s?(?:19|20)?\d{2})\b/gi, "dob", "DATE", null);
       addMatches(/\b(?:19\d{2}|20[0-4]\d)\s*[–-]\s*(?:(?:19\d{2}|20[0-4]\d)|\d{2})(?=['’][a-zçğıöşü]+|\b)/gu, "dob", "DATE", null);
-      addMatches(/(?<![\p{L}\p{N}._-])(?:19\d{2}|20[0-4]\d)(?:\s*yılı(?:nda|nın)?|\s*doğumlu)?(?=['’][a-zçğıöşü]+|(?![\p{L}\p{N}._-]))/gu, "dob", "DATE", null);
+      addMatches(/(?<![\p{L}\p{N}._-])(?:19\d{2}|20[0-4]\d)(?:\s*yılı(?:nda|nın)?|\s*doğumlu)?(?=['’][a-zçğıöşü]+|(?![\p{L}\p{N}._-]))/gu, "dob", "DATE", (v, match) => {
+        if (!/^\d{4}$/.test(v) || !match) return true;
+        const left = input.slice(Math.max(0, match.index - 8), match.index);
+        const right = input.slice(match.index + v.length, Math.min(input.length, match.index + v.length + 12));
+        if (/(?:[€$£₺¥]|R\$|(?:USD|EUR|TRY|TL|GBP|JPY|CNY|CHF|CAD|AUD|BRL|SAR|AED)\b)\s*$/iu.test(left)) return false;
+        if (/^\s*(?:[€$£₺¥]|(?:USD|EUR|TRY|TL|GBP|JPY|CNY|CHF|CAD|AUD|BRL|SAR|AED|dolar(?:ı|lık)?|euro(?:luk)?|lira(?:sı|lık)?|sterlin)\b)/iu.test(right)) return false;
+        return true;
+      });
 
       addMatches(/\b(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?(?:\s*(?:AM|PM|a\.m\.|p\.m\.|TSİ|TRT|UTC|GMT|EST|PST|CET))?(?=['’][a-zçğıöşü]+|\b)/gu, "dob", "DATE", null);
       addMatches(/\bsaat\s+(?:[01]?\d|2[0-3])[.:][0-5]\d(?=['’][a-zçğıöşü]+|\b)/giu, "dob", "DATE", null);
@@ -7420,8 +7987,7 @@ window.PromptVeilI18N = {
         );
         const DUAL_USE_COMMON_SURNAMES = new Set("green brown white black gray grey young old long short little small rich strong wise good best fine fair sharp sweet wild wood woods stone hill hills hall park parks field fields lake brook brooks river rivers west north south east king queen knight page price case cash bond bonds grant law laws ward bell cook baker fisher hunter masonday days may march june august winter spring rose lily grace hope faith joy love hart cross read reed lane main post deal ford fox wolf bear bird lamb fish rice bush berry glass steel gold silver iron clay snow moon star".split(" "));
         addMatches(tkRe, "name", "NAME", v => {
-          const fv = foldAscii(v);
-          if ((EN_ORDINARY_WORDS.has(fv) || NON_FIRST_NAME_WORDS.has(fv) || DUAL_USE_COMMON_SURNAMES.has(fv)) && !/^\p{Lu}/u.test(v)) return false;
+          if (!/^\p{Lu}/u.test(v)) return false;
           return true;
         });
       }
@@ -7479,7 +8045,7 @@ window.PromptVeilI18N = {
       );
       const docSurnames = new Map();
       for (const sp of confirmedMultiNames) {
-        const parts = sp.original.trim().replace(/\s+/g, " ").split(" ").filter(w => !/^\p{Lu}\.?$/u.test(w));
+        const parts = PVIdentity.clean(sp.original).replace(/\s+/g, " ").split(" ").filter(w => !/^\p{Lu}\.?$/u.test(w));
         if (parts.length >= 2) {
           const lastRaw = parts[parts.length - 1].replace(/['’].*$/, "");
           const lastFold = foldAscii(lastRaw);
@@ -7522,9 +8088,12 @@ window.PromptVeilI18N = {
       }
     }
 
+    const pvShieldActive = rules.name && opts.shield !== false;
+    const pvPlan = pvShieldActive ? PVIdentity.plan(input, accepted, typeof opts.shield === "object" && opts.shield ? opts.shield : {}, excludedSet, opts.customTerms, protectedMask) : null;
+
     if (!useSynthetic) {
       const multiTokenSpans = accepted
-        .filter(s => (s.type === "name" || s.type === "company") && /\s/.test(s.original.trim()) && !s.original.includes(","))
+        .filter(s => !s.pvLinked && (s.type === "name" || s.type === "company") && /\s/.test(s.original.trim()) && !s.original.includes(","))
         .sort((a, b) => a.start - b.start);
       const proposedCoref = new Map();
       const ambiguousCoref = new Set();
@@ -7546,7 +8115,7 @@ window.PromptVeilI18N = {
         const bm = /^\[([A-Z0-9_]+_\d+)\]$/.exec(primaryTok);
         if (!bm) continue;
         const baseInner = bm[1];
-        const cleanOrig = sp.original.trim().replace(/\s+/g, " ");
+        const cleanOrig = (sp.type === "name" ? PVIdentity.clean(sp.original) : sp.original).trim().replace(/\s+/g, " ");
         const fFull = foldAscii(cleanOrig);
         if (sp.type === "name") {
           const oParts = cleanOrig.split(" ").filter(w => !/^\p{Lu}\.?$/u.test(w));
@@ -7574,13 +8143,25 @@ window.PromptVeilI18N = {
     // share the exact same synthetic identity ("Ms. Miller", "Silverline", "Bennett, Claire", "claire bennett")!
     if (useSynthetic) {
       const multiSpans = accepted
-        .filter(s => (s.type === "name" || s.type === "company") && /\s/.test(s.original.trim()) && !s.original.includes(","))
+        .filter(s => !s.pvLinked && (s.type === "name" || s.type === "company") && /\s/.test(s.original.trim()) && !s.original.includes(","))
         .sort((a, b) => b.original.length - a.original.length);
+      const synthAmbiguous = new Set();
+      const bindSynthKey = (k, val, ownerFold) => {
+        if (!k || synthAmbiguous.has(k)) return;
+        if (synthCorefMap.has(k)) {
+          if (synthCorefMap.get(k) !== val) {
+            synthCorefMap.delete(k);
+            synthAmbiguous.add(k);
+          }
+          return;
+        }
+        synthCorefMap.set(k, val);
+      };
 
       for (const sp of multiSpans) {
-        const cleanOrig = sp.original.trim().replace(/\s+/g, " ");
+        if (excludedSet.has(sp.original.trim())) continue;
+        const cleanOrig = (sp.type === "name" ? PVIdentity.clean(sp.original) : sp.original).trim().replace(/\s+/g, " ");
         const fFull = foldAscii(cleanOrig);
-        if (synthCorefMap.has(fFull)) continue;
         const synthFull = registerToken(sp.original, sp.prefix, sp.type);
         if (synthFull.startsWith("[")) continue;
         const sParts = synthFull.trim().split(/\s+/);
@@ -7592,18 +8173,114 @@ window.PromptVeilI18N = {
             const oLast = foldAscii(oParts[oParts.length - 1]);
             const sFirst = sCleanParts[0];
             const sLast = sCleanParts[sCleanParts.length - 1];
-            if (!synthCorefMap.has(`${oFirst} ${oLast}`)) synthCorefMap.set(`${oFirst} ${oLast}`, `${sFirst} ${sLast}`);
-            if (!synthCorefMap.has(`${oLast}, ${oFirst}`)) synthCorefMap.set(`${oLast}, ${oFirst}`, `${sLast}, ${sFirst}`);
-            if (!synthCorefMap.has(oLast)) synthCorefMap.set(oLast, sLast);
-            if (!synthCorefMap.has(oFirst)) synthCorefMap.set(oFirst, sFirst);
+            bindSynthKey(`${oFirst} ${oLast}`, `${sFirst} ${sLast}`, fFull);
+            bindSynthKey(`${oLast}, ${oFirst}`, `${sLast}, ${sFirst}`, fFull);
+            bindSynthKey(oLast, sLast, fFull);
+            bindSynthKey(oFirst, sFirst, fFull);
           }
         } else if (sp.type === "company") {
           const oLead = foldAscii(cleanOrig.split(/[\s,]+/)[0].replace(/['’.,]/g, ""));
           const sLead = sParts[0].replace(/['’.,]/g, "");
           if (oLead.length >= 4 && sLead.length >= 3 && !GENERIC_COMPANY_LEAD_WORDS.has(oLead)) {
-            if (!synthCorefMap.has(oLead)) synthCorefMap.set(oLead, sLead);
+            bindSynthKey(oLead, sLead, fFull);
           }
         }
+      }
+    }
+
+
+    // Bind partial references, derived handles, un-apostrophized Turkish inflections & neutral shared-name [REF_N] tags
+    if (pvPlan) {
+      const extJobPrefix = "";
+      let nr = 0;
+      if (!useSynthetic) {
+        for (const a of accepted) {
+          if (!a.pvLinked && a.type === "name" && /\s/.test(a.original) && !excludedSet.has(a.original.trim())) {
+            registerToken(a.original, a.prefix, a.type);
+          }
+        }
+      }
+      const refs = new Map();
+      const lowerAliases = new Set([...usedTokens].map(s => String(s).toLowerCase()));
+      const occupiedTags = new Set(input.match(/\[[A-Z0-9_]+_\d+\]/g) || []);
+      const nextTag = prefix => {
+        let k;
+        do { k = "[" + extJobPrefix + prefix + "_" + (++nr) + "]"; } while (usedTokens.has(k) || occupiedTags.has(k));
+        return k;
+      };
+
+      const synthHandleFromParent = (parentAlias, origHandle) => {
+        const ap = PVIdentity.parts(parentAlias.replace(/\[.*$/, ""));
+        if (ap.length < 2) return "";
+        const sf = PVIdentity.key(ap[0]), sl = PVIdentity.key(ap[ap.length - 1]);
+        if (!sf || !sl) return "";
+        const digits = (origHandle.match(/\d{1,6}$/) || [""])[0];
+        const sep = origHandle.includes(".") ? "." : origHandle.includes("_") ? "_" : origHandle.includes("-") ? "-" : "";
+        const core = origHandle.replace(/\d{1,6}$/, "");
+        const partsRaw = core.split(/[._-]/);
+        let base = "";
+        if (sep && partsRaw.length >= 2) {
+          if (partsRaw[0].length === 1) base = sf[0] + sep + sl;
+          else if (partsRaw[1].length === 1) base = sf + sep + sl[0];
+          else base = sf + sep + sl;
+        } else {
+          base = sf[0] + sl;
+        }
+        return base + digits;
+      };
+
+      for (const { span: s, owner, neutral } of pvPlan.links) {
+        const v = s.original, id = JSON.stringify([v, owner]);
+        if (refs.has(id)) { s.pvToken = refs.get(id); continue; }
+        if (forward.has(v) && !neutral) continue;
+        const parent = owner && forward.get(owner);
+        const isHandle = s.pv?.reason === "handle";
+        const isTrInflected = s.pv?.reason === "tr_inflected";
+        let alias = "";
+        if (parent) {
+          const ap = PVIdentity.parts(parent.replace(/\[.*$/, ""));
+          const op = PVIdentity.parts(PVIdentity.clean(owner));
+          const isFirst = PVIdentity.key(v).startsWith(PVIdentity.key(op[0] || "___"));
+          const m = parent.match(/\[([A-Z0-9_]+_\d+)\]$/);
+          if (m && (!useSynthetic || !ap.length)) {
+            let n = (tokenCorefSubCounts.get(m[1]) || 1) + 1;
+            while (usedTokens.has("[" + m[1] + "_" + n + "]") || occupiedTags.has("[" + m[1] + "_" + n + "]")) n++;
+            tokenCorefSubCounts.set(m[1], n);
+            alias = "[" + m[1] + "_" + n + "]";
+          } else if (ap.length >= 2 && isHandle && useSynthetic) {
+            alias = synthHandleFromParent(parent, v);
+          } else if (ap.length >= 2 && isTrInflected && useSynthetic) {
+            const baseWord = isFirst ? ap[0] : ap[ap.length - 1];
+            // Attach distinct apostrophized suffix so restoreText maps 1:1 without colliding with bare first/last name
+            const sufMatch = /(y?[ae]|y?[ıiuü]|n?[ıiuü]n|[dt][ae]n|y?l[ae])$/iu.exec(v);
+            const rawSuf = sufMatch ? sufMatch[1].replace(/^[yn]/i, "") : "e";
+            alias = baseWord + "'" + rawSuf;
+          } else if (ap.length >= 2 && !isHandle) {
+            alias = s.pv?.reason === "initial" ? ap[0][0] + ". " + ap[ap.length - 1] :
+              s.pv?.reason === "variant" ? ap.join(" ") : isFirst ? ap[0] : ap[ap.length - 1];
+            if (v.toLowerCase() === v) alias = alias.toLowerCase();
+          }
+        }
+        if (!alias && !neutral && !isHandle && !isTrInflected) continue;
+        if (!alias || lowerAliases.has(alias.toLowerCase()) || usedTokens.has(alias) || occupiedTags.has(alias) || PVIdentity.key(alias) === PVIdentity.key(v)) {
+          alias = nextTag(isHandle ? "USER" : "REF");
+        }
+        refs.set(id, alias);
+        lowerAliases.add(alias.toLowerCase());
+        s.pvToken = alias;
+        usedTokens.add(alias);
+        reverse.set(alias, v);
+        entryMeta.set(alias, { token: alias, original: v, type: "name", prefix: "NAME", isSynthetic: useSynthetic });
+      }
+
+      for (const s of accepted) {
+        if (s.pv?.reason !== "handle" || s.pvToken || excludedSet.has(s.original.trim())) continue;
+        if (forward.has(s.original)) continue;
+        const alias = nextTag("USER");
+        usedTokens.add(alias);
+        reverse.set(alias, s.original);
+        forward.set(s.original, alias);
+        entryMeta.set(alias, { token: alias, original: s.original, type: "name", prefix: "NAME", isSynthetic: useSynthetic });
       }
     }
 
@@ -7615,7 +8292,7 @@ window.PromptVeilI18N = {
     for (const span of accepted) {
       const isExcluded = excludedSet.has(span.original.trim());
       out += input.slice(cursor, span.start);
-      const token = registerToken(span.original, span.prefix, span.type);
+      const token = span.pvToken || registerToken(span.original, span.prefix, span.type);
       const meta = entryMeta.get(token);
       if (meta) {
         meta.excluded = isExcluded;
@@ -7634,10 +8311,36 @@ window.PromptVeilI18N = {
 
     const allEntries = Array.from(reverse.keys()).map(tok => entryMeta.get(tok));
     const activeEntries = allEntries.filter(e => !e.excluded);
+
+    let pvResult = null;
+    if (pvPlan) {
+      let stripped = out.replace(/\[[A-Z0-9_]+_\d+\]/g, " ");
+      for (const ex of excludedSet) { if (ex) stripped = stripped.split(ex).join(" "); }
+      let residual = 0;
+      for (const m of stripped.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}\p{Cf}._-]*/gu)) {
+        const rawTok = m[0];
+        if (excludedSet.has(rawTok)) continue;
+        const k = PVIdentity.key(rawTok);
+        if (pvPlan.handles.has(k) || (/^\p{Lu}/u.test(rawTok) && pvPlan.single.has(k))) residual++;
+      }
+      const duplicates = new Set(activeEntries.map(e => e.token)).size !== activeEntries.length;
+      const replayMismatch = activeEntries.length > 0 && restoreText(out, activeEntries).restoredText !== input;
+      pvResult = {
+        added: pvPlan.added,
+        names: pvPlan.names,
+        variants: pvPlan.variants,
+        ambiguities: pvPlan.ambiguities,
+        residual,
+        changed: duplicates || replayMismatch,
+        excluded: excludedSet.size
+      };
+    }
+
     return {
       maskedText: out,
       mapping: activeEntries,
       allDetections: allEntries,
+      ...(pvResult ? { shield: pvResult } : {}),
       totalMasked: activeMaskedCount,
       uniqueTokens: activeEntries.length,
       stats,
@@ -7804,34 +8507,42 @@ window.PromptVeilI18N = {
       if (m[2] !== undefined) {
         if (pos > 0 && isWordChar(input[pos - 1]) && isWordChar(input[pos])) continue;
         if (isDigitChar(input[pos]) && pos >= 2 && input[pos - 1] === "." && isDigitChar(input[pos - 2])) continue;
-        const atomKey = normSynthKey(m[2]);
-        const candLengths = sortedLengthsByAtom.get(atomKey);
-        if (!candLengths) continue;
+        const probes = [{ scanPos: pos, atomKey: normSynthKey(m[2]) }];
+        if (/^[+%$€£₺¥]/.test(m[2]) && m[2].length > 1) {
+          probes.push({ scanPos: pos + 1, atomKey: normSynthKey(m[2].slice(1)) });
+        }
         let matchedEntry;
         let matchedLen = 0;
-        for (let i = 0; i < candLengths.length; i++) {
-          const baseL = candLengths[i];
-          const maxExtra = pos + baseL <= input.length && /[\r\n\t]/.test(input.slice(pos, Math.min(input.length, pos + baseL + 12))) ? 12 : 0;
-          for (let extra = 0; extra <= maxExtra; extra++) {
-            const L = baseL + extra;
-            if (pos + L > input.length) break;
-            if (extra > 0 && /\s/.test(input[pos + L - 1])) continue;
-            const endChar = input[pos + L - 1];
-            const afterChar = input[pos + L];
-            if (isWordChar(endChar) && isWordChar(afterChar)) continue;
-            if (isDigitChar(endChar) && afterChar === "." && isDigitChar(input[pos + L + 1])) continue;
-            const candSlice = input.slice(pos, pos + L);
-            const found = synthLookup.get(normSynthKey(candSlice));
-            if (found) {
-              matchedEntry = found;
-              matchedLen = L;
-              break;
+        let matchedPos = pos;
+        for (const pr of probes) {
+          const candLengths = sortedLengthsByAtom.get(pr.atomKey);
+          if (!candLengths) continue;
+          for (let i = 0; i < candLengths.length; i++) {
+            const baseL = candLengths[i];
+            const maxExtra = pr.scanPos + baseL <= input.length && /[\r\n\t]/.test(input.slice(pr.scanPos, Math.min(input.length, pr.scanPos + baseL + 12))) ? 12 : 0;
+            for (let extra = 0; extra <= maxExtra; extra++) {
+              const L = baseL + extra;
+              if (pr.scanPos + L > input.length) break;
+              if (/\s/.test(input[pr.scanPos + L - 1])) continue;
+              const endChar = input[pr.scanPos + L - 1];
+              const afterChar = input[pr.scanPos + L];
+              if (isWordChar(endChar) && isWordChar(afterChar)) continue;
+              if (isDigitChar(endChar) && afterChar === "." && isDigitChar(input[pr.scanPos + L + 1])) continue;
+              const candSlice = input.slice(pr.scanPos, pr.scanPos + L);
+              const found = synthLookup.get(normSynthKey(candSlice));
+              if (found) {
+                matchedEntry = found;
+                matchedLen = L;
+                matchedPos = pr.scanPos;
+                break;
+              }
             }
+            if (matchedEntry) break;
           }
           if (matchedEntry) break;
         }
         if (matchedEntry) {
-          pushPlain(lastIdx, pos);
+          pushPlain(lastIdx, matchedPos);
           restoredCount++;
           hitCounts.set(matchedEntry.token, (hitCounts.get(matchedEntry.token) || 0) + 1);
           segments.push({
@@ -7840,8 +8551,8 @@ window.PromptVeilI18N = {
             token: matchedEntry.token,
             type: matchedEntry.type || "custom"
           });
-          lastIdx = pos + matchedLen;
-          masterRe.lastIndex = pos + matchedLen;
+          lastIdx = matchedPos + matchedLen;
+          masterRe.lastIndex = matchedPos + matchedLen;
         }
         continue;
       }
@@ -8092,6 +8803,8 @@ window.PromptVeilI18N = {
   }
 
   const API = {
+    auditResponse: PVAudit.run,
+    detectShiftedCalculations: PVAudit.detectShiftedCalculations,
     maskText,
     newJob,
     review,
@@ -9040,17 +9753,21 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
           findings.push("INVALID_XML:" + n);
         }
       }
-      const raw = decodeXmlEntities(t.replace(/<[^>]+>/g, " ")).toLowerCase();
+      const raw = decodeXmlEntities(t.replace(/<[^>]+>/g, " ")).replace(/PromptVeil\s+Redacted/gi, " ").toLowerCase();
       for (const e of mapping || []) {
         if (
           e &&
           !e.excluded &&
           e.original &&
           e.original.trim().length >= 5 &&
-          !["number", "amount", "dob"].includes(e.type || "") &&
-          raw.includes(e.original.toLowerCase())
+          !["number", "amount", "dob"].includes(e.type || "")
         ) {
-          findings.push("RESIDUAL:" + e.type + "@" + n);
+          const needle = e.original.trim().toLowerCase();
+          if (!raw.includes(needle)) continue;
+          const esc = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          if (new RegExp("(?<![\\p{L}\\p{N}])" + esc + "(?![\\p{L}\\p{N}])", "u").test(raw)) {
+            findings.push("RESIDUAL:" + e.type + "@" + n);
+          }
         }
       }
     }
@@ -9269,12 +9986,15 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         } else if (isDocxSettings) {
           xml = xml.replace(/<w:rsids>[\s\S]*?<\/w:rsids>/g, "");
         } else if (isCustomXml) {
-          const rCx = replaceSpansInPlainText(xml, activePairs.map(p => ({
-            orig: encodeXmlEntities(p.orig),
-            tok: encodeXmlEntities(p.tok)
-          })));
-          xml = rCx.text;
-          replacedCount += rCx.hits;
+          let cxHits = 0;
+          xml = xml.replace(/>([^<]+)</g, (full, txt) => {
+            if (!txt.trim()) return full;
+            const rCx = replaceSpansInPlainText(decodeXmlEntities(txt), activePairs);
+            if (!rCx.hits) return full;
+            cxHits += rCx.hits;
+            return ">" + encodeXmlEntities(rCx.text) + "<";
+          });
+          replacedCount += cxHits;
         } else if (isDocxPeople && !restoreMode) {
           xml = xml.replace(/\bw15:author="[^"]*"/g, 'w15:author="Redacted"').replace(/\bw15:userId="[^"]*"/g, 'w15:userId="Redacted"');
         } else if (isXlsxShared) {
@@ -11177,7 +11897,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   const Masker = win.PromptVeilMasker;
   const ThemeReg = win.PromptVeilThemes;
   const Icons = win.PromptVeilIcons;
-  const APP_VERSION = "5.3.2";
+  const APP_VERSION = "5.4.0";
   const SUPPORT_EMAIL = "promptveil.support@gmail.com";
   const FREE_DAILY_LIMIT = 3;
   const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -12608,6 +13328,8 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     runMask(false);
     if (!el("aiResponseInput").value.trim()) {
       renderRestoredSegments(el("restoredOutput"), [], t("emptyRestoreBody"));
+    } else {
+      runRestore();
     }
   }
   function categoryLabelForKey(catKey) {
@@ -12615,8 +13337,258 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     const found = RULE_META.find(r => r.key === catKey);
     return found ? t(found.i18n) : catKey;
   }
+
+  // PromptVeil v5.4 Non-Blocking UI Controller (Works seamlessly with DOCX/XLSX/PPTX/PDF/Batch ZIP)
+  const pvV54 = (() => {
+    let initialized = false;
+    let sessionPeople = [];
+    let ambiguityChoices = new Map();
+    let drawerOpen = false;
+    let lastSourceRaw = "";
+    let savedSourceRaw = "";
+    const tr = (trStr, enStr) => (typeof getActiveLang === "function" && getActiveLang() === "tr") ? trStr : enStr;
+
+    function getShieldConfig() {
+      return { people: sessionPeople.slice(), choices: ambiguityChoices };
+    }
+
+    function refreshLabels() {
+      if (!el("pvGuard")) return;
+      if (el("pvGuardTitle")) el("pvGuardTitle").textContent = tr("Kimlik Grafiği ve Bağlam Kalkanı", "Identity Graph & Context Shield");
+      if (el("pvPeopleToggle")) el("pvPeopleToggle").textContent = tr("+ Oturum Adı", "+ Session Name");
+      if (el("pvNameInput")) el("pvNameInput").placeholder = tr("Bu oturumda korunacak ad soyad", "Extra full name for this session");
+      if (el("pvAddNameBtn")) el("pvAddNameBtn").textContent = tr("Ekle", "Add");
+    }
+
+    function renderChips() {
+      const box = el("pvChips");
+      if (!box) return;
+      box.replaceChildren();
+      sessionPeople.forEach((name, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-sm";
+        b.textContent = name + " ×";
+        b.addEventListener("click", () => {
+          sessionPeople.splice(idx, 1);
+          ambiguityChoices.clear();
+          renderChips();
+          runMask(false);
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function addPerson() {
+      const inp = el("pvNameInput");
+      if (!inp) return;
+      const v = inp.value.trim();
+      if (!v || !/[\p{L}]{2}/u.test(v) || sessionPeople.length >= 50) {
+        showToast(tr("Geçerli bir ad girin (en fazla 50).", "Enter a valid name (max 50)."));
+        return;
+      }
+      if (!sessionPeople.includes(v)) sessionPeople.push(v);
+      inp.value = "";
+      ambiguityChoices.clear();
+      renderChips();
+      runMask(false);
+    }
+
+    function resetAll() {
+      sessionPeople = [];
+      ambiguityChoices.clear();
+      lastSourceRaw = "";
+      renderChips();
+      if (el("pvChoices")) { el("pvChoices").hidden = true; el("pvChoices").replaceChildren(); }
+      if (el("pvGuardSummary")) el("pvGuardSummary").textContent = "";
+      clearAudit();
+    }
+
+    function clearAudit() {
+      const box = el("pvAudit");
+      if (!box) return;
+      box.hidden = true;
+      box.replaceChildren();
+    }
+
+    function setup() {
+      refreshLabels();
+      if (initialized || !el("pvGuard")) return;
+      initialized = true;
+      el("pvPeopleToggle")?.addEventListener("click", () => {
+        drawerOpen = !drawerOpen;
+        if (el("pvPeopleDrawer")) el("pvPeopleDrawer").hidden = !drawerOpen;
+        if (drawerOpen) el("pvNameInput")?.focus();
+      });
+      el("pvAddNameBtn")?.addEventListener("click", addPerson);
+      el("pvNameInput")?.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); addPerson(); }
+      });
+      for (const id of ["btnClearInput", "btnResetSession", "btnWipeData", "btnClearAll", "btnZeroTraceWipe"]) {
+        el(id)?.addEventListener("click", resetAll);
+      }
+      el("btnClearRestore")?.addEventListener("click", clearAudit);
+    }
+
+    function onBeforeMask(raw) {
+      setup();
+      if (raw !== lastSourceRaw) {
+        // Keep choices only if text didn't change
+        ambiguityChoices.clear();
+        lastSourceRaw = raw;
+      }
+    }
+
+    function onAfterMask(res, raw) {
+      if (!el("pvGuard")) return;
+      refreshLabels();
+      const sh = res && res.shield;
+      const sumEl = el("pvGuardSummary");
+      const chBox = el("pvChoices");
+      if (!raw.trim() || !sh) {
+        if (sumEl) sumEl.textContent = tr("Kullanıcı adları, ortak soyadları ve AI bakiye denetimi aktif", "Derived handles, shared surnames & AI balance audit active");
+        if (chBox) { chBox.hidden = true; chBox.replaceChildren(); }
+        return;
+      }
+      if (sumEl) {
+        sumEl.textContent = tr(
+          `· ${sh.names} kişi · ${sh.added} türetilmiş maske` + (sh.ambiguities.length ? ` · ${sh.ambiguities.length} ortak soyadı` : ""),
+          `· ${sh.names} person(s) · ${sh.added} derived mask(s)` + (sh.ambiguities.length ? ` · ${sh.ambiguities.length} shared name(s)` : "")
+        );
+      }
+      if (!chBox) return;
+      chBox.replaceChildren();
+      if (!sh.ambiguities || sh.ambiguities.length === 0) {
+        chBox.hidden = true;
+        return;
+      }
+      chBox.hidden = false;
+      const head = document.createElement("span");
+      head.className = "pvg-choices-head";
+      head.textContent = tr(
+        "Ortak Soyadı / İsim Algılandı — Kime ait olduğunu seçin (veya tarafsız [REF] bırakın):",
+        "Shared Name Detected — Choose which person it refers to (or keep neutral [REF]):"
+      );
+      chBox.appendChild(head);
+
+      for (const item of sh.ambiguities.slice(0, 50)) {
+        const row = document.createElement("div");
+        row.className = "pvg-choice-row";
+        const ctx = document.createElement("span");
+        ctx.className = "pvg-choice-ctx";
+        const leftTxt = raw.slice(Math.max(0, item.start - 24), item.start).replace(/\s+/g, " ");
+        const rightTxt = raw.slice(item.start + item.original.length, item.start + item.original.length + 24).replace(/\s+/g, " ");
+        ctx.append("…" + leftTxt, Object.assign(document.createElement("b"), { textContent: `[${item.original}]` }), rightTxt + "…");
+
+        const sel = document.createElement("select");
+        sel.add(new Option(tr("Tarafsız bırak ([REF])", "Keep neutral ([REF])"), ""));
+        for (const ownerName of item.owners) {
+          sel.add(new Option(ownerName, ownerName));
+        }
+        sel.value = item.chosen || "";
+        sel.addEventListener("change", () => {
+          if (sel.value) ambiguityChoices.set(item.id, sel.value);
+          else ambiguityChoices.delete(item.id);
+          runMask(false);
+        });
+        row.append(ctx, sel);
+        chBox.appendChild(row);
+      }
+    }
+
+    function rememberSavedSource() {
+      savedSourceRaw = lastSourceRaw || (el("rawInput") ? el("rawInput").value : "");
+    }
+
+    function onAfterRestore(aiText, activeMap, res) {
+      const box = el("pvAudit");
+      if (!box || typeof Masker.auditResponse !== "function") return;
+      box.replaceChildren();
+      const sourceText = (activeMap === state.savedSessionMap && savedSourceRaw) ? savedSourceRaw : (el("rawInput")?.value || savedSourceRaw || "");
+      if (!sourceText.trim()) {
+        box.hidden = true;
+        return;
+      }
+      const flags = Masker.auditResponse(sourceText, res.restoredText, activeMap, aiText, res.missingTokens);
+      const shiftedFixes = typeof Masker.detectShiftedCalculations === "function"
+        ? Masker.detectShiftedCalculations(sourceText, res.restoredText, activeMap)
+        : [];
+
+      if (!flags.length && !shiftedFixes.length) {
+        box.hidden = true;
+        return;
+      }
+
+      box.hidden = false;
+      box.className = "pvg-audit " + (flags.length ? "pvg-audit-warn" : "pvg-audit-ok");
+      const title = document.createElement("strong");
+      title.textContent = "AI Response Auditor · " + tr("Yerel Doğruluk Kontrolü", "Local Integrity Check");
+      box.appendChild(title);
+
+      const labelMap = {
+        balance: tr("Bakiye / aritmetik çelişkisi algılandı", "Balance / arithmetic discrepancy detected"),
+        reverse: tr("Dikkat: Taraflar (Borçlu/Alacaklı veya Alıcı/Satıcı) yer değiştirmiş olabilir", "Warning: Parties/roles (Debtor/Creditor or Buyer/Seller) may be swapped"),
+        amount: tr("Kaynakta yer almayan yeni para tutarı algılandı", "Unmapped monetary figure introduced in response"),
+        date: tr("Kaynakta yer almayan yeni tarih algılandı", "Unmapped date introduced in response"),
+        party: tr("Kaynak metinde bulunmayan kişi/taraf alanı", "Party field contains a name not present in source"),
+        tag: tr("Eşleşmeyen/bilinmeyen maske etiketi kaldı", "Unmatched mask token remained in output"),
+        missing: tr("Geri yüklenemeyen eksik oturum etiketi", "Missing session token could not be restored"),
+        noSource: tr("Karşılaştırılacak kaynak metin bulunamadı", "No source text available for comparison"),
+        shiftedAmount: tr("Orantılı kaydırılmış yeni AI tutar hesabı algılandı", "Proportionally shifted AI amount calculation detected"),
+        shiftedDate: tr("Kaydırılmış takvime göre yeni AI tarihi algılandı", "Shifted-timeline AI date calculation detected")
+      };
+
+      const ul = document.createElement("ul");
+      const renderFlagsList = list => {
+        ul.replaceChildren();
+        for (const f of list) {
+          const li = document.createElement("li");
+          li.textContent = (labelMap[f.code] || f.code) + (f.item ? ` (${f.item})` : "");
+          ul.appendChild(li);
+        }
+      };
+      if (flags.length) {
+        renderFlagsList(flags);
+        box.appendChild(ul);
+      }
+
+      if (shiftedFixes.length > 0) {
+        const actions = document.createElement("div");
+        actions.className = "pvg-audit-actions";
+        const btnFix = document.createElement("button");
+        btnFix.type = "button";
+        btnFix.className = "btn btn-primary btn-sm";
+        btnFix.textContent = tr(
+          `⚡ Kaydırılmış ${shiftedFixes.length} AI Hesabını Gerçek Değere Çevir`,
+          `⚡ Unshift ${shiftedFixes.length} AI-Calculated Value(s) to True Scale`
+        );
+        btnFix.addEventListener("click", () => {
+          let updated = lastRestoredText || res.restoredText;
+          for (const fx of shiftedFixes) {
+            updated = updated.split(fx.from).join(fx.to);
+          }
+          lastRestoredText = updated;
+          if (el("restoredOutput")) el("restoredOutput").textContent = updated;
+          const unshiftedSet = new Set(shiftedFixes.map(fx => fx.to));
+          const remaining = Masker.auditResponse(sourceText, updated, activeMap, updated, res.missingTokens, { unshiftedValues: unshiftedSet });
+          renderFlagsList(remaining);
+          if (!remaining.length && ul.parentNode) ul.remove();
+          box.className = "pvg-audit " + (remaining.length ? "pvg-audit-warn" : "pvg-audit-ok");
+          btnFix.disabled = true;
+          btnFix.textContent = tr("✓ Gerçek tutar/tarihlere çevrildi", "✓ Converted to true unshifted values");
+          showToast(tr("Kaydırılmış AI hesapları gerçek ölçeğe döndürüldü.", "Shifted AI calculations restored to true scale."));
+        });
+        actions.appendChild(btnFix);
+        box.appendChild(actions);
+      }
+    }
+
+    return { getShieldConfig, onBeforeMask, onAfterMask, rememberSavedSource, onAfterRestore, clearAudit };
+  })();
+
   function runMask(persistRaw) {
     const raw = el("rawInput").value || "";
+    pvV54.onBeforeMask(raw);
     if (persistRaw) {
       state.lastRaw = raw;
       saveStorage();
@@ -12640,6 +13612,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       allLiveDetections = [];
       lastStats = {};
       lastWrappedOutput = "";
+      pvV54.onAfterMask(null, "");
       safeCard.classList.add("is-empty");
       emptyStage.classList.remove("hidden");
       popStage.classList.add("hidden");
@@ -12662,6 +13635,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       existingMapping: null,
       aliasMode: activeAliasMode,
       langHint: getActiveLang(),
+      shield: pvV54.getShieldConfig(),
       hipaaStrict: !!PROFILE_PRESETS.find(p => p.id === state.profileId)?.hipaaStrict
     });
     liveMap = res.mapping;
@@ -12705,6 +13679,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       }
     }
     renderSessionMap(allLiveDetections);
+    pvV54.onAfterMask(res, raw);
   }
   function focusMaskedEntry(token, originalHint) {
     const entry = allLiveDetections.find(e => e.token === token) || liveMap.find(e => e.token === token) || state.savedSessionMap.find(e => e.token === token);
@@ -12785,6 +13760,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     statusBox.textContent = "";
     if (!aiText.trim()) {
       lastRestoredText = "";
+      pvV54.clearAudit();
       renderRestoredSegments(el("restoredOutput"), [], t("emptyRestoreBody"));
       return;
     }
@@ -12798,6 +13774,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     const res = Masker.restoreText(aiText, activeMap);
     lastRestoredText = res.restoredText;
     renderRestoredSegments(el("restoredOutput"), res.segments, res.restoredText);
+    pvV54.onAfterRestore(aiText, activeMap, res);
     if (res.restoredCount > 0) {
       renderNotice(statusBox, "success", t("restoreSuccess", {
         count: res.restoredCount
@@ -13597,6 +14574,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
             existingMapping: runningMap,
             aliasMode: activeAliasMode,
             langHint: getActiveLang(),
+            shield: pvV54.getShieldConfig(),
             hipaaStrict
           });
           runningMap = m.mapping;
@@ -13605,7 +14583,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         state.savedSessionMap = clone(runningMap);
       } else {
         maskedPages = [lastWrappedOutput];
-        state.savedSessionMap = clone(liveMap);
+        state.savedSessionMap = clone(liveMap); pvV54.rememberSavedSource();
       }
       saveStorage();
       const pdfBytes = await reader.buildRedactedPdfBytes(maskedPages, {
@@ -13636,7 +14614,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         return;
       }
       updateDailyBadges();
-      state.savedSessionMap = clone(liveMap);
+      state.savedSessionMap = clone(liveMap); pvV54.rememberSavedSource();
       saveStorage();
       copySafe(lastWrappedOutput, ok => {
         if (ok) {
@@ -13663,7 +14641,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         return;
       }
       updateDailyBadges();
-      state.savedSessionMap = clone(liveMap);
+      state.savedSessionMap = clone(liveMap); pvV54.rememberSavedSource();
       saveStorage();
       const safeBytes = new TextEncoder().encode(lastWrappedOutput);
       const bomSafe = new Uint8Array([0xef, 0xbb, 0xbf, ...safeBytes]);
@@ -13677,7 +14655,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       if (maskDebounce) clearTimeout(maskDebounce);
       runMask(false);
       if (liveMap.length > 0) {
-        state.savedSessionMap = clone(liveMap);
+        state.savedSessionMap = clone(liveMap); pvV54.rememberSavedSource();
         saveStorage();
       }
       switchTab("unveil");
@@ -14292,6 +15270,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
               existingMapping: runningMapping,
               aliasMode: activeAliasMode,
               langHint: getActiveLang(),
+              shield: pvV54.getShieldConfig(),
               hipaaStrict
             });
             runningMapping = m.mapping;
@@ -15000,7 +15979,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       try {
         const isEml = /\.eml$/i.test(lastUploadedOfficeFile.name);
         const rebuilt = isEml ? await reader.rebuildMaskedEmlFile(await lastUploadedOfficeFile.text(), lastUploadedOfficeFile.name, liveMap) : await reader.rebuildMaskedOfficeFile(lastUploadedOfficeFile, liveMap, { stripEmbeddedMedia: !!state.stripEmbeddedMedia });
-        state.savedSessionMap = clone(liveMap);
+        state.savedSessionMap = clone(liveMap); pvV54.rememberSavedSource();
         saveStorage();
         downloadBlobUrl(rebuilt.blob, rebuilt.filename);
         const imgWarnTr = rebuilt.strippedMediaCount > 0

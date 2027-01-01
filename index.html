@@ -405,17 +405,18 @@
     .tour-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 18px;
     }
     .tour-tab {
       border: 1px solid var(--line-strong);
       background: var(--surface);
       color: var(--ink-2);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 13.2px;
+      font-size: 12.6px;
       font-weight: 650;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .tour-tab:hover {
@@ -601,36 +602,14 @@
       .topbar .btn-sm { white-space: nowrap; padding: 6px 10px; font-size: 11.8px; }
       .hero-meta { border-radius: 14px; padding: 8px 14px; }
     }
+
+    html[lang="tr"] .sec-kicker {
+      letter-spacing: 0.06em;
+    }
+    .sec-kicker {
+      text-transform: uppercase;
+    }
   </style>
-<style>
-
-.review-note {margin:10px 0 0;font-size:14px;color:#dce4f0;line-height:1.45}
-.xray-chip,.xray-pre {max-width:100%;overflow-wrap:anywhere}
-html {scroll-padding-top:78px}
-@media(max-width:1140px){
-  .nav-links {gap:12px;font-size:13px}
-  .topbar-inner {gap:8px}
-  .nav-actions {gap:6px}
-  .topbar .ver-tag {display:none}
-}
-@media(max-width:600px){
-  .topbar-inner {height:auto;min-height:62px;gap:6px}
-  .nav-actions {min-width:0;flex:0 1 auto;gap:6px}
-  .topbar .lang-btn {padding:8px 7px}
-  .topbar .btn-sm {font-size:12px;line-height:1.25;white-space:normal;text-align:center;padding:6px 8px;min-height:36px}
-  .hero-meta {max-width:100%;overflow-wrap:anywhere}
-  .topbar .brand img {width:25px;height:25px}
-  .topbar .brand {font-size:15px;gap:5px}
-  .btn {text-align:center;max-width:100%}
-}
-@media(max-width:370px){
-  .topbar-inner {width:95vw}
-  .topbar .brand {font-size:14px}
-  .topbar .btn-sm {font-size:11.5px;padding-inline:4px}
-  .topbar .lang-btn {padding-inline:6px}
-}
-
-</style>
 </head>
 <body id="top">
   <div class="marble-bg-stage" aria-hidden="true"></div>
@@ -679,7 +658,7 @@ html {scroll-padding-top:78px}
         <div class="hero-ctas">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener" data-i18n="ctaChrome">Install Chrome / Edge / Brave Extension</a>
           <a class="btn" href="PromptVeil-Windows-Desktop-v5.3.2.zip" download data-i18n="ctaWin">Offline Windows Studio (.ZIP · 2 MB)</a>
-          <button class="btn" type="button" id="btnWatchFilm" data-i18n="ctaVideo">Watch Demo · 1:09 ▸</button>
+          <button class="btn" type="button" id="btnWatchFilm" data-i18n="ctaVideo">Watch in 45 Seconds ▸</button>
         </div>
         <div class="hero-meta">
           <span data-i18n="meta1">Free tier with 0 watermarks</span>
@@ -814,7 +793,6 @@ html {scroll-padding-top:78px}
           <div class="xray-results" id="xrResults">
             <div class="xray-stat-bar" id="xrStats"></div>
             <div class="xray-pre" id="xrPreview"></div>
-            <p class="review-note" data-i18n="scanReview">Review the highlighted matches before sharing. The scanner can miss sensitive details or flag ordinary words.</p>
           </div>
         </div>
       </div>
@@ -933,39 +911,39 @@ html {scroll-padding-top:78px}
             <tbody>
               <tr>
                 <td data-i18n="r1c1">Where documents are processed</td>
-                <td class="pv-col"><span class="yes">100% Local RAM</span> (connect-src 'none')</td>
-                <td><span class="yes">100% Local disk/RAM</span></td>
-                <td><span class="no">Uploaded to vendor servers first</span></td>
+                <td class="pv-col" data-i18n="r1c2"><span class="yes">100% Local RAM</span> (connect-src 'none')</td>
+                <td data-i18n="r1c3"><span class="yes">100% Local disk/RAM</span></td>
+                <td data-i18n="r1c4"><span class="no">Uploaded to vendor servers first</span></td>
               </tr>
               <tr>
                 <td data-i18n="r2c1">Live pre-send shield inside ChatGPT / Claude / Gemini</td>
-                <td class="pv-col"><span class="yes">Yes — blocks raw text &amp; file uploads in-tab</span></td>
-                <td><span class="no">No browser extension or chat shield</span></td>
-                <td><span class="warn">Extension sends prompts to cloud API</span></td>
+                <td class="pv-col" data-i18n="r2c2"><span class="yes">Yes — blocks raw text &amp; file uploads in-tab</span></td>
+                <td data-i18n="r2c3"><span class="no">No browser extension or chat shield</span></td>
+                <td data-i18n="r2c4"><span class="warn">Extension sends prompts to cloud API</span></td>
               </tr>
               <tr>
                 <td data-i18n="r3c1">Install footprint &amp; IT friction</td>
-                <td class="pv-col"><span class="yes">~1.9 MB extension or single HTML file</span> · No email sign-up</td>
-                <td><span class="warn">~2.5–3 GB download</span> · Email activation</td>
-                <td>Account registration &amp; DPA required</td>
+                <td class="pv-col" data-i18n="r3c2"><span class="yes">~1.9 MB extension or single HTML file</span> · No email sign-up</td>
+                <td data-i18n="r3c3"><span class="warn">~2.5–3 GB download</span> · Email activation</td>
+                <td data-i18n="r3c4">Account registration &amp; DPA required</td>
               </tr>
               <tr>
                 <td data-i18n="r4c1">Brand watermarks on free exports</td>
-                <td class="pv-col"><span class="yes">Never — 0 watermarks on Free &amp; Pro</span></td>
-                <td><span class="warn">Stamps brand watermark on free PDFs/Word</span></td>
-                <td>Varies / trial watermarks</td>
+                <td class="pv-col" data-i18n="r4c2"><span class="yes">Never — 0 watermarks on Free &amp; Pro</span></td>
+                <td data-i18n="r4c3"><span class="warn">Stamps brand watermark on free PDFs/Word</span></td>
+                <td data-i18n="r4c4">Varies / trial watermarks</td>
               </tr>
               <tr>
                 <td data-i18n="r5c1">Email (.eml) nested attachment scrubbing</td>
-                <td class="pv-col"><span class="yes">Recursively scrubs nested .docx/.xlsx/.pdf</span></td>
-                <td><span class="no">Lists attachment names without opening</span></td>
-                <td>Varies</td>
+                <td class="pv-col" data-i18n="r5c2"><span class="yes">Recursively scrubs nested .docx/.xlsx/.pdf</span></td>
+                <td data-i18n="r5c3"><span class="no">Lists attachment names without opening</span></td>
+                <td data-i18n="r5c4">Varies</td>
               </tr>
               <tr>
                 <td data-i18n="r6c1">Scanned image-only PDF OCR</td>
-                <td class="pv-col"><span class="warn">Manual visual canvas blackout (no auto-OCR yet)</span></td>
-                <td><span class="yes">Local OCR included in 3 GB bundle</span></td>
-                <td>Cloud OCR</td>
+                <td class="pv-col" data-i18n="r6c2"><span class="warn">Manual visual canvas blackout (no auto-OCR yet)</span></td>
+                <td data-i18n="r6c3"><span class="yes">Local OCR included in 3 GB bundle</span></td>
+                <td data-i18n="r6c4">Cloud OCR</td>
               </tr>
             </tbody>
           </table>
@@ -1038,7 +1016,7 @@ html {scroll-padding-top:78px}
 
           <div class="price-card featured">
             <div>
-              <div class="price-tier">Office &amp; Agency</div>
+              <div class="price-tier">Office &amp; Clinic</div>
               <div class="price-num">$59 <span data-i18n="perYear2">/ year</span></div>
               <div class="price-seat" data-i18n="t2Seat">5 Workstations ($11.80 / seat · Save 38%)</div>
               <ul class="price-list">
@@ -1048,7 +1026,7 @@ html {scroll-padding-top:78px}
                 <li data-i18n="t2f4">1-click Strip Embedded Office Images</li>
               </ul>
             </div>
-            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w?product_id=5390d929-a70f-4ede-8e9a-d3a65a0cbdbe" target="_blank" rel="noopener" data-i18n="buyTeamBtn">Get 5-Seat License</a>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="buyTeamBtn">Get 5-Seat License</a>
           </div>
 
           <div class="price-card">
@@ -1057,13 +1035,13 @@ html {scroll-padding-top:78px}
               <div class="price-num">$199 <span data-i18n="perYear3">/ year</span></div>
               <div class="price-seat" data-i18n="t3Seat">25 Workstations ($7.96 / seat · Save 58%)</div>
               <ul class="price-list">
-                <li data-i18n="t3f1">Everything in Office &amp; Agency for 25 seats</li>
+                <li data-i18n="t3f1">Everything in Office &amp; Clinic for 25 seats</li>
                 <li data-i18n="t3f2">Offline Windows Studio HTML deployment</li>
                 <li data-i18n="t3f3">Isolated ?license activation · 0 telemetry</li>
                 <li data-i18n="t3f4">Priority support via support@promptveil.org</li>
               </ul>
             </div>
-            <a class="btn" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w?product_id=c8b7d29f-0b9f-4e20-8dda-e4fa7414c58c" target="_blank" rel="noopener" data-i18n="buyFirmBtn">Get 25-Seat License</a>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_Inl7RUOhyCSGupZtnuX2N3OBet4loEI41yy6p1oQt9w" target="_blank" rel="noopener" data-i18n="buyFirmBtn">Get 25-Seat License</a>
           </div>
         </div>
 
@@ -1076,7 +1054,7 @@ html {scroll-padding-top:78px}
     <!-- FAQ -->
     <section class="block" id="faq">
       <div class="wrap-narrow">
-        <span class="sec-kicker">FAQ</span>
+        <span class="sec-kicker" data-i18n="faqKicker">FAQ</span>
         <h2 class="sec-title" data-i18n="faqTitle">Straight answers before your first document.</h2>
         <div class="faq-list">
           <details class="faq-item" open>
@@ -1100,14 +1078,14 @@ html {scroll-padding-top:78px}
     <div class="wrap">
       <div class="foot-row">
         <div>
-          <strong style="color:var(--ink);">PromptVeil Studio v5.3.4</strong> · <span data-i18n="footSub">100% Local Document Redaction &amp; AI Chat Guard. Human review recommended prior to external sharing.</span>
+          <strong style="color:var(--ink);">PromptVeil Studio v5.3</strong> · <span data-i18n="footSub">100% Local Document Redaction &amp; AI Chat Guard. Human review recommended prior to external sharing.</span>
         </div>
         <div class="foot-links">
-          <a href="leak-xray.html">Leak X-Ray</a>
+          <a href="leak-xray.html" data-i18n="footXray">Leak X-Ray</a>
           <a href="redeem.html" data-i18n="footRedeem">Redeem / Verify Code</a>
-          <a href="PromptVeil-Windows-Desktop-v5.3.2.zip" download>Windows Offline (.ZIP)</a>
+          <a href="PromptVeil-Windows-Desktop-v5.3.2.zip" download data-i18n="footWin">Windows Offline (.ZIP)</a>
           <a href="https://chromewebstore.google.com/detail/flmioeehbfafdmfnfnhkpoilhobocmbm" target="_blank" rel="noopener">Chrome Web Store</a>
-          <a href="privacy.html">Privacy Policy</a>
+          <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
           <a href="mailto:support@promptveil.org">support@promptveil.org</a>
         </div>
       </div>
@@ -1119,7 +1097,7 @@ html {scroll-padding-top:78px}
     <div class="modal-box">
       <div class="modal-head">
         <span>PromptVeil Studio — Local Redaction &amp; In-Chat Guard</span>
-        <button type="button" id="btnCloseVideo" aria-label="Close / Kapat" style="background:none;border:none;color:#fff;font-size:18px;">✕</button>
+        <button type="button" id="btnCloseVideo" style="background:none;border:none;color:#fff;font-size:18px;">✕</button>
       </div>
       <div class="video-ratio" id="videoSlot"></div>
     </div>
@@ -7021,7 +6999,6 @@ html {scroll-padding-top:78px}
     };
 
     const TR_COPY = {
-      scanReview: "Paylaşmadan önce sonuçları gözden geçirin. Tarayıcı bazı hassas verileri atlayabilir veya sıradan sözcükleri işaretleyebilir.",
       navModes: "İki Mod",
       navXray: "Belge Sızıntı Röntgeni",
       navProf: "Meslekler",
@@ -7033,7 +7010,7 @@ html {scroll-padding-top:78px}
       heroSub: "PromptVeil dosyalarınızdaki isimleri, TCKN/VKN/SSN numaralarını, gizli Word Track Changes kayıtlarını ve tutarları bulur; kalıcı olarak karartır veya ChatGPT, Claude, Gemini ve Copilot'un tam içinde geri çevrilebilir sahte isimlerle değiştirir.",
       ctaChrome: "Chrome / Edge / Brave Uzantısını Kur",
       ctaWin: "Çevrimdışı Windows Stüdyo (.ZIP · 2 MB)",
-      ctaVideo: "Tanıtımı İzle · 1:09 ▸",
+      ctaVideo: "45 Saniyede İzle ▸",
       meta1: "Ücretsiz sürümde bile 0 reklam filigranı",
       meta2: "3 GB indirme yok · E-posta kaydı yok",
       meta3: "TR, EN, DE, FR, ES, PT, JA, ZH, AR dahil 9 dil ve 28 dedektör",
@@ -7118,7 +7095,7 @@ html {scroll-padding-top:78px}
       t2f4: "Tek tıkla Office gömülü görsellerini sökme",
       buyTeamBtn: "5 Cihaz Lisansı Al",
       t3Seat: "25 Bilgisayar (Koltuk başı $7.96 · %58 Avantaj)",
-      t3f1: "25 bilgisayar için tüm Office & Agency özellikleri",
+      t3f1: "25 bilgisayar için tüm Office & Clinic özellikleri",
       t3f2: "Kurulumsuz Çevrimdışı Windows HTML dağıtımı",
       t3f3: "İzole ?license aktivasyonu · 0 telemetri",
       t3f4: "support@promptveil.org öncelikli destek",
@@ -7134,20 +7111,43 @@ html {scroll-padding-top:78px}
       navTour: "Görsel Tur",
       tourKicker: "PromptVeil Studio İçinden · Tam Çözünürlüklü Görsel Tur",
       tourTitle: "Yerel maskelemeden tek tıkla AI yanıtı geri çözmeye kadar her adım.",
-      tourLead: "Yedi stüdyo iş akışının tamamını kırpılmamış orijinal çözünürlüğünde inceleyin. Türkçe arayüz ekranlarını görmek için sağ üstten TR dilini seçin veya büyütmek için görsele tıklayın.",
-      tourTab1: "1. AI Öncesi Maskele",
-      tourTab2: "2. AI Yanıtını Geri Çöz",
-      tourTab3: "3. Word Formatını Koru",
-      tourTab4: "4. 28 Tespit Kuralı",
-      tourTab5: "5. Doğal Takma Adlar",
-      tourTab6: "6. Hata Kaydı & IP Gizle",
-      tourTab7: "7. Hazır AI Şablonları",
+      tourLead: "Yedi stüdyo iş akışının tamamını kırpılmamış orijinal çözünürlüğünde inceleyin. İngilizce ekranlar için sağ üstten EN seçebilir veya tam boy görmek için görsele tıklayabilirsiniz.",
+      tourTab1: "1. Maskele",
+      tourTab2: "2. Geri Çöz",
+      tourTab3: "3. Word Çıktı",
+      tourTab4: "4. 28 Kural",
+      tourTab5: "5. Takma Ad",
+      tourTab6: "6. Log & IP",
+      tourTab7: "7. AI Şablonları",
       tourZoomHint: "Tam boy görmek için görsele tıklayın ↗",
       camp1Cap: "ChatGPT, Claude, Gemini ve Copilot için tarayıcı kalkanı",
       camp1Btn: "Tarayıcıya Ekle — Ücretsiz",
       camp2Cap: "İnternetsiz çalışan bağımsız Windows paketi (connect-src 'none')",
       camp2Btn: "Windows .ZIP İndir ↓",
-      footRedeem: "Kod Etkinleştir / Doğrula"
+      footRedeem: "Kod Etkinleştir / Doğrula",
+      footXray: "Sızıntı Röntgeni",
+      footWin: "Çevrimdışı Windows (.ZIP)",
+      footPrivacy: "Gizlilik Politikası",
+      faqKicker: "SSS",
+      partnerNote: 'BT, KVKK/GDPR ve Hukuk Teknolojileri Danışmanları: %50 gelir paylaşımlı partner kodumuz için <a href="mailto:support@promptveil.org?subject=PromptVeil%2050%25%20Consultant%20Partner%20Program" style="color:var(--accent);font-weight:650;">support@promptveil.org</a> adresine yazın.',
+      r1c2: '<span class="yes">%100 Yerel RAM</span> (connect-src \'none\')',
+      r1c3: '<span class="yes">%100 Yerel disk/RAM</span>',
+      r1c4: '<span class="no">Önce satıcı sunucusuna yüklenir</span>',
+      r2c2: '<span class="yes">Evet — sekme içinde metin ve dosya yüklemeyi engeller</span>',
+      r2c3: '<span class="no">Tarayıcı eklentisi veya sohbet kalkanı yok</span>',
+      r2c4: '<span class="warn">Eklenti metinleri bulut API\'ye gönderir</span>',
+      r3c2: '<span class="yes">~1.9 MB eklenti veya tek HTML</span> · E-posta kaydı yok',
+      r3c3: '<span class="warn">~2.5–3 GB indirme</span> · E-posta aktivasyonu',
+      r3c4: 'Hesap açma ve DPA sözleşmesi gerekir',
+      r4c2: '<span class="yes">Asla — Ücretsiz ve Pro\'da 0 filigran</span>',
+      r4c3: '<span class="warn">Ücretsiz PDF/Word çıktısına filigran basar</span>',
+      r4c4: 'Değişken / deneme filigranlı',
+      r5c2: '<span class="yes">İç içe .docx/.xlsx/.pdf eklerini derinlemesine temizler</span>',
+      r5c3: '<span class="no">Ek dosya adını listeler, içini açmaz</span>',
+      r5c4: 'Değişken',
+      r6c2: '<span class="warn">Elle görsel karartma (otomatik OCR yakında)</span>',
+      r6c3: '<span class="yes">3 GB paket içinde yerel OCR mevcut</span>',
+      r6c4: 'Bulut OCR'
     };
 
     const EN_BACKUP = {};
@@ -7184,6 +7184,9 @@ html {scroll-padding-top:78px}
     function setLang(lang) {
       activeLang = lang === "tr" ? "tr" : "en";
       document.documentElement.lang = activeLang;
+      document.title = activeLang === "tr"
+        ? "PromptVeil Studio v5.3 — Yerel Belge Anonimleştirme ve Canlı AI Kalkanı"
+        : "PromptVeil Studio v5.3 — Local Document Anonymization & Live AI Chat Shield";
       document.getElementById("btnLangEn").classList.toggle("active", activeLang === "en");
       document.getElementById("btnLangTr").classList.toggle("active", activeLang === "tr");
       document.querySelectorAll("[data-i18n]").forEach(node => {
@@ -7287,17 +7290,13 @@ html {scroll-padding-top:78px}
     document.getElementById("btnLangEn").addEventListener("click", () => setLang("en"));
     document.getElementById("btnLangTr").addEventListener("click", () => setLang("tr"));
 
-    if ((navigator.language || "").toLowerCase().startsWith("tr")) {
-      setLang("tr");
-    } else {
-      renderDemoWorkspace();
-    }
+    renderDemoWorkspace();
 
     // Video Modal
     const vModal = document.getElementById("videoModal");
     const vSlot = document.getElementById("videoSlot");
     document.getElementById("btnWatchFilm").addEventListener("click", () => {
-      vSlot.innerHTML = '<iframe title="PromptVeil Studio" src="https://www.youtube-nocookie.com/embed/YAHj-rbR1V0?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      vSlot.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/YAHj-rbR1V0?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
       vModal.classList.add("open");
     });
     function closeVid() {
@@ -7348,11 +7347,11 @@ html {scroll-padding-top:78px}
             true
           );
         }
-        addChip(activeLang === "tr" ? "Yüklenen veri yok" : "0 Bytes Uploaded", false);
+        addChip("0 Bytes Uploaded", false);
 
         const sampleList = res.mapping.slice(0, 14).map(m => `  • ${m.token}  ←  "${m.original}"`).join("\n");
         const headerLine = activeLang === "tr"
-          ? `--- TESPİT EDİLEN ÖĞELER (${res.mapping.length} tekil kayıt) ---\n${sampleList || "  (Hassas öğe saptanmadı)"}\n\n--- MASKE SONRASI ÖNİZLEME ---\n`
+          ? `--- TESPİT EDİLEN ÖĞELER (${res.mapping.length} tekil kayıt) ---\n${sampleList || "  (Hassas öğe saptanmadı)"}\n\n--- MASKE SONRASI GÜVENLİ ÖNİZLEME ---\n`
           : `--- DETECTED ENTITIES (${res.mapping.length} unique) ---\n${sampleList || "  (No sensitive entities detected)"}\n\n--- SANITIZED PREVIEW ---\n`;
         xrPreview.textContent = headerLine + res.maskedText.slice(0, 3500);
       } catch (err) {
@@ -7376,17 +7375,12 @@ html {scroll-padding-top:78px}
     document.getElementById("btnLoadSampleNda").addEventListener("click", async () => {
       try {
         const r = await fetch("Sample-NDA-Hidden-Leak-Test.docx");
-        if (!r.ok) throw new Error("Sample unavailable");
         const buf = await r.arrayBuffer();
         const f = new File([buf], "Sample-NDA-Hidden-Leak-Test.docx", {
           type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         });
         inspectLocalFile(f);
-      } catch (_) {
-        xrResults.classList.add("visible");
-        xrStats.replaceChildren();
-        xrPreview.textContent = activeLang === "tr" ? "Örnek belge yüklenemedi. Lütfen tekrar deneyin." : "Could not load the sample. Please try again.";
-      }
+      } catch (_) {}
     });
   })();
   </script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'promptveil-pwa-v5.4.0-fast';
+const CACHE_NAME = 'promptveil-pwa-v5.5.0-fast';
 const ASSETS = [
   '/pwa/',
   '/pwa/index.html',
